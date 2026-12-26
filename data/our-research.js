@@ -40,6 +40,8 @@
   const CENSUS_1940_BORGERGADE = scan('1940 census, Borgergade 10, Kolding', 245269, 46736852);
   const BIRTH_LAURIDS_1880 = scan('Birth of Laurids, Hammelev 1880, no. 4', 201603, 38207590);
   const BIRTH_JENSINE_1889 = scan('Birth of Jensine Marie, Dybe 1889, no. 8', 386201, 74132000);
+  const WEDDING_OESE_1914 = scan('Wedding of Laurids and Jensine Marie, Øse 1914, no. 8', 173965, 29267156);
+  const BIRTH_MAREN_1864 = scan('Birth of Maren, Egtved 1864, no. 24', 386711, 74142350);
   const BIRTH_POUL_1917 = scan('Birth of Poul Andreas, Kolding Skt. Nikolaj 1917, no. 151', 165667, 27829922);
   const WEDDING_BRAMDRUP_1916 = scan('Wedding, Bramdrup 1916, no. 5', 160456, 26968188);
   const BIRTH_CARL_1891 = scan('Birth of Carl Gustav, Åstrup 1891, no. 13', 203021, 38502436);
@@ -143,9 +145,9 @@
       ],
       links: [BIRTH_ANNA_1890, WEDDING_BRAMDRUP_1916, BIRTH_POUL_1917, CENSUS_1901]
     },
-    laurids_horlyk_1880: { findings: [{ text: 'Baptised on 26 Mar 1880. The birth date in that entry matches the 1940 census exactly, which proves the link to the Hørlyk family of Jernhyt.' }], links: [BIRTH_LAURIDS_1880, CENSUS_1940_AAGADE] },
+    laurids_horlyk_1880: { findings: [{ text: 'Baptised on 26 Mar 1880. The birth date in that entry matches the 1940 census exactly, which proves the link to the Hørlyk family of Jernhyt.' }, { text: 'We have read his wedding entry in Øse. It names his parents as Laurids Hørlyk and Maren Iversen of Jernhyt. He was then a journeyman mason in Kolding.' }], links: [BIRTH_LAURIDS_1880, WEDDING_OESE_1914, CENSUS_1940_AAGADE] },
     augusta_horlyk: { findings: [{ differs: true, text: 'The book on Ladegaard lists a daughter Auguste born in 1889. The tree says about 1884.' }], links: [BOOK_LADEGAARD('270–271')] },
-    jensine_marie_jensen: { findings: [{ text: 'Baptised at home on 23 Jun 1889 and in church on 18 Aug 1889. Her parents lived at Flansmosehus in Dybe.' }], links: [BIRTH_JENSINE_1889, CENSUS_1940_AAGADE] },
+    jensine_marie_jensen: { findings: [{ text: 'Baptised at home on 23 Jun 1889 and in church on 18 Aug 1889. Her parents lived at Flansmosehus in Dybe.' }, { text: 'We have read her wedding entry in Øse. It names the same parents, who had moved to Øse Mark by 1914.' }], links: [BIRTH_JENSINE_1889, WEDDING_OESE_1914, CENSUS_1940_AAGADE] },
 
     // Larsen
     paul_larsen_1866: { findings: [{ text: 'His mother was unmarried. The register names the farmhand Jens Nielsen as the father.' }], links: [BIRTH_POUL_1866, WEDDING_AASTRUP_1891, scan('1940 census, Borgergade 10, Kolding (Poul’s page)', 245269, 46736854)] },
@@ -156,10 +158,10 @@
     mette_cathrine_larsen: { findings: [{ text: 'Baptised on 28 Mar 1839. She is at home with her parents in the later Ladby censuses.' }], links: [BIRTH_METTE_1839, BIRTH_POUL_1866, ...LADBY_LATER] },
     lars_povelsen_1807: {
       findings: [
-        { differs: true, text: 'Kølstrup had two boys with this name. We think the right one was baptised on 20 Nov 1808, son of Povel Hansen and Maria Larsdatter. His wedding entries make him 21 in 1829, about 25 in March 1834 and 30 in 1838, born in Kølstrup. The boy in this tree was born in January 1807 in Hunslev, a year too early. This is not proven, and the 1808 boy may have died young.' },
+        { differs: true, text: 'Kølstrup had two boys with this name. We think the right one was baptised on 20 Nov 1808, son of Povel Hansen and Maria Larsdatter. His wedding entries make him 21 in 1829, about 25 in March 1834 and 30 in 1838, born in Kølstrup. The boy in this tree was born in January 1807 in Hunslev, a year too early. We found no burial of the 1808 boy as a child between late 1808 and November 1822. This is still not proven, because no later record names his parents.' },
         { differs: true, text: 'The Lars Poulsen who died on 23 Apr 1885 was a retired farmer in Kertinge, aged 75, and looks like someone else.' },
         { text: 'He was a smallholder and tailor in Ladby. Kirstine was his fourth wife. He had married before in 1829, March 1834 and December 1836.' },
-        { text: 'If the 1808 boy is right, he had a sister Mette Cathrine, baptised in 1809, and a brother Rasmus, baptised in 1814. Their father had died by then.' }
+        { text: 'If the 1808 boy is right, he had a sister Mette Cathrine, baptised in 1809, and a brother Rasmus, baptised in 1814. Their father, Povel Hansen, died on Kølstrup Mark on 26 Mar 1814, aged 40.' }
       ],
       links: [
         WEDDING_LARS_1838,
@@ -168,6 +170,8 @@
         scan('Third wedding, Kølstrup, December 1836', 449070, 80673869),
         scan('Baptism of the 1808 Lars, Kølstrup', 539219, 84788154),
         scan('Confirmation of the 1807 Lars, Kølstrup 1821', 449060, 80673650),
+        scan('Kølstrup burials from 1809', 539219, 84788194),
+        scan('Death of Povel Hansen, Kølstrup 1814, no. 9', 449062, 80673663),
         web('Kølstrup births, 1814–1823', 'https://www.virgo-fyn.dk/index.php/kirkeboger-odense-amt/bjerge-herred/336-kolstrup-1814-1823-fodte', 'Transcription'),
         ...LADBY_LATER
       ]
@@ -181,12 +185,14 @@
     },
     hans_hansen_kolstrup: { findings: [{ text: 'Smallholder in Kertinge when Kirstine was baptised in 1808.' }], links: [BAPTISM_KIRSTINE_1808, CONFIRMATION_KIRSTINE_1822] },
     karen_hintzesdatter: { findings: [{ text: 'Aged 10 in Ladby in 1787, with her parents, her brother Niels and her sister Magrethe.' }], links: [BAPTISM_KIRSTINE_1808, CONFIRMATION_KIRSTINE_1822, CENSUS_1787_LADBY] },
-    hindse_larsen: { links: [CENSUS_1787_LADBY] },
+    hindse_larsen: { set: { deathDisplay: '23 Nov 1821' }, findings: [{ text: 'Died aged 75, a retired smallholder at Kildehuse.' }], links: [scan('Death, Kølstrup 1821, no. 9', 449062, 80673666), CENSUS_1787_LADBY] },
     sidsel_hansdatter: { links: [CENSUS_1787_LADBY] },
 
     // Schjønnemann
     andreas_peter_schonemann: { findings: [{ text: 'Born in Ågård. A lodger at Bølling Mark in 1890, in Brakker in 1901, and a smallholder in Vonsild in 1916.' }], links: [BIRTH_ANNA_1890, WEDDING_BRAMDRUP_1916, CENSUS_1870_AAGAARD, CENSUS_1901] },
-    maren_jensen_1864: { links: [BIRTH_ANNA_1890, WEDDING_BRAMDRUP_1916, CENSUS_1901] },
+    maren_jensen_1864: { findings: [{ text: 'Baptised on 23 Oct 1864. Her birth entry names her parents as the smallholder Jens Pedersen and Hanne Jensen of Vollund, Egtved.' }], links: [BIRTH_MAREN_1864, BIRTH_ANNA_1890, WEDDING_BRAMDRUP_1916, CENSUS_1901] },
+    jens_pedersen_1826: { findings: [{ text: 'Smallholder at Vollund, Egtved, when Maren was born in 1864.' }], links: [BIRTH_MAREN_1864] },
+    johanne_jensdatter_1829: { findings: [{ text: 'Maren’s birth entry calls her Hanne Jensen. That can be the same name as Johanne Jensdatter, but we have not checked her own birth.' }], links: [BIRTH_MAREN_1864] },
     niels_christian_schonemann: { findings: [{ text: 'A day labourer in Ågård in 1870.' }], links: [CENSUS_1870_AAGAARD, ...JORDRUP_LATER] },
     karen_marie_nielsen_1834: { findings: [{ text: 'The 1870 census also lists a stepson, Niels Nielsen Venborg, aged 10.' }], links: [CENSUS_1870_AAGAARD] },
     peder_lauritzen_skionnemand: { findings: [{ text: 'Baptised the day after he was born. In 1834 he and Barbara lived with her parents in Jordrup.' }], links: [BIRTH_PEDER_1811, CENSUS_1834_JORDRUP, ...JORDRUP_LATER] },
@@ -243,14 +249,15 @@
 
     // Jensen
     christen_guldberg_jensen: {
-      findings: [{ differs: true, text: 'The boy born at Guldberg in 1856 fits well, but we have found no record that ties him to the mason in Dybe. We grade his parents as possible (C), not proven.' }],
+      findings: [{ text: 'His daughter’s 1914 wedding entry calls him the mason Kristen Jensen Guldberg of Øse Mark.' }, { differs: true, text: 'The boy born at Guldberg in 1856 fits well, but we have found no record that ties him to the mason in Dybe. We grade his parents as possible (C), not proven.' }],
       links: [
         BIRTH_JENSINE_1889,
+        WEDDING_OESE_1914,
         census('1870 census, Guldberg, Vandborg', 'D4236, line 414'),
         web('Farms in Vandborg, 1787–1834', 'http://vandborghistorie.dk/wp-content/uploads/2013/02/EjendomsOgFormueudviklingenVandborg1787_1834.pdf', 'Local study')
       ]
     },
-    marie_kirstine_pedersen: { findings: [{ text: 'Aged 32 and living at Flansmosehus, Dybe, when Jensine Marie was born in 1889.' }], links: [BIRTH_JENSINE_1889] },
+    marie_kirstine_pedersen: { findings: [{ text: 'Aged 32 and living at Flansmosehus, Dybe, when Jensine Marie was born in 1889, and at Øse Mark in 1914.' }], links: [BIRTH_JENSINE_1889, WEDDING_OESE_1914] },
     jens_pedersen_nerup: { links: [census('1870 census, Guldberg, Vandborg', 'D4236, line 414')] },
     ane_marie_simonsdatter: { links: [census('1870 census, Guldberg, Vandborg', 'D4236, line 414')] },
     niels_guldberg_jensen: { set: { deathYear: 1858, deathDisplay: 'Nov 1858' } }
