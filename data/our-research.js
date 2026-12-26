@@ -39,6 +39,16 @@
   const BIRTH_JENSINE_1889 = scan('Birth of Jensine Marie, Dybe 1889, no. 8', 386201, 74132000);
   const WEDDING_OESE_1914 = scan('Wedding of Laurids and Jensine Marie, Øse 1914, no. 8', 173965, 29267156);
   const WEDDING_FJALTRING_1885 = scan('Wedding of Christen and Marie Kirstine, Fjaltring 1885, no. 3', 386298, 74133250);
+  const WEDDING_VANDBORG_1846 = scan('Wedding of Jens and Ane Marie, Vandborg 1846, no. 2', 386104, 74130697);
+  const WEDDING_ULFBORG_1853 = scan('Wedding of Lorentz and Mariane, Ulfborg 1853, no. 7', 387648, 74163780);
+  const BIRTH_JENS_1806 = scan('Birth of Jens, Engbjerg 1806', 509072, 27113511);
+  const BIRTH_MARIANE_1819 = scan('Birth of Mariane, Ulfborg 1819, no. 12', 387629, 74163484);
+  const BIRTH_LORENTZ_1826 = scan('Baptism of Lorenz Peter, Burkal 1826, no. 25', 450451, 80727967);
+  const CENSUS_1834_NEIRUP = census('1834 census, Nørre Neirup, Engbjerg', 'B1020, line 121');
+  const CENSUS_1801_NEIRUP = census('1801 census, Neyrup, Engbjerg', 'A0255, line 78');
+  const CENSUS_1834_MUUSHOLM = census('1834 census, Muusholm, Vandborg', 'C2995, line 297');
+  const CENSUS_1787_KALLESOE = census('1787 census, Kallesøgaard, Tørring', 'B5642, line 16');
+  const CENSUS_1834_ULFKJAER = census('1834 census, Ulfkjær, Ulfborg', 'C5753, line 441');
   const BIRTH_MARIE_1856 = scan('Birth of Marie Kirstine, Sønder Nissum 1856, no. 15', 387529, 74160895);
   const BIRTH_JENS_1826 = scan('Birth of Jens, Læborg 1826, no. 9', 401353, 74517654);
   const BIRTH_JOHANNE_1829 = scan('Birth of Johanne, Veerst 1829, no. 1', 401556, 74521452);
@@ -357,7 +367,7 @@
     },
     lorentz_peter_pedersen: {
       findings: [{ text: 'Consensus note (Claude): His 6 May 1896 Fjaltring death gives his age as 72 (vs. 69y 11m from his 7 May 1826 Burkal birth) and omits birthplace/parents — the identity is proved via his 1853 Ulfborg marriage, Marie’s 1856 birth & 1885 Fjaltring wedding, and his mother’s 1868 Burkal obituary naming “3. Lorenz Peter i Ulborg”.' }],
-      links: [BIRTH_MARIE_1856, WEDDING_FJALTRING_1885]
+      links: [BIRTH_LORENTZ_1826, WEDDING_ULFBORG_1853, census('1855 census, Nørre Klit, Sønder Nissum', 'B3785, line 145'), BIRTH_MARIE_1856, WEDDING_FJALTRING_1885]
     },
     simon_poulsen_herping: {
       findings: [{ text: 'Consensus (Claude): Remarried after Maren’s 1761 death; his second wife and widow Anna Catharina Poulsdatter was buried 17 Jul 1767 aged 44y 6m on the same Fjaltring register page.' }]
@@ -368,8 +378,49 @@
     maren_christensdatter_pilgaard: {
       findings: [{ text: 'Consensus (Claude): Her 26 Aug 1714 Sønder Nissum marriage securely names her “Maren Christensdatter Piilgaard” [A]; the faded child’s name on the 7 May 1690 baptism may read “Margrete” (a sister).' }]
     },
-    jens_pedersen_nerup: { links: [census('1870 census, Guldberg, Vandborg', 'D4236, line 414')] },
-    ane_marie_simonsdatter: { links: [census('1870 census, Guldberg, Vandborg', 'D4236, line 414')] }
+    jens_pedersen_nerup: {
+      set: { birthYear: 1806, birthDisplay: 'late 1806' },
+      findings: [
+        { text: 'His birth entry in Engbjerg is from 1806. The day is the 28th, but the month is smudged. It names his father, Peder Nerup, and his mother only as Anne.' },
+        { text: 'The 1834 census lists him, 28, as the son of Peder Jensen and Ane Jensdatter. His brother Mads was a surety at his wedding on 13 April 1846.' }
+      ],
+      links: [
+        BIRTH_JENS_1806,
+        scan('Confirmation of Jens, Engbjerg 1821, no. 3', 386030, 74129302),
+        CENSUS_1834_NEIRUP,
+        WEDDING_VANDBORG_1846,
+        census('1870 census, Guldberg, Vandborg', 'D4236, line 414')
+      ]
+    },
+    ane_marie_simonsdatter: {
+      findings: [{ text: 'Three censuses, from 1834 to 1845, list her as the daughter of Simon Pedersen and Ane Kirstine Hansdatter at Muusholm. Simon was a surety at her wedding on 13 April 1846.' }],
+      links: [WEDDING_VANDBORG_1846, CENSUS_1834_MUUSHOLM, census('1870 census, Guldberg, Vandborg', 'D4236, line 414')]
+    },
+    mariane_ulfkjaer: {
+      findings: [{ text: 'Her birth entry names her parents, Christen Ulfkjær and Kirstine Laursdatter, and the 1834 census lists her with them, aged 15.' }],
+      links: [BIRTH_MARIANE_1819, CENSUS_1834_ULFKJAER, WEDDING_ULFBORG_1853]
+    },
+    peder_jensen_engbjerg: {
+      findings: [{ text: 'In 1801 he was 32, unmarried, a farmer and mounted soldier at Neyrup. His maid was Anne Jensdatter, 31, probably his later wife.' }],
+      links: [CENSUS_1801_NEIRUP, CENSUS_1834_NEIRUP, BIRTH_JENS_1806]
+    },
+    ane_jensdatter_vemb: {
+      findings: [{ text: 'In 1801 an Anne Jensdatter, 31, was the maid at Peder Jensen’s farm. She is probably the same person as his later wife.' }],
+      links: [CENSUS_1801_NEIRUP, CENSUS_1834_NEIRUP]
+    },
+    simon_pedersen_torring: {
+      set: { edgeGrade: 'B' },
+      findings: [{ text: 'His parents are probable, not proven. He is the only Simon Pedersen of the right age in the transcribed 1787 census for Tørring: aged 2, with Peder Veye and Anne Marie Simonsdatter at Kallesøgaard. We have found no later record that names his parents.', differs: true }],
+      links: [CENSUS_1787_KALLESOE, CENSUS_1834_MUUSHOLM, WEDDING_VANDBORG_1846]
+    },
+    ane_kirstine_hansdatter: { links: [CENSUS_1834_MUUSHOLM] },
+    andreas_christian_petersen: { links: [BIRTH_LORENTZ_1826] },
+    anna_catharina_klingenberg: { links: [BIRTH_LORENTZ_1826] },
+    christen_larsen_ulfkjaer: {
+      findings: [{ text: 'In 1840 a Christen Larsen, 56, very likely the same man, was a widower and watchmaker in Lystlund, with his daughter Kirsten.' }],
+      links: [CENSUS_1834_ULFKJAER, census('1840 census, Lystlund', 'C8264, line 665'), BIRTH_MARIANE_1819]
+    },
+    kirstine_lauridsdatter: { links: [CENSUS_1834_ULFKJAER, BIRTH_MARIANE_1819] }
   };
 
   // ---------------------------------------------------------------------------
