@@ -1,0 +1,399 @@
+/* The "Historie" view. Uses the design tokens from styles.css. */
+
+body.is-story .stage,
+body.is-story .bottom-chrome {
+  display: none;
+}
+
+.story-view {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.story-view[hidden] {
+  display: none;
+}
+
+.story-view:focus {
+  outline: none;
+}
+
+.story-layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 680px) 220px;
+  justify-content: center;
+  column-gap: clamp(24px, 4vw, 64px);
+  padding: 24px var(--chrome-x) 120px;
+}
+
+/* Chapter list */
+.story-nav ol {
+  position: sticky;
+  top: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.story-nav a {
+  display: block;
+  padding: 6px 0;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--ink-muted);
+  text-decoration: none;
+}
+
+.story-nav a[aria-current] {
+  color: color-mix(in srgb, var(--chapter) 78%, #000000);
+  font-weight: 500;
+}
+
+@media (hover: hover) {
+  .story-nav a:hover {
+    color: var(--ink-primary);
+  }
+}
+
+/* Reading column */
+.story-main {
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+
+.story-main h1,
+.story-main h2 {
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.story-main h1 {
+  font-size: clamp(2.25rem, 6vw, 3.5rem);
+  line-height: 1.08;
+}
+
+.story-main h2 {
+  font-size: clamp(1.625rem, 4vw, 2.125rem);
+  line-height: 1.2;
+}
+
+.story-main h2:focus {
+  outline: none;
+}
+
+.story-main p {
+  margin: 0 0 1.15em;
+  text-wrap: pretty;
+}
+
+.story-lead {
+  margin-top: 16px !important;
+  font-size: 1.25rem;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+.story-chapter,
+.story-questions {
+  margin-top: 88px;
+  scroll-margin-top: 16px;
+}
+
+.story-chapter {
+  /* Darker than the branch colour, so small text stays readable on white */
+  --chapter-ink: color-mix(in srgb, var(--chapter) 78%, #000000);
+}
+
+.story-questions h2 {
+  margin-bottom: 16px;
+}
+
+.story-chapter header {
+  margin-bottom: 24px;
+}
+
+.story-chapter .story-when {
+  margin: 8px 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  font-weight: 500;
+  color: var(--chapter-ink);
+}
+
+.story-person {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--chapter);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .story-person:hover {
+    color: var(--chapter-ink);
+  }
+}
+
+.story-main blockquote {
+  margin: 40px 0;
+}
+
+.story-main blockquote p {
+  margin: 0;
+  font-size: clamp(1.375rem, 3.4vw, 1.625rem);
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: var(--chapter-ink);
+}
+
+.story-main blockquote footer {
+  margin-top: 10px;
+  font-size: 0.875rem;
+  color: var(--ink-secondary);
+}
+
+/* Figures */
+.story-figure {
+  margin: 40px 0;
+}
+
+.story-figure.is-small {
+  max-width: 485px;
+}
+
+.story-figure.is-portrait {
+  max-width: 420px;
+}
+
+.story-image {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.story-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+}
+
+.story-figure figcaption {
+  margin-top: 10px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.story-map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  background: var(--surface-subtle);
+}
+
+.story-map-land {
+  fill: #dfe7e4;
+  stroke: #ffffff;
+  stroke-width: 0.8;
+}
+
+.story-map-route {
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.story-map text {
+  font-size: 17px;
+  font-weight: 500;
+  fill: var(--ink-primary);
+  stroke: #ffffff;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+.story-map .story-map-home {
+  fill: var(--ink-primary);
+  stroke: #ffffff;
+  stroke-width: 2;
+}
+
+.story-map .story-map-home-label {
+  font-size: 19px;
+  font-weight: 600;
+}
+
+/* Certainty and sources */
+.story-proof {
+  margin-top: 32px;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+}
+
+.story-proof summary {
+  width: fit-content;
+  padding: 6px 0;
+  font-weight: 500;
+  color: var(--ink-primary);
+  cursor: pointer;
+}
+
+.story-proof p {
+  margin: 8px 0 12px;
+}
+
+.story-proof ul,
+.story-questions ul {
+  margin: 0;
+  padding-inline-start: 1.2em;
+}
+
+.story-proof li,
+.story-questions li {
+  margin-bottom: 6px;
+}
+
+.story-proof a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 1180px) {
+  .story-layout {
+    grid-template-columns: 200px minmax(0, 680px);
+  }
+}
+
+@media (max-width: 860px) {
+  .story-layout {
+    display: block;
+    padding-top: 0;
+    padding-bottom: 72px;
+  }
+
+  .story-main {
+    max-width: 680px;
+    margin: 0 auto;
+    padding-top: 28px;
+    font-size: 1.0625rem;
+  }
+
+  .story-nav {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    margin-inline: calc(-1 * var(--chrome-x));
+    background: #ffffff;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .story-nav ol {
+    position: relative;
+    top: 0;
+    display: flex;
+    gap: 20px;
+    padding: 0 var(--chrome-x);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .story-nav a {
+    padding: 11px 0;
+    white-space: nowrap;
+  }
+
+  .story-chapter {
+    margin-top: 72px;
+    scroll-margin-top: 60px;
+  }
+
+  /* The parish register strips are too wide to read when shrunk to a phone */
+  .story-figure.is-wide .story-image {
+    overflow-x: auto;
+  }
+
+  .story-figure.is-wide img {
+    width: auto;
+    max-width: none;
+    height: 130px;
+  }
+}
+
+/* Printing from the story view gives the whole story as a booklet */
+@media print {
+  body.is-story {
+    display: block;
+    height: auto;
+    overflow: visible;
+  }
+
+  body.is-story .topbar,
+  body.is-story .skip-link,
+  body.is-story .detail-drawer,
+  body.is-story .story-nav {
+    display: none;
+  }
+
+  body.is-story .story-view {
+    overflow: visible;
+  }
+
+  .story-layout {
+    display: block;
+    padding: 0;
+  }
+
+  .story-main {
+    max-width: none;
+    font-size: 11pt;
+    line-height: 1.55;
+  }
+
+  .story-chapter {
+    margin-top: 40pt;
+  }
+
+  .story-questions {
+    margin-top: 36pt;
+  }
+
+  .story-chapter header,
+  .story-proof summary {
+    break-after: avoid;
+  }
+
+  .story-chapter header,
+  .story-figure,
+  .story-questions,
+  .story-main blockquote {
+    break-inside: avoid;
+  }
+
+  .story-figure {
+    margin: 18pt 0;
+  }
+
+  .story-figure:not(.is-wide) .story-image img,
+  .story-map svg {
+    width: auto;
+    max-width: 100%;
+    max-height: 105mm;
+  }
+
+  .story-figure.is-wide img {
+    width: 100%;
+    height: auto;
+  }
+}

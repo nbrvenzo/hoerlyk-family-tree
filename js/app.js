@@ -19,6 +19,7 @@
   // DOM References
   const svg = document.getElementById('vizSvg');
   const stage = document.getElementById('stage');
+  const storyView = document.getElementById('storyView');
   const tooltip = document.getElementById('tooltip');
   const liveStatus = document.getElementById('liveStatus');
 
@@ -595,7 +596,10 @@
 
   function updateContextChrome() {
     const isFan = state.view === 'fan';
-    ancestorsControl.hidden = isFan;
+    const isStory = state.view === 'story';
+    document.body.classList.toggle('is-story', isStory);
+    storyView.hidden = !isStory;
+    ancestorsControl.hidden = isFan || isStory;
     fanControls.hidden = !isFan;
 
     if (isFan) {
@@ -611,6 +615,7 @@
 
   function switchView(nextView) {
     if (state.view === nextView) return;
+    if (nextView === 'story') stopPlayback();
     state.view = nextView;
     state.hoveredId = null;
     state.hoveredPlaceId = null;
@@ -621,8 +626,9 @@
       t.classList.toggle('is-active', active);
       t.setAttribute('aria-selected', String(active));
     });
-    updateTabIndicator();
     updateContextChrome();
+    updateTabIndicator();
+    window.STORY_VIEW.setActive(nextView === 'story');
     render();
   }
 
@@ -931,6 +937,8 @@
     else if (e.key === '2') switchView('tree');
     else if (e.key === '3') switchView('places');
     else if (e.key === '4') switchView('fan');
+    else if (e.key === '5') switchView('story');
+    else if (state.view === 'story') return;
     else if (e.key === ' ' && document.activeElement?.tagName !== 'BUTTON') {
       e.preventDefault();
       togglePlayback();
@@ -943,6 +951,14 @@
     render();
   });
   ro.observe(stage);
+
+  // Written family story (Danish)
+  window.STORY_VIEW.mount(storyView, {
+    data,
+    openPerson: openPersonDrawer,
+    openImage: openScanLightbox,
+    show: () => switchView('story')
+  });
 
   // Initial boot
   updateContextChrome();

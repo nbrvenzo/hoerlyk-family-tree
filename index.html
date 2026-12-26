@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="story.css" />
 </head>
 <body>
   <a class="skip-link" href="#stage">Skip to visualization</a>
@@ -61,6 +62,7 @@
         <button type="button" role="tab" id="tab-tree" data-view="tree" aria-selected="false" class="view-tab">Tree</button>
         <button type="button" role="tab" id="tab-places" data-view="places" aria-selected="false" class="view-tab">Places</button>
         <button type="button" role="tab" id="tab-fan" data-view="fan" aria-selected="true" class="view-tab is-active">Fan</button>
+        <button type="button" role="tab" id="tab-story" data-view="story" aria-selected="false" class="view-tab" lang="da">Historie</button>
         <span id="tabIndicator" class="tab-indicator" aria-hidden="true"></span>
       </nav>
     </div>
@@ -101,6 +103,9 @@
     <!-- Live region for screen-reader status updates -->
     <div id="liveStatus" class="sr-only" role="status" aria-live="polite"></div>
   </main>
+
+  <!-- Written family story in Danish (js/story.js, data/story-da.js) -->
+  <section id="storyView" class="story-view" lang="da" aria-label="Familiens historie" tabindex="-1" hidden></section>
 
   <!-- Persistent Bottom Timeline & Legend Chrome -->
   <footer class="bottom-chrome" role="contentinfo">
@@ -249,7 +254,9 @@
   <script src="data/map-europe.js"></script>
   <script src="data/family-data.js"></script>
   <script src="data/our-research.js"></script>
+  <script src="data/story-da.js"></script>
   <script src="js/views.js"></script>
+  <script src="js/story.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
