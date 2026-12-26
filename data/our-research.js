@@ -30,6 +30,7 @@
   const CENSUS_1940_AAGADE = scan('1940 census, Ågade 3, Kolding', 245479, 46750478);
   const CENSUS_1940_BORGERGADE = scan('1940 census, Borgergade 10, Kolding', 245269, 46736852);
   const CENSUS_1911_OSE = scan('1911 census, Øse Sogn (Christen Guldberg & Marie)', 64726, 12551908);
+  const CENSUS_1901_VINDING = census('1901 census, Vinding near Vejle', 'D9803, line 335');
   const BIRTH_ERIK_1942 = scan('Birth of Erik Petersen, Haderslev Vor Frue 1942, no. 53', 201569, 38196282);
   const WEDDING_STARUP_1940 = scan('Wedding of Heinz Petersen & Marie Juhl, Starup 1940, no. 3', 202571, 38397438);
   const CONF_ERIK_1956 = scan('Confirmation of Erik Petersen, Vamdrup 1956, no. 17', 171309, 28755878);
@@ -83,7 +84,8 @@
   // New places and people added from Claude's research (merged into consensus)
   // ---------------------------------------------------------------------------
   Object.assign(data.places, {
-    styding: { name: 'Styding', region: 'Haderslev Amt', country: 'Denmark', lon: 9.344, lat: 55.213 }
+    styding: { name: 'Styding', region: 'Haderslev Amt', country: 'Denmark', lon: 9.344, lat: 55.213 },
+    lemvig: { name: 'Lemvig', region: 'Ringkøbing Amt', country: 'Denmark', lon: 8.310, lat: 56.549 }
   });
 
   const FROM_BOOKS = 'From printed local history books quoting the Hammelev church registers (added by Claude; grade C pending direct folio inspection).';
@@ -98,6 +100,7 @@
     // Additional collateral siblings documented by Claude
     { id: 'julius_horlyk_1892', name: 'Julius Hørlyk', shortName: 'Julius', sex: 'M', gen: 3, ancestor: false, branch: 'horlyk', birthYear: 1892, birthDisplay: '1892', placeId: 'hammelev', grade: 'C', role: 'Laurids Hørlyk’s brother', fatherId: 'laurits_horlyk_1853', motherId: 'maren_iversen_1854', notes: 'Named in Gamle slægter i Ladegaard among the children of Laurits Hørlyk and Maren Iversen; 1920s Kolding directories list a joiner Julius Hørlyck.', source: 'Gamle slægter i Ladegaard, PDF page 271', links: [BOOK_LADEGAARD('270–271')] },
     { id: 'christian_schjonnemann_1893', name: 'Christian Schjønnemann', shortName: 'Christian', sex: 'M', gen: 3, ancestor: false, branch: 'schjonnemann', birthYear: 1893, birthDisplay: '19 Jul 1893', placeId: 'ostarup', grade: 'B', role: 'Anna Johanne’s brother', fatherId: 'andreas_peter_schonemann', motherId: 'maren_jensen_1864', notes: 'At home with his parents and Anna Johanne in 1901. Likely the merchant Kristian Schönnemann of Vonsild who served as godfather to Poul Andreas Larsen in 1917.', source: 'Transcribed 1901 census', links: [CENSUS_1901, BIRTH_POUL_1917] },
+    { id: 'mariane_jensen_1886', name: 'Mariane Jensen', shortName: 'Mariane', sex: 'F', gen: 3, ancestor: false, branch: 'jensen', birthYear: 1886, birthDisplay: '5 Jun 1886', placeId: 'lemvig', grade: 'B', role: 'Jensine Marie’s elder sister', fatherId: 'christen_guldberg_jensen', motherId: 'marie_kirstine_pedersen', notes: 'Born in Lemvig. At home with her parents in Vinding, near Vejle, in 1901.', source: 'Transcribed 1901 census', links: [CENSUS_1901_VINDING] },
     { id: 'peder_schjonnemann_1864', name: 'Peder Schjønnemann', shortName: 'Peder', sex: 'M', gen: 4, ancestor: false, branch: 'schjonnemann', birthYear: 1864, birthDisplay: 'ca. 1864', placeId: 'ostarup', grade: 'B', role: 'Andreas Peter’s brother', fatherId: 'niels_christian_schonemann', motherId: 'karen_marie_nielsen_1834', notes: 'Aged 6 and at home in Ågård in 1870.', source: 'Transcribed 1870 census', links: [CENSUS_1870_AAGAARD] },
     { id: 'bine_marie_schjonnemann_1869', name: 'Bine Marie Schjønnemann', shortName: 'Bine Marie', sex: 'F', gen: 4, ancestor: false, branch: 'schjonnemann', birthYear: 1869, birthDisplay: 'ca. 1869', placeId: 'ostarup', grade: 'B', role: 'Andreas Peter’s sister', fatherId: 'niels_christian_schonemann', motherId: 'karen_marie_nielsen_1834', notes: 'Aged 1 and at home in Ågård in 1870. Anna Johanne’s godmother in 1891 bore the same name.', source: 'Transcribed 1870 census; 1890 Egtved birth', links: [CENSUS_1870_AAGAARD, BIRTH_ANNA_1890] },
     { id: 'niels_hindsesen_1780', name: 'Niels (son of Hindse Larsen)', shortName: 'Niels', sex: 'M', gen: 7, ancestor: false, branch: 'larsen', birthYear: 1780, birthDisplay: 'ca. 1780', placeId: 'kolstrup', grade: 'B', role: 'Karen Hintzesdatter’s brother', fatherId: 'hindse_larsen', motherId: 'sidsel_hansdatter', notes: 'Aged 7 and at home in Ladby in 1787.', source: 'Transcribed 1787 census', links: [CENSUS_1787_LADBY] },
@@ -183,9 +186,10 @@
     jensine_marie_jensen: {
       findings: [
         { text: 'Baptised at home on 23 Jun 1889 and in church on 18 Aug 1889. Her parents lived at Flansmosehus in Dybe.' },
-        { text: 'Her 8 May 1914 wedding entry in Øse (no. 8) places her parents, mason Kristen Jensen Guldberg and Marie Pedersen, at Øse Mark.' }
+        { text: 'Her 8 May 1914 wedding entry in Øse (no. 8) places her parents, mason Kristen Jensen Guldberg and Marie Pedersen, at Øse Mark.' },
+        { text: 'In 1901 she was at home in Vinding, near Vejle. In 1911 she was in service at home in Øse, where the census gives her birthday, 3 June, with the year 1890 instead of 1889.' }
       ],
-      links: [BIRTH_JENSINE_1889, WEDDING_OESE_1914, CENSUS_1940_AAGADE]
+      links: [CENSUS_1901_VINDING, CENSUS_1911_OSE, BIRTH_JENSINE_1889, WEDDING_OESE_1914, CENSUS_1940_AAGADE]
     },
 
     // Larsen (Funen & Sweden)
@@ -328,11 +332,17 @@
     },
 
     // Jensen (West Jutland & Burkal)
+    marie_guldberg_1890: { findings: [{ differs: true, text: 'This is probably Jensine Marie herself, not a sister. In the 1911 scan the birth date reads 3 Jun 1890, not 17 Jun, and the birthplace is Dybe. Jensine Marie was born in Dybe on 3 Jun 1889, and the 1901 census lists only one daughter called Marie.' }], links: [CENSUS_1911_OSE, CENSUS_1901_VINDING] },
+    kathrine_guldberg_1882: { findings: [{ differs: true, text: 'The 1911 scan reads Pathre (Petrea) K. Jensen, born 13 Mar 1892 on Fanø, not Kathrine, born 1882 in Trans. The 1901 census also has a daughter Petrea, born in 1892 on Fanø.' }], links: [CENSUS_1911_OSE, CENSUS_1901_VINDING] },
+    jens_nejrup_guldberg_1894: { findings: [{ differs: true, text: 'Born in Esbjerg. The year is uncertain: the tree says 1894, the 1901 census 1895 and the 1911 scan 1896. His birth entry would settle it.' }], links: [CENSUS_1911_OSE, CENSUS_1901_VINDING] },
+    valdemar_guldberg_1897: { findings: [{ differs: true, text: 'Both the 1901 and the 1911 census give 1898 and Esbjerg. In the 1911 scan the day is the 25th.' }], links: [CENSUS_1911_OSE, CENSUS_1901_VINDING] },
     christen_guldberg_jensen: {
       findings: [
-        { text: 'Joint proof (Claude + Gemini [A]): Claude found his 30 Oct 1885 Fjaltring wedding #3 (mason in Lemvig, aged 28) and 1914 Øse wedding; Gemini’s 1911 Øse census (23-2242644) explicitly gives his exact birth 15 Dec 1856 in Vandborg alongside son Jens Nejrup Guldberg Jensen (named after Jens Pedersen Nerup) — sealing [A · Direct]!' }
+        { text: 'Joint proof (Claude + Gemini [A]): Claude found his 30 Oct 1885 Fjaltring wedding #3 (mason in Lemvig, aged 28) and 1914 Øse wedding; Gemini’s 1911 Øse census (23-2242644) explicitly gives his exact birth 15 Dec 1856 in Vandborg alongside son Jens Nejrup Guldberg Jensen (named after Jens Pedersen Nerup) — sealing [A · Direct]!' },
+        { text: 'The 1901 census for Vinding, near Vejle, gives the same birth date and parish, and lists his daughter Marie with Jensine Marie’s exact birth date, 3 Jun 1889. That ties him to Karen’s mother directly.' }
       ],
       links: [
+        CENSUS_1901_VINDING,
         CENSUS_1911_OSE,
         WEDDING_FJALTRING_1885,
         BIRTH_JENSINE_1889,
