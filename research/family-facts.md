@@ -22,7 +22,7 @@ _As of 26 December 2026_
           - Andreas Peter's parents: **Niels Christian Schjønnemann** (born about 1838) and **Karen** (born about 1835)
             - Niels Christian's parents, very likely: **Peder Lauritsen Schjønnemann** (born 1811) and **Barbara Andersdatter** (born about 1813)
               - Peder's parents: farmer **Lauritz Jensen** (born 1773) and **Mette Hansdatter**, Tved in Dalby parish
-                - Lauritz's parents: farmer **Jens Andersen** and **Sophia Dorothea Lauritzdatter**; hers were probably **Lauritz Jespersen** and **Karen Hansdatter**, married 1745
+                - Lauritz's parents: farmer **Jens Andersen** and **Sophia Dorothea Lauritzdatter**; hers were **Lauritz Jespersen** and **Karen Hansdatter**, married 1745
                 - Mette's parents: parish bailiff **Hans Hansen** and **Catharina Clausdatter**, Tved
               - Barbara's parents: **Anders Jochumsen** (born about 1780) and **Maren Pedersdatter** (born about 1770)
                 - Anders's father, probably: **Jochum Andersen**
@@ -47,7 +47,7 @@ Grades follow the [genealogy skill](https://github.com/ItIsCuthNotCup/genealogy-
 | Lauritz Hørlyck | Laurids Hørlyk and Maren Iversen | A | Baptism, same birth date in 1940 |
 | Older Hørlyk line | See the list further down | B | Printed books quoting registers, not read in the registers |
 | Marie Jensine | Christen Jensen Guldberg and Marie Pedersen | A | Baptism, same birth date in 1940 |
-| Christen Jensen Guldberg | Jens Pedersen and Ane Marie Simonsen | C | Age, farm name and region only |
+| Christen Jensen Guldberg | Jens Pedersen and Ane Marie Simonsen | C | His baptism at Guldberg farm has been read, but nothing yet ties that boy to the mason in Dybe |
 | Poul Andreas Larsen | Carl Gustav Larsen and Anna Johanne Schjønnemann | A | Baptism and 1940 census |
 | Carl Gustav Larsen | Poul Larsen and Mathilde Gustavson | A | Baptism and both weddings |
 | Poul Larsen (1866) | Mette Cathrine Larsen | A | Baptism and wedding |
@@ -55,7 +55,7 @@ Grades follow the [genealogy skill](https://github.com/ItIsCuthNotCup/genealogy-
 | Mette Cathrine Larsen | Lars Poulsen and Kirstine Hansdatter | A | Baptism and transcribed censuses |
 | Kirstine Hansdatter | Hans Hansen and Karen Hindsdatter | A | Baptism and confirmation |
 | Karen Hindsdatter | Hindse Larsen and Sidsel Hansdatter | B | 1787 census, rare father's name, right age and parish |
-| Lars Poulsen | Povel Hansen and Maria Larsdatter | B | Ages at four weddings fit, no later record names them |
+| Lars Poulsen | Povel Hansen and Maria Larsdatter | B | Ages at four weddings and birthplace Kølstrup fit; a second Lars Povelsen fits less well; no later record names his parents |
 | Mathilde Gustavson | Olof Gustav Petterson and Maja Kajsa Svensdotter | B | Named in Danish records, Swedish registers not checked |
 | Anna Johanne Schjønnemann | Andreas Peter Schjønnemann and Maren Jensen | A | Baptism, wedding and 1901 census |
 | Andreas Peter Schjønnemann | Niels Christian Schjønnemann and Karen | B | Transcribed 1870 census, baptism not read |
@@ -65,7 +65,7 @@ Grades follow the [genealogy skill](https://github.com/ItIsCuthNotCup/genealogy-
 | Peder Lauritsen Schjønnemann | Lauritz Jensen and Mette Hansdatter | B | Baptism read in the original; rare name, parish and year match the man in Jordrup, but no single record ties the two together |
 | Lauritz Jensen | Jens Andersen and Sophia Dorothea Lauritzdatter | B | Baptism read in the original; right name, village and age for Peder's father, but his wedding entry gives no age |
 | Mette Hansdatter | Hans Hansen and Catharina Clausdatter | A | Named in her wedding entry, read in the original |
-| Sophie Lauritsdatter | Lauritz Jespersen and Karen Hansdatter | B | Forum researchers quoting the Vonsild and Dalby registers |
+| Sophie Lauritsdatter | Lauritz Jespersen and Karen Hansdatter | A | Two Dalby death entries, 1791 and 1795, name them as her parents |
 
 ## Confirmed
 
@@ -101,7 +101,7 @@ Grades follow the [genealogy skill](https://github.com/ItIsCuthNotCup/genealogy-
 ### Poul's family
 - Father: **Carl Gustav Larsen**, born 14 September 1891 in Åstrup near Haderslev. He was a coachman in 1917 and later a labourer. The 1940 census says 14/8 or 14/9, but the baptism and wedding entries both say September.
 - Mother: **Anna Johanne Schjønnemann**, born 26 December 1890 in Egtved parish. They married in Bramdrup on 2 November 1916, when both worked at Hvidsminde. [Wedding entry](https://arkivalieronline.rigsarkivet.dk/da/billedviser?bsid=160456#160456,26968188), [Poul's baptism](https://arkivalieronline.rigsarkivet.dk/da/billedviser?bsid=165667#165667,27829922)
-- Carl Gustav married his second wife, **Anna Marie** (born 15 May 1895), on 9 September 1921. So Anna Johanne had probably died by then, but her death has not been looked up.
+- Carl Gustav married his second wife, **Anna Marie** (born 15 May 1895), on 9 September 1921. The 1921 census calls him a widower, with Anne Marie Fredslund as his housekeeper, so Anna Johanne had died by then. Her death entry has not been looked up.
 - Children at Borgergade 10 in 1940: Poul, **Laurits** (30 May 1923), **Helga** (1926) and **Lydia** (1929), all born in Kolding. The younger three were born after the second marriage, so they are probably Poul's half-siblings. [1940 census](https://arkivalieronline.rigsarkivet.dk/da/billedviser?bsid=245269#245269,46736852)
 - The brother the book calls **Laurids**, married to **Ida**, is probably this Laurits.
 - The book also mentions a housekeeper called Andrea at Carl Gustav's home.
@@ -157,12 +157,13 @@ From [a thread by family researchers](https://forum.slaegt.dk/index.php/topic,11
 - The other parents suggested on the forum, Jens Lauritzen and Sille Jørgensdatter, were the family of the school clerk in Dalby.
 - **Lauritz Jensen**, widower of Tved, married **Mette Hansdatter** on 29 May 1802. She was the daughter of the parish bailiff **Hans Hansen** and **Catharina Clausdatter** of Tved. [Dalby 1802, no. 2](https://arkivalieronline.rigsarkivet.dk/da/billedviser?bsid=201221#201221,38112559)
 - I have read Peder's baptism in the original: **Peder Lauritsen Skjønnemand**, born 15 November 1811 and baptised the next day, son of farmer **Lauritz Jensen** and **Mette Hansdatter** in Tved. [Dalby 1811, no. 9](https://arkivalieronline.rigsarkivet.dk/da/billedviser?bsid=201221#201221,38112431)
-- What still rests on the forum is Sophia's own baptism in 1745 and her parents' wedding.
+- Sophia's parents are named in the Dalby death entries of 15 January 1791 and 3 January 1795, as **Lauritz Jespersen** and **Karen Hansdatter** of Almind (read during the comparison with the Gemini tree). Her baptism and their 1745 wedding still rest on the forum.
 
 ### Kølstrup
 - **Povel Hansen**, smallholder on Kølstrup Mark, was already dead when his son Rasmus was baptised in spring 1814. The mother was **Marie Larsdatter**. This is very likely the couple that had Lars in 1808. [Kølstrup births 1814–1823](https://www.virgo-fyn.dk/index.php/kirkeboger-odense-amt/bjerge-herred/336-kolstrup-1814-1823-fodte)
 
 ### Guldberg farm in Vandborg
+- **Christen Jensen** of Guldberg was entered in the Vandborg register on 15 December 1856, no. 7, son of **Jens Pedersen Nerup** and **Ane Marie Simonsdatter** (read during the comparison with the Gemini tree).
 - [A local study of the parish](http://vandborghistorie.dk/wp-content/uploads/2013/02/EjendomsOgFormueudviklingenVandborg1787_1834.pdf) names the farm's owners from 1787 to 1844. The farm changed hands several times and Jens Pedersen's family is not among them, so the surname probably comes from living there later.
 
 ## Hørlyk line further back, from the local history books
@@ -171,7 +172,7 @@ Lauritz's link to this family is now proven by his baptism. The generations belo
 The line back from Karen's father is:
 1. **Lauritz Hørlyk**, born 24 March 1853 in Hammelev, and **Maren Iversen**, daughter of Lorenz Iversen (1817–1890) and Maren Andresen Falk (died 1860)
 2. **Laurids Hansen Hørlyk** (1802–1857) and **Trine Kirstine Nissen** (died 1876), daughter of Nis Nissen (1766–1816) and Lucia Maria Ravn
-3. **Christian Nielsen** (1759–1819, drowned) and **Kirsten Laudsdatter Fallesen** (died 1844)
+3. **Christian Nielsen** (1759–1819, drowned) and **Kirsten Laudsdatter Fallesen** (died 1844). Two Øsby death entries, of 2 April 1796 and 9 March 1806, name her as the child of **Birthe Lauritzdatter** and **Lauritz Hansen Fallsen** of Råd (read during the comparison with the Gemini tree)
 4. **Niels Hansen** (1731–1805) and **Cathrine Marie Christiansdatter** (died 1816)
 5. **Hans Thamesen** (about 1693–1764) and **Ingeborg Jørgensdatter**
 6. **Thomas Nielsen Hørlyk** and **Sara**, of Styding
@@ -191,6 +192,7 @@ Sources: [Gamle slægter i Hammelev](https://slaegtsbibliotek.dk/2025/944254.pdf
 - **Karen M. Nielsen**, Katrinegade 50. She was listed as unmarried in the 1940s and was at that address from 1934.
 
 ## Doesn't add up yet
+- **Two boys called Lars Povelsen in Kølstrup parish:** the older Gemini tree says Lars Poulsen's parents were **Povel Larsen** and **Anne Sørensdatter**. Their son Lars is real: baptised 4 January 1807 and [confirmed in 1821](https://arkivalieronline.rigsarkivet.dk/da/billedviser?bsid=449060#449060,80673650), of Hunslev Mark. I still think ours is the 1808 boy. His weddings call him 21 in [October 1829](https://arkivalieronline.rigsarkivet.dk/da/billedviser?bsid=449070#449070,80673862), about 25 in [March 1834](https://arkivalieronline.rigsarkivet.dk/da/billedviser?bsid=449070#449070,80673866) and 30 in October 1838, and place his birth in Kølstrup, where the 1808 boy's family lived. The 1807 boy would have been 22, 27 and 31, and from Hunslev. Against this, I have not found the 1808 boy's confirmation, and he could have died young. The Kølstrup deaths from 1814 to 1823 would show that.
 - **When the kiosk opened:** the book says 6 December 1955 on one page and 1959 on another. A directory already lists it in 1958, so 1959 is too late.
 - **Erik's baptism:** the birth register says 5 July 1942 and the confirmation list says 14 June. The birth register is the better source.
 - **Where the shop was:** Nicolai remembered Katrinegade. The book and directories say Sct. Jørgens Gade.
@@ -200,7 +202,8 @@ Sources: [Gamle slægter i Hammelev](https://slaegtsbibliotek.dk/2025/944254.pdf
 - Lauritz and Marie Jensine's wedding on 8 May 1914: Kolding St Nicholas.
 - Christen Jensen Guldberg and Marie Pedersen's wedding: Dybe, late 1880 to February 1889.
 - Andreas Peter Schjønnemann and Maren Jensen's wedding: Egtved, August 1887 to 1891.
-- Lars Poulsen's confirmation: Kølstrup, 1823 and 1824.
+- Confirmation of the Lars baptised in 1808: Kølstrup, 1822 to 1824.
+- Lars Poulsen's death as a smallholder in Ladby: Kølstrup, 30 December 1883 to April 1886. The Lars Poulsen who died on 23 April 1885 was a retired farmer in Kertinge, aged 75, so he looks like someone else.
 - Povel Hansen: no one of a fitting age in Kølstrup in the transcribed 1801 census.
 - Erik's parents: open web searches of Danish gravestone, family and local history pages.
 - A Juhl family in Starup, that of Jørgen Lauritzen Juhl: its five children do not include Marie Magdalene.
