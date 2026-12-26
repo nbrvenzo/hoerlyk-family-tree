@@ -1162,6 +1162,53 @@ a:focus-visible,
   text-wrap: pretty;
 }
 
+.finding-list,
+.record-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.finding-list .is-differing {
+  padding-left: 10px;
+  border-left: 2px solid var(--branch-jensen);
+}
+
+.finding-list strong {
+  color: var(--ink-primary);
+}
+
+.record-link {
+  color: var(--ink-primary);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--border-control);
+  text-underline-offset: 3px;
+}
+
+.record-link:focus-visible {
+  outline: 2px solid var(--ink-primary);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .record-link:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+.record-note {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+
 .relation-list {
   display: flex;
   flex-direction: column;

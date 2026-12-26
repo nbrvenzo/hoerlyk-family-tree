@@ -1,6 +1,6 @@
 # Jytte & Lis — Family Tree (1400–2026)
 
-Interactive four-view genealogy visualizer starting from the two sisters **Jytte Mathiesen (née Larsen)** and **Lis Hørlyk Petersen (née Larsen)**, tracing all four grandparent lineages across **15 generations (193 direct ancestors · 210 documented relatives · 43 parishes · 51 archived primary parish scans)** across Denmark, Schleswig, and Sweden.
+Interactive four-view genealogy visualizer starting from the two sisters **Jytte Mathiesen (née Larsen)** and **Lis Hørlyk Petersen (née Larsen)**, tracing all four grandparent lineages across **15 generations (197 direct ancestors · 220 documented relatives · 44 parishes · 51 archived primary parish scans)** across Denmark, Schleswig, and Sweden.
 
 ## Four Grandparent Branches
 
@@ -8,6 +8,14 @@ Interactive four-view genealogy visualizer starting from the two sisters **Jytte
 - **Paternal grandmother — Anna Johanne Schjønnemann** *(Green)*: East Jutland — Dalby, Sønder Bjert, Hejls, Taps, Lejrskov, Jordrup, Læborg, Veerst & Andst back to 1718/1744.
 - **Maternal grandfather — Laurids Hørlyk** *(Plum)*: Sønderjylland — Hammelev, Øsby, Halk & Sønder Starup back to the 1661 Halk marriage of *frimand* **Simon Knudsen (Ytzen) of Langmose** (Frederik III 1663 privilege confirmation & 1675 Halk Kirke altar inscription) and via P. K. Hofmannsen’s *Slægten Ytzen* to 1400.
 - **Maternal grandmother — Jensine Marie Jensen** *(Amber)*: West Jutland (Vandborg, Tørring, Fjaltring, Trans, Ulfborg, Sønder Nissum back to 1690 Pilgård & the Herping first-cousin pedigree collapse) & Jyndevad, Burkal (Tønder Amt) back to 1745.
+
+## Two Sources, Kept Apart
+
+- `data/family-data.js` is the original tree and is not edited.
+- `data/our-research.js` is loaded after it and adds our own research: 10 people, exact dates where the tree had none or an approximate one, notes under **From Our Research**, and links under **Open the Records**. Where our records disagree with the original tree, the original value stays and the profile says **Differs**.
+- `research/` holds the fact list with every source and open question, the family book photos and an early draft.
+
+The two generations above Niels Hansen (Hans Thamesen and Ingeborg Jørgensdatter, Thomas Nielsen Hørlyk and Sara) come from printed local history books. They are graded `C` because the church registers behind them have not been read.
 
 ## Views & Controls
 

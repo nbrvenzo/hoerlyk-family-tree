@@ -280,7 +280,7 @@
     }
     const placeNames = cluster.places.map(pl => pl.name).slice(0, 4).join(', ');
     const more = cluster.places.length > 4 ? ` +${cluster.places.length - 4} more` : '';
-    const years = cluster.people.map(p => p.birthYear).filter(Boolean);
+    const years = cluster.people.filter(p => !p.birthYearEstimated).map(p => p.birthYear).filter(Boolean);
     const span = years.length ? `${Math.min(...years)} – ${Math.max(...years)}` : '';
     tooltip.innerHTML = `
       <div class="tooltip-title">${escapeHtml(cluster.primaryName)}</div>
@@ -324,6 +324,7 @@
       <div class="badge-row">
         <span class="gps-badge gps-${p.grade}">${escapeHtml(gradeLabel(p.grade))}</span>
         <span class="meta-pill">${escapeHtml(branch.label)}</span>
+        ${p.fromOurResearch ? '<span class="meta-pill">Added from our research</span>' : ''}
       </div>
 
       <div class="fact-grid">
@@ -378,6 +379,33 @@
         <div class="drawer-section">
           <h3 class="drawer-section-title">Primary Source</h3>
           <p class="drawer-prose">${escapeHtml(p.source)}</p>
+        </div>
+      `;
+    }
+
+    if (p.findings && p.findings.length) {
+      html += `
+        <div class="drawer-section">
+          <h3 class="drawer-section-title">From Our Research</h3>
+          <ul class="finding-list">
+            ${p.findings.map(f => `<li class="${f.differs ? 'is-differing' : ''}">${f.differs ? '<strong>Differs:</strong> ' : ''}${escapeHtml(f.text)}</li>`).join('')}
+          </ul>
+        </div>
+      `;
+    }
+
+    if (p.links && p.links.length) {
+      html += `
+        <div class="drawer-section">
+          <h3 class="drawer-section-title">Open the Records (${p.links.length})</h3>
+          <ul class="record-list">
+            ${p.links.map(l => `
+              <li>
+                <a class="record-link" href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)}<span class="sr-only"> (opens in a new tab)</span></a>
+                ${l.note ? `<span class="record-note">${escapeHtml(l.note)}</span>` : ''}
+              </li>
+            `).join('')}
+          </ul>
         </div>
       `;
     }
@@ -486,7 +514,7 @@
     drawerEyebrow.innerHTML = `<span>${escapeHtml(cluster.primaryRegion)} · ${cluster.places.length} ${cluster.places.length === 1 ? 'parish' : 'parishes'}</span>`;
 
     const sortedPeople = [...cluster.people].sort((a, b) => (a.birthYear || 9999) - (b.birthYear || 9999));
-    const years = sortedPeople.map(p => p.birthYear).filter(Boolean);
+    const years = sortedPeople.filter(p => !p.birthYearEstimated).map(p => p.birthYear).filter(Boolean);
     const span = years.length ? `${Math.min(...years)} – ${Math.max(...years)}` : '';
 
     let html = `
@@ -508,7 +536,7 @@
         <div class="relation-list">
           ${sortedPeople.map(p => {
             const pl = data.places[p.placeId];
-            const tag = `${p.birthYear || '?'}${cluster.places.length > 1 && pl ? ' · ' + pl.name.split(',')[0] : ''}`;
+            const tag = `${p.birthYearEstimated ? 'Year unknown' : p.birthYear || '?'}${cluster.places.length > 1 && pl ? ' · ' + pl.name.split(',')[0] : ''}`;
             return relationRowHtml(p, tag);
           }).join('')}
         </div>
@@ -712,7 +740,7 @@
             const pl = p.placeId ? data.places[p.placeId] : null;
             const placeL = pl ? `${pl.name} ${pl.region} ${pl.country}`.toLowerCase() : '';
             const roleL = (p.role || '').toLowerCase();
-            const hay = [nameL, roleL, p.birthDisplay, p.deathDisplay, p.notes, p.deed, `gen ${p.gen}`, `grade ${p.grade}`, placeL].join(' ').toLowerCase();
+            const hay = [nameL, roleL, p.birthDisplay, p.deathDisplay, p.notes, p.deed, ...(p.findings || []).map(f => f.text), `gen ${p.gen}`, `grade ${p.grade}`, placeL].join(' ').toLowerCase();
             if (!hay.includes(q)) return null;
             const score = nameL.startsWith(q) ? 4 : nameL.includes(q) ? 3 : (placeL.includes(q) || roleL.includes(q)) ? 2 : 1;
             return { p, score };
