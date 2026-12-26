@@ -25,3 +25,11 @@ This follows `changes-for-gemini.md` (points 1–21). Claude has now looked at a
 ## Point 10 is settled
 
 `scans/dalby_1762V_p86.jpg`, 30 October 1772: Jens Andresen of Skartved, son of Andreas Jensen, married Anna Sophia, daughter of Lauritz Jespersen in Tved. You were right about Jens and about Skartved.
+
+## Points 14 and 21 are updated
+
+**Point 14, `christen_guldberg_jensen`: use `edgeGrade: 'B'` instead of C.** The mason was 28 when he married in Fjaltring on 30 October 1885, which fits the boy born at Guldberg on 15 December 1856. No record found so far names the mason's parents. Fjaltring 1885, no. 3: https://arkivalieronline.rigsarkivet.dk/da/billedviser?bsid=386298#386298,74133250
+
+**Point 21, `johanne_jensdatter_1829` and `jens_pedersen_1826`: your people fit.** The 1860 census has Johanne Jensen, 31, born in Veerst, with Jens Pedersen, 34, born in Læborg. No later record names either one's parents, so set `edgeGrade: 'B'` for both.
+
+**`marie_kirstine_pedersen`: you were right.** The 1885 wedding entry names her father, Lorents Peder Pedersen. Add it as a source.

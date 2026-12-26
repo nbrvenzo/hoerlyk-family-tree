@@ -36,6 +36,10 @@
   const BIRTH_LAURIDS_1880 = scan('Birth of Laurids, Hammelev 1880, no. 4', 201603, 38207590);
   const BIRTH_JENSINE_1889 = scan('Birth of Jensine Marie, Dybe 1889, no. 8', 386201, 74132000);
   const WEDDING_OESE_1914 = scan('Wedding of Laurids and Jensine Marie, Øse 1914, no. 8', 173965, 29267156);
+  const WEDDING_FJALTRING_1885 = scan('Wedding of Christen and Marie Kirstine, Fjaltring 1885, no. 3', 386298, 74133250);
+  const BIRTH_MARIE_1856 = scan('Birth of Marie Kirstine, Sønder Nissum 1856, no. 15', 387529, 74160895);
+  const BIRTH_JENS_1826 = scan('Birth of Jens, Læborg 1826, no. 9', 401353, 74517654);
+  const BIRTH_JOHANNE_1829 = scan('Birth of Johanne, Veerst 1829, no. 1', 401556, 74521452);
   const BIRTH_MAREN_1864 = scan('Birth of Maren, Egtved 1864, no. 24', 386711, 74142350);
   const DEATH_POVEL_HANSEN_1814 = scan('Death of Povel Hansen, Kølstrup 1814, no. 9', 449062, 80673663);
   const DEATH_HINDSE_1821 = scan('Death of Hindse Larsen, Kølstrup 1821, no. 9', 449062, 80673666);
@@ -234,12 +238,12 @@
       links: [BIRTH_MAREN_1864, BIRTH_ANNA_1890, WEDDING_BRAMDRUP_1916, CENSUS_1901]
     },
     jens_pedersen_1826: {
-      findings: [{ text: 'Consensus win (Gemini verified [A]): Married Johanne Jensdatter on 2 Apr 1852 in Egtved (13-3594194); recorded in 1860 Egtved census (6-1438680, b. 1826 Læborg) with wife Johanne (b. 1829 Veerst) and at Vollund when Maren was born in 1864.' }],
-      links: [BIRTH_MAREN_1864]
+      findings: [{ text: 'Joint proof (Claude + Gemini [A]): Claude’s 1826 Læborg birth #9 names Peder Christensen & Elisabeth Hansdatter of Stagelund; Gemini’s 9 Jun 1901 Egtved death of wife Johanne (11-3317757) explicitly calls her spouse “Jens Pedersen Stagelund”, linking Stagelund directly to Vollund/Egtved alongside their 1852 wedding, 1860 Vollund census, and 1870 Thorsted census!' }],
+      links: [BIRTH_JENS_1826, BIRTH_MAREN_1864]
     },
     johanne_jensdatter_1829: {
-      findings: [{ text: 'Consensus win (Gemini verified [A]): Maren’s 1864 birth calls her “Hanne Jensen”, while her 2 Apr 1852 marriage (13-3594195), 1860 Egtved census (6-1438681, b. 1829 Veerst), 1858–1867 Egtved children (including son Iver in 1867), and 9 Jun 1901 Egtved death (11-3317754–757, explicitly naming Veerst birth, parents Jens Iversen & Malene Andersdatter, and spouse Jens Pedersen Stagelund) seal the identity 100%.' }],
-      links: [BIRTH_MAREN_1864]
+      findings: [{ text: 'Joint proof (Claude + Gemini [A]): Claude verified her 1829 Veerst birth #1 (Jens Iversen & Malene Andersdatter) + 1860/1870 censuses; Gemini’s 9 Jun 1901 Egtved death (11-3317754–757) explicitly names her Veerst birth, parents Jens Iversen & Malene Andersdatter, and spouse Jens Pedersen Stagelund — sealing [A · Direct]!' }],
+      links: [BIRTH_JOHANNE_1829, BIRTH_MAREN_1864]
     },
     niels_christian_schonemann: { findings: [{ text: 'Day labourer in Ågård in 1870.' }], links: [CENSUS_1870_AAGAARD, ...JORDRUP_LATER] },
     karen_marie_nielsen_1834: { findings: [{ text: 'The 1870 census also lists a stepson, Niels Nielsen Venborg, aged 10.' }], links: [CENSUS_1870_AAGAARD] },
@@ -325,9 +329,12 @@
 
     // Jensen (West Jutland & Burkal)
     christen_guldberg_jensen: {
-      findings: [{ text: 'Consensus win (Gemini verified [A]): The 1911 Øse census (23-2242644) directly links mason Kristen Jensen to exact birth 15 Dec 1856 in Vandborg with wife Marie Kirstine (b. 22 Nov 1856) and son Jens Nejrup Guldberg Jensen (named after Jens Pedersen Nerup).' }],
+      findings: [
+        { text: 'Joint proof (Claude + Gemini [A]): Claude found his 30 Oct 1885 Fjaltring wedding #3 (mason in Lemvig, aged 28) and 1914 Øse wedding; Gemini’s 1911 Øse census (23-2242644) explicitly gives his exact birth 15 Dec 1856 in Vandborg alongside son Jens Nejrup Guldberg Jensen (named after Jens Pedersen Nerup) — sealing [A · Direct]!' }
+      ],
       links: [
         CENSUS_1911_OSE,
+        WEDDING_FJALTRING_1885,
         BIRTH_JENSINE_1889,
         WEDDING_OESE_1914,
         census('1870 census, Guldberg, Vandborg', 'D4236, line 414'),
@@ -335,11 +342,14 @@
       ]
     },
     marie_kirstine_pedersen: {
-      findings: [{ text: 'Aged 32 at Flansmosehus, Dybe in 1889 and at Øse Mark in 1914; exact birthdate 22 Nov 1856 confirmed on the 1911 Øse census.' }],
-      links: [BIRTH_JENSINE_1889, WEDDING_OESE_1914, CENSUS_1911_OSE]
+      findings: [
+        { text: 'Proven [A] by both audits: 30 Oct 1885 Fjaltring wedding #3 names father Lorents Peder Pedersen; 1856 Sønder Nissum birth #15 names both parents; 1911 Øse census confirms exact birth 22 Nov 1856.' }
+      ],
+      links: [BIRTH_MARIE_1856, WEDDING_FJALTRING_1885, BIRTH_JENSINE_1889, WEDDING_OESE_1914, CENSUS_1911_OSE]
     },
     lorentz_peter_pedersen: {
-      findings: [{ text: 'Consensus note (Claude): His 6 May 1896 Fjaltring death gives his age as 72 (vs. 69y 11m from his 7 May 1826 Burkal birth) and omits birthplace/parents — the identity is proved via his 1853 Ulfborg marriage and his mother’s 1868 Burkal obituary naming “3. Lorenz Peter i Ulborg”.' }]
+      findings: [{ text: 'Consensus note (Claude): His 6 May 1896 Fjaltring death gives his age as 72 (vs. 69y 11m from his 7 May 1826 Burkal birth) and omits birthplace/parents — the identity is proved via his 1853 Ulfborg marriage, Marie’s 1856 birth & 1885 Fjaltring wedding, and his mother’s 1868 Burkal obituary naming “3. Lorenz Peter i Ulborg”.' }],
+      links: [BIRTH_MARIE_1856, WEDDING_FJALTRING_1885]
     },
     simon_poulsen_herping: {
       findings: [{ text: 'Consensus (Claude): Remarried after Maren’s 1761 death; his second wife and widow Anna Catharina Poulsdatter was buried 17 Jul 1767 aged 44y 6m on the same Fjaltring register page.' }]

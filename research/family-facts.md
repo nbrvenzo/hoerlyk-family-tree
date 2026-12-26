@@ -19,7 +19,9 @@ _As of 26 December 2026_
         - Mother: **Mathilde Gustavson** (born 1863 in Sweden), daughter of **Olof Gustav Petterson** and **Maja Kajsa Svensdotter**
       - Mother: **Anna Johanne Schjønnemann** (born 1890)
         - Parents: **Andreas Peter Schjønnemann** (born 1866) and **Maren Jensen** (born 1864)
-          - Maren's parents: **Jens Pedersen** and **Hanne Jensen** of Vollund, Egtved
+          - Maren's parents: **Jens Pedersen** (born 1826) and **Johanne "Hanne" Jensen** (born 1829), Vollund in Egtved
+            - Jens's parents, very likely: farmer **Peder Christensen** and **Elisabeth Hansdatter**, Stagelund in Læborg parish
+            - Hanne's parents, very likely: smallholder and smith **Jens Iversen** and **Malene Andersdatter**, Veerst
           - Andreas Peter's parents: **Niels Christian Schjønnemann** (born about 1838) and **Karen** (born about 1835)
             - Niels Christian's parents, very likely: **Peder Lauritsen Schjønnemann** (born 1811) and **Barbara Andersdatter** (born about 1813)
               - Peder's parents: farmer **Lauritz Jensen** (born 1773) and **Mette Hansdatter**, Tved in Dalby parish
@@ -31,8 +33,9 @@ _As of 26 December 2026_
       - Father: **Lauritz Hørlyck** (born 1880)
         - Parents: **Laurids (Lauritz) Hørlyk** and **Maren Iversen**; older line below
       - Mother: **Marie Jensine**, baptised Jensine Marie Jensen (born 1889)
-        - Parents: **Christen Jensen Guldberg** and **Marie Pedersen** (born about 1857)
-          - Christen's parents, a likely match only: **Jens Pedersen** and **Ane Marie Simonsen** of Guldberg farm, Vandborg
+        - Parents: **Christen Jensen Guldberg** and **Marie Kirstine Pedersen** (born 1856)
+          - Christen's parents, probably: **Jens Pedersen** and **Ane Marie Simonsen** of Guldberg farm, Vandborg
+          - Marie's parents: **Lorens Peder Pedersen** and **Marianne Christensen**, later of Fjaltring
 
 ## How sure each step back is
 Grades follow the [genealogy skill](https://github.com/ItIsCuthNotCup/genealogy-agent-skills) Nicolai chose: **A** a record names the parents and other sources agree, **B** probable, **C** possible, **D** unresolved.
@@ -48,7 +51,8 @@ Grades follow the [genealogy skill](https://github.com/ItIsCuthNotCup/genealogy-
 | Lauritz Hørlyck | Laurids Hørlyk and Maren Iversen | A | Baptism and wedding, same birth date in 1940 |
 | Older Hørlyk line | See the list further down | B | Printed books quoting registers, not read in the registers |
 | Marie Jensine | Christen Jensen Guldberg and Marie Pedersen | A | Baptism and wedding, same birth date in 1940 |
-| Christen Jensen Guldberg | Jens Pedersen and Ane Marie Simonsen | C | His baptism at Guldberg farm has been read, but nothing yet ties that boy to the mason in Dybe |
+| Christen Jensen Guldberg | Jens Pedersen and Ane Marie Simonsen | B | The boy born at Guldberg farm in December 1856 has the right name, and the mason was 28 at his wedding in October 1885, which fits; no record names the mason's parents |
+| Marie Kirstine Pedersen | Lorens Peder Pedersen and Marianne Christensen | A | Wedding entry names her father, and her birth entry both parents, at the right age |
 | Poul Andreas Larsen | Carl Gustav Larsen and Anna Johanne Schjønnemann | A | Baptism and 1940 census |
 | Carl Gustav Larsen | Poul Larsen and Mathilde Gustavson | A | Baptism and both weddings |
 | Poul Larsen (1866) | Mette Cathrine Larsen | A | Baptism and wedding |
@@ -60,6 +64,8 @@ Grades follow the [genealogy skill](https://github.com/ItIsCuthNotCup/genealogy-
 | Mathilde Gustavson | Olof Gustav Petterson and Maja Kajsa Svensdotter | B | Named in Danish records, Swedish registers not checked |
 | Anna Johanne Schjønnemann | Andreas Peter Schjønnemann and Maren Jensen | A | Baptism, wedding and 1901 census |
 | Maren Jensen | Jens Pedersen and Hanne Jensen | A | Birth entry, same date and parish as in the 1901 census |
+| Jens Pedersen (1826) | Peder Christensen and Elisabeth Hansdatter | B | Birth entry; parish and age fit two censuses, and he had a daughter Elisabeth; no later record names his parents |
+| Johanne "Hanne" Jensen | Jens Iversen and Malene Andersdatter | B | Birth entry; parish and age fit two censuses, and she had children called Iver and Malene; no later record names her parents |
 | Andreas Peter Schjønnemann | Niels Christian Schjønnemann and Karen | B | Transcribed 1870 census, baptism not read |
 | Niels Christian Schjønnemann | Peder Lauritsen Schjønnemann and Barbara Andersdatter | B | Rare name and birthplace, baptism not read |
 | Barbara Andersdatter | Anders Jochumsen and Maren Pedersdatter | B | Same household in 1834, transcription only |
@@ -120,6 +126,9 @@ Grades follow the [genealogy skill](https://github.com/ItIsCuthNotCup/genealogy-
 - In 1914 the wedding entry places Marie Jensine and her parents, mason **Kristen Jensen Guldberg** and **Marie Pedersen**, at Øse Mark, so the family had moved from Dybe to the Varde area.
 - Karen's mother was the daughter of mason **Christen Jensen Guldberg** and **Marie Pedersen**, aged 32, of Flansmosehus in Dybe. [Dybe 1889, no. 8](https://arkivalieronline.rigsarkivet.dk/da/billedviser?bsid=386201#386201,74132000)
 
+- **Christen Jensen**, mason of Lemvig, 28, and **Marie Kirstine Pedersen**, 28, married in Fjaltring on 30 October 1885. She was the daughter of smallholder **Lorents Peder Pedersen** of Fjaltring parish. The entry does not name his parents. [Fjaltring 1885, no. 3](https://arkivalieronline.rigsarkivet.dk/da/billedviser?bsid=386298#386298,74133250)
+- **Marie Kirstine Pedersen**: born 22 November 1856 and baptised 28 December, daughter of lodger **Lorens Peder Pedersen** and **Marianne Christensen** of Nørreklit. [Sønder Nissum 1856, no. 15](https://arkivalieronline.rigsarkivet.dk/da/billedviser?bsid=387529#387529,74160895)
+
 ### Larsen
 - Carl Gustav's parents, **Poul Larsen** and **Mathilde Gustavson**, married in Åstrup church on 24 October 1891, the day he was baptised. [Baptism](https://arkivalieronline.rigsarkivet.dk/da/billedviser?bsid=203021#203021,38502436), [wedding](https://arkivalieronline.rigsarkivet.dk/da/billedviser?bsid=203021#203021,38502538)
 - **Poul Larsen**: born 4 January 1866 in Ladby on Funen, a coachman and later a smallholder in Ødis. He is the pensioner living at Borgergade 10 in [1940](https://arkivalieronline.rigsarkivet.dk/da/billedviser?bsid=245269#245269,46736854), who gave the same birth date.
@@ -135,12 +144,16 @@ Grades follow the [genealogy skill](https://github.com/ItIsCuthNotCup/genealogy-
 
 ### Schjønnemann
 - **Maren Jensen**: born 14 September 1864 and baptised 23 October, daughter of smallholder **Jens Pedersen** and **Hanne Jensen** of Vollund. [Egtved 1864, no. 24](https://arkivalieronline.rigsarkivet.dk/da/billedviser?bsid=386711#386711,74142350)
+- **Jens Pedersen**: born 28 July 1826, son of farmer **Peder Christensen** and **Elisabeth Hansdatter** of Stagelund. [Læborg 1826, no. 9](https://arkivalieronline.rigsarkivet.dk/da/billedviser?bsid=401353#401353,74517654)
+- **Johanne "Hanne" Jensdatter**: born 7 February 1829, daughter of smallholder and smith **Jens Iversen** and **Malene Andersdatter** of Veerst. [Veerst 1829, no. 1](https://arkivalieronline.rigsarkivet.dk/da/billedviser?bsid=401556#401556,74521452)
 - Anna Johanne's parents were **Andreas Peter Schjønnemann** and **Maren Jensen**, aged 26, of Bølling Mark in 1890 and of Vonsild in 1916. [Egtved 1890, no. 30](https://arkivalieronline.rigsarkivet.dk/da/billedviser?bsid=384923#384923,74097928)
 
 ## Further back, from transcribed censuses
 These come from volunteers' transcriptions in the [Danish Demographic Database](https://ddd.dda.dk/soeg_person.asp), not from pages I have read myself. The codes find the entry there. Ages in old censuses can be a few years off.
 
 ### Schjønnemann
+- **1860, Vollund, Egtved** (D5321, line 920): **Jens Pedersen**, 34, smallholder and grocer (høker), born in Læborg, and **Johanne Jensen**, 31, born in Veerst, with Peder, 7, Elisabeth, 4, and Jens, 2.
+- **1870, Thorsted, Veerst** (D7766, line 55): the same couple, with Hans Christian, 9, Malene, 7, **Maren**, 5, and Iver, 2, all born in Egtved.
 - **1901, Brakker, Øster Starup parish** (D9853, line 1184): **Andreas Peter Schjønnemann**, born 30 March 1866 in Ågård, and **Maren Jensen**, born 14 September 1864 in Egtved, with Anna Johanne, born 26 December 1890, and Christian, born 19 July 1893. Anna Johanne's date matches her baptism.
 - **1870, Ågård** (E3583, line 122): Andreas Peter, 4, with his parents **Niels Christian Schjønnemann**, 30, day labourer, born in Jordrup, and **Karen**, 35, born in Nagbøl. His sister Bine Marie, 1, has the same name as Anna Johanne's godmother in 1891.
 - **1840, 1850 and 1860, Jordrup** (C5735 line 129, C5578 line 218, C5597 line 243): a Niels Christian, 2 in 1840, is the son of **Peder Lauritsen Schjønnemann**, day labourer, born about 1811 in Dalby south of Kolding, and **Barbara Andersdatter**. The rare name and birthplace fit, but his baptism has not been read.
@@ -190,7 +203,7 @@ Sources: [Gamle slægter i Hammelev](https://slaegtsbibliotek.dk/2025/944254.pdf
 
 ## Guesses
 - Marie Cecilie Bjerregaard may be the Marie Cäcilie Bjerregaard listed in an index of Flensburg marriages. No date or husband seen. Grade C.
-- Christen Jensen Guldberg may be the Christen Jensen, 13, at Guldberg farm in Vandborg in 1870 (D4236, line 414), son of **Jens Pedersen**, 63, and **Ane Marie Simonsen**, 51. His brother Simon used the surname Guldberg in 1880 and Vandborg is near Dybe. No record seen yet ties him to Dybe.
+- Christen Jensen Guldberg may be the Christen Jensen, 13, at Guldberg farm in Vandborg in 1870 (D4236, line 414), son of **Jens Pedersen**, 63, and **Ane Marie Simonsen**, 51. His brother Simon used the surname Guldberg in 1880 and Vandborg is near Dybe. The mason who married in Fjaltring in 1885 was 28, which fits, but no record seen yet names his parents. Grade B.
 - Lars Poulsen is very likely the Lars baptised in Kølstrup on 20 November 1808, son of **Povel Hansen** and **Maria Larsdatter**. The parish and his age at all four weddings fit, but no later record I have read names his parents. The same couple also had a daughter Mette Cathrine in 1809, the name Lars gave his own daughter. [Baptism](https://arkivalieronline.rigsarkivet.dk/da/billedviser?bsid=539219#539219,84788154)
 - Mathilde's home is probably today's Kräcklinge in Närke; the Swedish registers have not been checked.
 
@@ -210,7 +223,7 @@ Sources: [Gamle slægter i Hammelev](https://slaegtsbibliotek.dk/2025/944254.pdf
 - Erik's birth: both Kolding parishes, Vamdrup and Gammel Haderslev. It was then found in the Haderslev cathedral parish.
 - Lauritz and Marie Jensine's wedding on 8 May 1914: Kolding St Nicholas. It was then found in Øse, a lead from the Gemini tree.
 - A burial of Lars, son of Povel Hansen, as a child: Kølstrup, late 1808 to November 1822.
-- Christen Jensen Guldberg and Marie Pedersen's wedding: Dybe, late 1880 to February 1889.
+- Christen Jensen Guldberg and Marie Pedersen's wedding: Dybe, late 1880 to February 1889. It was then found in Fjaltring.
 - Andreas Peter Schjønnemann and Maren Jensen's wedding: Egtved, August 1887 to 1891.
 - Confirmation of the Lars baptised in 1808: Kølstrup, 1822 to 1824.
 - Lars Poulsen's death as a smallholder in Ladby: Kølstrup, 30 December 1883 to April 1886. The Lars Poulsen who died on 23 April 1885 was a retired farmer in Kertinge, aged 75, so he looks like someone else.
@@ -222,8 +235,8 @@ Sources: [Gamle slægter i Hammelev](https://slaegtsbibliotek.dk/2025/944254.pdf
 
 ## Still missing
 - Not being researched, at Nicolai's request (26 December 2026): anything further back on Erik's side
-- Proof of Christen Jensen Guldberg's parents, and Marie Pedersen's parents (no wedding found in Dybe from late 1880 to early 1889)
-- The births and parents of Jens Pedersen and Hanne Jensen of Vollund, and the baptisms of Andreas Peter and Niels Christian Schjønnemann (no wedding found in Egtved from August 1887 to 1891)
+- Proof of Christen Jensen Guldberg's parents, for example his death entry, probably in the Øse area after 1914
+- The baptisms of Andreas Peter and Niels Christian Schjønnemann (no wedding found in Egtved from August 1887 to 1891)
 - When Anna Johanne died
 - Parents of Jens Nielsen, and the weddings of Hans Hansen and Karen Hindsdatter and of Povel Hansen and Maria Larsdatter, on Funen
 - Who is in the old portrait on the Borgergade page of the book
