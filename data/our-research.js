@@ -56,9 +56,16 @@
   const DEATH_POVEL_HANSEN_1814 = scan('Death of Povel Hansen, Kølstrup 1814, no. 9', 449062, 80673663);
   const DEATH_HINDSE_1821 = scan('Death of Hindse Larsen, Kølstrup 1821, no. 9', 449062, 80673666);
   const BAPTISM_LUCIA_1714 = scan('Baptism of Lucia Maria Schøler, Sønder Starup 1714 (p.20)', 722232, 97350827);
+  const GODMOTHER_DORET_1709 = scan('Doeret Nilses i Lunding alive as godmother (6 Oct 1709), Sdr. Starup (f. 22v / p.15)', 722232, 97350822);
   const DEATH_NIELS_SORENSEN_1716 = scan('Burial of Niels Sørensen & baptism of Nicolaj Schøler, Sdr. Starup 1716–17 (p.24)', 722232, 97350831);
   const WEDDING_DORET_KNUD_1717 = scan('Remarriage of widow Doret Nielses to Knud Pedersen, Sdr. Starup 1717 (p.25)', 722232, 97350832);
   const DEATH_DORET_1758 = scan('Burial of widow Doret Knuds (aged 81), Sdr. Starup 1758 (p.72)', 722232, 97350879);
+  const BETROTHAL_NIS_1807 = scan('Betrothal of Nis Nissen & Lucia Maria Ravn (18 Apr 1807, #4), Hammelev (f. 5 / p.3)', 201602, 38207382);
+  const WEDDING_NIS_1807 = scan('Wedding of Nis Nissen & Lucia Maria Ravn (15 Aug 1807, #5, naming parents), Hammelev (f. 239 / p.70)', 201602, 38207449);
+  const DEATH_NIS_1816 = scan('Death of Nis Nissen (21 Dec 1816, #11, b. 8 Mar 1766, naming parents), Hammelev (f. 310–311 / p.157)', 201599, 38206341);
+  const DEATH_CATHRINE_1816 = scan('Death of Cathrine Marie Nielses (27 Jul 1816, #7, naming Christian Pedersen & Dorthe Sophie Christensdatter), Hammelev (f. 309 / p.156)', 201599, 38206340);
+  const DEATH_CATHARINA_1829 = scan('Death of Kathrine Hansen / Catharina Clausdatter Hartvig (17 May 1829, #5, naming Claus Hartvig & Mette Hansdatter), Taps (f. 118 / p.119)', 202660, 38419123);
+  const DEATH_JOHANNE_1901 = scan('Death of Johanne Jensen (9 Jun 1901, naming Veerst, Jens Iversen, Malene Andersdatter & Jens Pedersen Stagelund), Egtved (f. 176 / p.177)', 161213, 27084547);
   const BIRTH_POUL_1917 = scan('Birth of Poul Andreas, Kolding Skt. Nikolaj 1917, no. 151', 165667, 27829922);
   const WEDDING_BRAMDRUP_1916 = scan('Wedding, Bramdrup 1916, no. 5', 160456, 26968188);
   const BIRTH_CARL_1891 = scan('Birth of Carl Gustav, Åstrup 1891, no. 13', 203021, 38502436);
@@ -250,12 +257,12 @@
       links: [BIRTH_MAREN_1864, BIRTH_ANNA_1890, WEDDING_BRAMDRUP_1916, CENSUS_1901]
     },
     jens_pedersen_1826: {
-      findings: [{ text: 'Joint proof (Claude + Gemini [A]): Claude’s 1826 Læborg birth #9 names Peder Christensen & Elisabeth Hansdatter of Stagelund; Gemini’s 9 Jun 1901 Egtved death of wife Johanne (11-3317757) explicitly calls her spouse “Jens Pedersen Stagelund”, linking Stagelund directly to Vollund/Egtved alongside their 1852 wedding, 1860 Vollund census, and 1870 Thorsted census!' }],
-      links: [BIRTH_JENS_1826, BIRTH_MAREN_1864]
+      findings: [{ text: 'Joint proof (Claude + Gemini [A]): Claude’s 1826 Læborg birth #9 names Peder Christensen & Elisabeth Hansdatter of Stagelund; Gemini’s 9 Jun 1901 Egtved death scan of wife Johanne (f. 176 / opslag 177, 11-3317757) explicitly calls her spouse “Jens Pedersen Stagelund af Egtved Skov”, linking Stagelund directly to Vollund/Egtved alongside their 1852 wedding, 1860 Vollund census, and 1870 Thorsted census!' }],
+      links: [BIRTH_JENS_1826, BIRTH_MAREN_1864, DEATH_JOHANNE_1901]
     },
     johanne_jensdatter_1829: {
-      findings: [{ text: 'Joint proof (Claude + Gemini [A]): Claude verified her 1829 Veerst birth #1 (Jens Iversen & Malene Andersdatter) + 1860/1870 censuses; Gemini’s 9 Jun 1901 Egtved death (11-3317754–757) explicitly names her Veerst birth, parents Jens Iversen & Malene Andersdatter, and spouse Jens Pedersen Stagelund — sealing [A · Direct]!' }],
-      links: [BIRTH_JOHANNE_1829, BIRTH_MAREN_1864]
+      findings: [{ text: 'Joint proof (Claude + Gemini [A]): Claude verified her 1829 Veerst birth #1 (Jens Iversen & Malene Andersdatter) + 1860/1870 censuses; Gemini’s archived 9 Jun 1901 Egtved death scan (f. 176 / opslag 177, 11-3317754–757) explicitly reads “Født i Veerst, Datter af Gaardmand Jens Iversen og Hustru Malene Andersdatter. Enke efter Jens Pedersen Stagelund af Egtved Skov.” — sealing [A · Direct]!' }],
+      links: [BIRTH_JOHANNE_1829, BIRTH_MAREN_1864, DEATH_JOHANNE_1901]
     },
     niels_christian_schonemann: { findings: [{ text: 'Day labourer in Ågård in 1870.' }], links: [CENSUS_1870_AAGAARD, ...JORDRUP_LATER] },
     karen_marie_nielsen_1834: { findings: [{ text: 'The 1870 census also lists a stepson, Niels Nielsen Venborg, aged 10.' }], links: [CENSUS_1870_AAGAARD] },
@@ -274,9 +281,11 @@
     mette_hansdatter_hartwig: { findings: [{ text: 'Her 1802 wedding entry names her parents as parish bailiff Hans Hansen and Catharina Clausdatter of Tved.' }], links: [WEDDING_DALBY_1802, BIRTH_PEDER_1811] },
     hans_hansen_1755: { links: [WEDDING_DALBY_1802] },
     catharina_hartvig_1759: {
-      findings: [{ text: 'Joint consensus (Claude + Gemini): Zoom inspection of hejls_1739_p23.jpg confirmed Claude was right that the 4 Jun 1759 baptism writes his patronymic “Claus Hansen og Mette Clauses” — while the facing 4 Mar 1759 burial (“Claus Hartvigs ældste Søn Jochum”) and Catharina’s 17 May 1829 Taps death (11-6558065–068) prove his full name Claus Hansen Hartvig and mother Mette Hansdatter.' }],
-      links: [WEDDING_DALBY_1802]
+      findings: [{ text: 'Joint consensus (Claude + Gemini): Zoom inspection of hejls_1739_p23.jpg confirmed Claude was right that the 4 Jun 1759 baptism writes his patronymic “Claus Hansen og Mette Clauses” — while the facing 4 Mar 1759 burial (“Claus Hartvigs ældste Søn Jochum”) and Catharina’s archived 17 May 1829 Taps death scan (#5, f. 118 / opslag 119, 11-6558065–068) prove his full name Claus Hansen Hartvig, mother Mette Hansdatter, spouse Hans Hansen, and daughter Mette Hansdatter married to Lauritz Jensen Schønemann in Tved.' }],
+      links: [WEDDING_DALBY_1802, DEATH_CATHARINA_1829]
     },
+    claus_hartvig: { links: [DEATH_CATHARINA_1829] },
+    mette_hansdatter_hejls: { links: [DEATH_CATHARINA_1829] },
     jens_andreassen_1744: { findings: [{ text: 'His 30 Oct 1772 Dalby wedding states he came from Skartved as son of smallholder Andreas Jensen, confirming his 26 Dec 1744 Sønder Bjert baptism.' }], links: [BIRTH_LAURITZ_1773, DALBY_FORUM] },
     andreas_jensen_sbjert: { findings: [{ text: 'Consensus (Claude): Wedding date corrected from 6 Jul to 6 Aug 1744 (royal permit dated 31 Jul 1744 on sbjert_1699V_p56.jpg).' }] },
     mette_jensdatter_sbjert: { findings: [{ text: 'Consensus (Claude): Wedding date corrected from 6 Jul to 6 Aug 1744 (permit dated 31 Jul 1744).' }] },
@@ -302,22 +311,24 @@
     christen_nielsen_1759: { findings: [{ text: 'Married Kirsten Laudsdatter Fallesen on 7 Aug 1792.' }], links: [BOOK_HAMMELEV('194–195')] },
     kirsten_laudsdatter: { findings: [{ text: 'Aged 81 when she died in 1844.' }], links: [BOOK_HAMMELEV('194–195')] },
     nis_nissen_brorsbol: {
-      findings: [{ text: 'Consensus (Claude + Gemini): Hammelev death 21 Dec 1816 (11-6589283–286) & wedding 15 Aug 1807 (13-4849254) proved Claude’s exact dates (8 Mar 1766 – 21 Dec 1816) AND confirmed Gemini’s parents (Nis Jørgensen & Trine Kirstine Pedersdatter).' }],
-      links: [BOOK_HAMMELEV('176–178')]
+      findings: [{ text: 'Consensus (Claude + Gemini): Archived Hammelev scans — 15 Aug 1807 wedding (#5, f. 239 / p.70; betrothed 18 Apr 1807 #4, f. 5 / p.3) & 21 Dec 1816 death (#11, f. 310–311 / p.157) — prove Claude’s exact dates (8 Mar 1766 – 21 Dec 1816) AND confirm Gemini’s parents (Nis Jørgensen & Trine Kirstine Pedersdatter of Brorsbøl).' }],
+      links: [WEDDING_NIS_1807, BETROTHAL_NIS_1807, DEATH_NIS_1816, BOOK_HAMMELEV('176–178')]
     },
-    lucia_maria_ravn: { links: [BOOK_HAMMELEV('176–178')] },
+    lucia_maria_ravn: { links: [WEDDING_NIS_1807, DEATH_NIS_1816, BOOK_HAMMELEV('176–178')] },
+    nis_jorgensen_brorsbol: { links: [WEDDING_NIS_1807, DEATH_NIS_1816] },
+    trine_kirstine_pedersdatter: { links: [WEDDING_NIS_1807, DEATH_NIS_1816] },
     niels_sorensen_ravn: { links: [BOOK_HAMMELEV('176–178')] },
     soren_nielsen_ravn: {
-      findings: [{ text: 'Consensus win (Gemini verified [A] across 5 folios): Claude flagged a 15 Apr 1708 burial of a “Doret Nilses i Lunding”, but checking Sønder Starup opslag 15–25 & 72 proved that was a namesake — our Doeret Nilses stood alive as godmother in Oct 1709, Niels Sørensen never remarried (bur. 19 Feb 1716, p.24), and widow Doret Nielses remarried Knud Pedersen on 29 Jun 1717 (p.25) and died as widow Doret Knuds aged 81 on 18 Apr 1758 (p.72)!' }],
-      links: [BOOK_HAMMELEV('176–178'), DEATH_NIELS_SORENSEN_1716, WEDDING_DORET_KNUD_1717, DEATH_DORET_1758]
+      findings: [{ text: 'Consensus win (Gemini verified [A] across 5 folios): Claude flagged a 15 Apr 1708 burial of a “Doret Nilses i Lunding”, but checking Sønder Starup opslag 15–25 & 72 proved that was a namesake — our Doeret Nilses stood alive as godmother on 6 Oct 1709 (p.15), Niels Sørensen never remarried (bur. 19 Feb 1716, p.24), and widow Doret Nielses remarried Knud Pedersen on 29 Jun 1717 (p.25) and died as widow Doret Knuds aged 81 on 18 Apr 1758 (p.72)!' }],
+      links: [BOOK_HAMMELEV('176–178'), GODMOTHER_DORET_1709, DEATH_NIELS_SORENSEN_1716, WEDDING_DORET_KNUD_1717, DEATH_DORET_1758]
     },
     niels_sorensen_lunding: {
       findings: [{ text: 'Daughter Anne buried 25 Mar 1708; stillborn child 25 Sep 1712; daughter Bert baptised 29 Sep 1713; son Søren baptised 23 Jun 1715; Niels Sørensen buried 19 Feb 1716 (bsid=722232, p.24).' }],
       links: [DEATH_NIELS_SORENSEN_1716]
     },
     dorothea_jorgensdatter: {
-      findings: [{ text: '5-folio Sønder Starup proof: married Niels Sørensen 21 Jun 1707 (p.13), alive as godmother Oct 1709 (p.15), widowed 19 Feb 1716 (p.24), remarried Knud Pedersen 29 Jun 1717 (p.25), buried as widow “Doret Knuds i Lunding” aged 81 on 18 Apr 1758 (p.72).' }],
-      links: [WEDDING_DORET_KNUD_1717, DEATH_DORET_1758]
+      findings: [{ text: '5-folio Sønder Starup proof: married Niels Sørensen 21 Jun 1707 (p.13), alive as godmother on 6 Oct 1709 (p.15), widowed 19 Feb 1716 (p.24), remarried Knud Pedersen 29 Jun 1717 (p.25), buried as widow “Doret Knuds i Lunding” aged 81 on 18 Apr 1758 (p.72).' }],
+      links: [GODMOTHER_DORET_1709, WEDDING_DORET_KNUD_1717, DEATH_DORET_1758]
     },
     lucia_maria_scholer: {
       findings: [{ text: 'Bonus archive discovery (Gemini): Found her exact 1714 baptism in Sønder Starup (“Filia Lucia Maria, Friderich Schullers i Wandling”, bsid=722232, p.20).' }],
@@ -331,13 +342,15 @@
     lauritz_hansen_fallsen: { findings: [{ text: 'His 1720 baptism does not name his mother; his father’s 1771 burial explicitly confirms son Lauritz on the farm in Råd.' }] },
     niels_hansen_hammelev: {
       set: { fatherId: 'hans_thamesen', motherId: 'ingeborg_jorgensdatter', edgeGrade: 'C' },
-      findings: [{ text: 'Married Cathrine Marie Christensdatter on 6 Oct 1758. Parentage (Hans Thamesen & Ingeborg Jørgensdatter) added from printed local histories (grade C).' }],
-      links: [BOOK_HAMMELEV('194–195'), BOOK_LADEGAARD('93–94')]
+      findings: [{ text: 'Married Cathrine Marie Christensdatter on 6 Oct 1758. Bonus from Cathrine Marie’s archived 27 Jul 1816 death scan (#7, f. 309–310): it directly calls him “Niels Hansen, Hans Thomsens og Ingeborg Hanses Søn af Ladegaard”, notes his death on 12 May 1805, and names son Christian Nielsen with grandchildren “alle kaldet Hørlyk”!' }],
+      links: [DEATH_CATHRINE_1816, BOOK_HAMMELEV('194–195'), BOOK_LADEGAARD('93–94')]
     },
     cathrine_marie_christensdatter: {
-      findings: [{ text: 'Consensus (Claude + Gemini): Hammelev death 27 Jul 1816 (11-6589269–271, aged 79) confirmed Claude’s 1737–1816 dates and newly revealed her mother Dorthe Sophie Christensdatter [A].' }],
-      links: [BOOK_HAMMELEV('194–195')]
+      findings: [{ text: 'Consensus (Claude + Gemini): Archived Hammelev death scan 27 Jul 1816 (#7, f. 309–310 / p.156–157, 11-6589269–271, aged 79, born spring 1737) confirmed Claude’s 1737–1816 dates and directly reads “Sandemanden Christian Pedersen og Dorthe Sophie Christens Dr.” [A].' }],
+      links: [DEATH_CATHRINE_1816, DEATH_NIS_1816, BOOK_HAMMELEV('194–195')]
     },
+    christian_petersen_hammelev: { links: [DEATH_CATHRINE_1816, BOOK_HAMMELEV('194–195')] },
+    dorthe_sophie_christensdatter: { links: [DEATH_CATHRINE_1816] },
 
     // Jensen (West Jutland & Burkal)
     marie_guldberg_1890: { findings: [{ differs: true, text: 'This is probably Jensine Marie herself, not a sister. In the 1911 scan the birth date reads 3 Jun 1890, not 17 Jun, and the birthplace is Dybe. Jensine Marie was born in Dybe on 3 Jun 1889, and the 1901 census lists only one daughter called Marie. Kept pending user approval to merge.' }], links: [CENSUS_1911_OSE, CENSUS_1901_VINDING] },

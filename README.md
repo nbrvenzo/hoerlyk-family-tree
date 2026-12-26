@@ -1,6 +1,6 @@
 # Jytte & Lis — Family Tree (Primary to 1661 · Monograph to 1400)
 
-Interactive five-view genealogy visualizer starting from the two sisters **Jytte Mathiesen (née Larsen)** and **Lis Hørlyk Petersen (née Larsen)**, tracing all four grandparent lineages across **15 generations (195 direct ancestors · 227 documented relatives · 48 plotted parishes · 61 archived primary parish & census scans)** across Denmark, Schleswig, and Sweden. All links before Simon Knudsen’s 1661 Halk marriage rest on named regional monographs (*Slægten Ytzen*, including its documented 1410–1520 gap `[D]`).
+Interactive five-view genealogy visualizer starting from the two sisters **Jytte Mathiesen (née Larsen)** and **Lis Hørlyk Petersen (née Larsen)**, tracing all four grandparent lineages across **15 generations (195 direct ancestors · 227 documented relatives · 48 plotted parishes · 67 archived primary parish & census scans)** across Denmark, Schleswig, and Sweden. All links before Simon Knudsen’s 1661 Halk marriage rest on named regional monographs (*Slægten Ytzen*, including its documented 1410–1520 gap `[D]`).
 
 ## Four Grandparent Branches
 
