@@ -1,21 +1,21 @@
 # Jytte & Lis — Family Tree (1400–2026)
 
-Interactive four-view genealogy visualizer starting from the two sisters **Jytte Mathiesen (née Larsen)** and **Lis Hørlyk Petersen (née Larsen)**, tracing all four grandparent lineages across **15 generations (197 direct ancestors · 220 documented relatives · 44 parishes · 51 archived primary parish scans)** across Denmark, Schleswig, and Sweden.
+Interactive four-view genealogy visualizer starting from the two sisters **Jytte Mathiesen (née Larsen)** and **Lis Hørlyk Petersen (née Larsen)**, tracing all four grandparent lineages across **15 generations (195 direct ancestors · 224 documented relatives · 44 plotted parishes · 54 archived primary parish & census scans)** across Denmark, Schleswig, and Sweden.
 
 ## Four Grandparent Branches
 
-- **Paternal grandfather — Carl Gustav Larsen** *(Blue)*: Ladby, Kølstrup (Funen) back to 1713/1743 & Kräcklinge, Örebro län (Sweden).
+- **Paternal grandfather — Carl Gustav Larsen** *(Blue)*: Ladby, Kølstrup (Funen) back to 1746/1774 & Kräcklinge, Örebro län (Sweden).
 - **Paternal grandmother — Anna Johanne Schjønnemann** *(Green)*: East Jutland — Dalby, Sønder Bjert, Hejls, Taps, Lejrskov, Jordrup, Læborg, Veerst & Andst back to 1718/1744.
 - **Maternal grandfather — Laurids Hørlyk** *(Plum)*: Sønderjylland — Hammelev, Øsby, Halk & Sønder Starup back to the 1661 Halk marriage of *frimand* **Simon Knudsen (Ytzen) of Langmose** (Frederik III 1663 privilege confirmation & 1675 Halk Kirke altar inscription) and via P. K. Hofmannsen’s *Slægten Ytzen* to 1400.
 - **Maternal grandmother — Jensine Marie Jensen** *(Amber)*: West Jutland (Vandborg, Tørring, Fjaltring, Trans, Ulfborg, Sønder Nissum back to 1690 Pilgård & the Herping first-cousin pedigree collapse) & Jyndevad, Burkal (Tønder Amt) back to 1745.
 
-## Two Sources, Kept Apart
+## Gemini × Claude Peer-Reviewed Consensus
 
-- `data/family-data.js` is the original tree and is not edited.
-- `data/our-research.js` is loaded after it and adds our own research: 10 people, exact dates where the tree had none or an approximate one, notes under **From Our Research**, and links under **Open the Records**. Where our records disagree with the original tree, the original value stays and the profile says **Differs**.
-- `research/` holds the fact list with every source and open question, the family book photos and an early draft.
+Every disagreement between Gemini’s original tree and Claude’s independent archival audit was re-tested directly against primary Danish church registers and censuses (Arkivalieronline / Rigsarkivet & Link-Lives). See **[CONSENSUS_AUDIT.md](CONSENSUS_AUDIT.md)** for the complete 9-point voting record and primary rulings.
 
-The two generations above Niels Hansen (Hans Thamesen and Ingeborg Jørgensdatter, Thomas Nielsen Hørlyk and Sara) come from printed local history books. They are graded `C` because the church registers behind them have not been read.
+- `data/family-data.js` holds the merged, primary-verified consensus tree (including the corrected 1808 Kølstrup Funen branch, 1766–1816 Nis Nissen dates, 1911 Øse Guldberg census proof, newly discovered mother Dorthe Sophie Christensdatter, and Erik Petersen’s 1942 Haderslev Vor Frue birth entry).
+- `data/our-research.js` overlays printed local-history Hørlyk generations (`Hans Thamesen` → `Thomas Nielsen Hørlyk`, graded `C` pending direct folio inspection), 6 additional siblings, **Consensus & Research Notes**, and **84 clickable `Open the Records` archive links**.
+- `research/` holds Claude’s archival fact sheet, the family book photos, and the early draft.
 
 ## Views & Controls
 

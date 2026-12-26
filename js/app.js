@@ -324,7 +324,7 @@
       <div class="badge-row">
         <span class="gps-badge gps-${p.grade}">${escapeHtml(gradeLabel(p.grade))}</span>
         <span class="meta-pill">${escapeHtml(branch.label)}</span>
-        ${p.fromOurResearch ? '<span class="meta-pill">Added from our research</span>' : ''}
+        ${p.fromOurResearch ? '<span class="meta-pill">Consensus addition</span>' : ''}
       </div>
 
       <div class="fact-grid">
@@ -386,7 +386,7 @@
     if (p.findings && p.findings.length) {
       html += `
         <div class="drawer-section">
-          <h3 class="drawer-section-title">From Our Research</h3>
+          <h3 class="drawer-section-title">Consensus &amp; Research Notes</h3>
           <ul class="finding-list">
             ${p.findings.map(f => `<li class="${f.differs ? 'is-differing' : ''}">${f.differs ? '<strong>Differs:</strong> ' : ''}${escapeHtml(f.text)}</li>`).join('')}
           </ul>
