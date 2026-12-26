@@ -126,6 +126,7 @@
     helga_larsen_1926: { set: { birthDisplay: '3 Apr 1926' }, links: [CENSUS_1940_BORGERGADE] },
     lydia_larsen_1929: { set: { birthDisplay: '23 May 1929' }, links: [CENSUS_1940_BORGERGADE] },
     erna_horlyk: { set: { birthYear: 1914, birthDisplay: '2 Nov 1914' }, findings: [{ text: 'The 1940 census gives her exact birth date. The tree had about 1915.' }], links: [CENSUS_1940_AAGADE] },
+    aage_horlyk: { findings: [{ text: 'The 1921 census gives 10 January. The year looks like 1917 but has been corrected.' }] },
     elna_horlyk: { set: { birthYear: 1923, birthDisplay: '27 Sep 1923' }, findings: [{ text: 'The 1940 census gives her exact birth date. The tree had about 1921, so she was younger than Ejgil.' }], links: [CENSUS_1940_AAGADE] },
     ejgil_horlyk: { set: { birthYear: 1921, birthDisplay: '20 Oct 1921' }, findings: [{ text: 'The 1940 census gives his exact birth date. The tree had about 1924, so he was older than Elna.' }], links: [CENSUS_1940_AAGADE] },
     bent_horlyk: { findings: [{ differs: true, text: 'The 1940 census says 27 Aug 1931. The tree’s date, 8 Jul 1931, cites his birth entry, which we have not read.' }], links: [CENSUS_1940_AAGADE] },
@@ -146,7 +147,7 @@
       links: [BIRTH_ANNA_1890, WEDDING_BRAMDRUP_1916, BIRTH_POUL_1917, CENSUS_1901]
     },
     laurids_horlyk_1880: { findings: [{ text: 'Baptised on 26 Mar 1880. The birth date in that entry matches the 1940 census exactly, which proves the link to the Hørlyk family of Jernhyt.' }, { text: 'We have read his wedding entry in Øse. It names his parents as Laurids Hørlyk and Maren Iversen of Jernhyt. He was then a journeyman mason in Kolding.' }], links: [BIRTH_LAURIDS_1880, WEDDING_OESE_1914, CENSUS_1940_AAGADE] },
-    augusta_horlyk: { findings: [{ differs: true, text: 'The book on Ladegaard lists a daughter Auguste born in 1889. The tree says about 1884.' }], links: [BOOK_LADEGAARD('270–271')] },
+    augusta_horlyk: { findings: [{ differs: true, text: 'The 1921 census gives 16 January and a corrected year that looks like 1888, and the book on Ladegaard says 1889. The tree says about 1884.' }], links: [BOOK_LADEGAARD('270–271')] },
     jensine_marie_jensen: { findings: [{ text: 'Baptised at home on 23 Jun 1889 and in church on 18 Aug 1889. Her parents lived at Flansmosehus in Dybe.' }, { text: 'We have read her wedding entry in Øse. It names the same parents, who had moved to Øse Mark by 1914.' }], links: [BIRTH_JENSINE_1889, WEDDING_OESE_1914, CENSUS_1940_AAGADE] },
 
     // Larsen
