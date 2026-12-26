@@ -35,6 +35,14 @@
   const CONF_ERIK_1956 = scan('Confirmation of Erik Petersen, Vamdrup 1956, no. 17', 171309, 28755878);
   const BIRTH_LAURIDS_1880 = scan('Birth of Laurids, Hammelev 1880, no. 4', 201603, 38207590);
   const BIRTH_JENSINE_1889 = scan('Birth of Jensine Marie, Dybe 1889, no. 8', 386201, 74132000);
+  const WEDDING_OESE_1914 = scan('Wedding of Laurids and Jensine Marie, Øse 1914, no. 8', 173965, 29267156);
+  const BIRTH_MAREN_1864 = scan('Birth of Maren, Egtved 1864, no. 24', 386711, 74142350);
+  const DEATH_POVEL_HANSEN_1814 = scan('Death of Povel Hansen, Kølstrup 1814, no. 9', 449062, 80673663);
+  const DEATH_HINDSE_1821 = scan('Death of Hindse Larsen, Kølstrup 1821, no. 9', 449062, 80673666);
+  const BAPTISM_LUCIA_1714 = scan('Baptism of Lucia Maria Schøler, Sønder Starup 1714 (p.20)', 722232, 97350827);
+  const DEATH_NIELS_SORENSEN_1716 = scan('Burial of Niels Sørensen & baptism of Nicolaj Schøler, Sdr. Starup 1716–17 (p.24)', 722232, 97350831);
+  const WEDDING_DORET_KNUD_1717 = scan('Remarriage of widow Doret Nielses to Knud Pedersen, Sdr. Starup 1717 (p.25)', 722232, 97350832);
+  const DEATH_DORET_1758 = scan('Burial of widow Doret Knuds (aged 81), Sdr. Starup 1758 (p.72)', 722232, 97350879);
   const BIRTH_POUL_1917 = scan('Birth of Poul Andreas, Kolding Skt. Nikolaj 1917, no. 151', 165667, 27829922);
   const WEDDING_BRAMDRUP_1916 = scan('Wedding, Bramdrup 1916, no. 5', 160456, 26968188);
   const BIRTH_CARL_1891 = scan('Birth of Carl Gustav, Åstrup 1891, no. 13', 203021, 38502436);
@@ -158,21 +166,30 @@
       links: [BIRTH_ANNA_1890, WEDDING_BRAMDRUP_1916, BIRTH_POUL_1917, CENSUS_1901]
     },
     laurids_horlyk_1880: {
-      findings: [{ text: 'Baptised on 26 Mar 1880. His exact birth date (13 Feb 1880) matches the 1940 census, proving his link to the Jernhyt Hørlyk line.' }],
-      links: [BIRTH_LAURIDS_1880, CENSUS_1940_AAGADE]
+      findings: [
+        { text: 'Baptised on 26 Mar 1880. His exact birth date (13 Feb 1880) matches the 1940 census, proving his link to the Jernhyt Hørlyk line.' },
+        { text: 'His 8 May 1914 wedding entry in Øse (no. 8) names his parents Laurids Hørlyk & Maren Iversen of Jernhyt and lists him as a journeyman mason in Kolding.' }
+      ],
+      links: [BIRTH_LAURIDS_1880, WEDDING_OESE_1914, CENSUS_1940_AAGADE]
     },
     augusta_horlyk: {
-      findings: [{ text: 'Consensus (Claude + Gemini): Re-reading the 1921 Ågade 3 census confirmed Claude’s 1889 year and established her exact birthdate as 16 Jan 1889 in Jernhyt.' }],
+      findings: [{ text: 'Consensus (Claude + Gemini): Re-reading the 1921 Ågade 3 census confirmed 16 Jan with a corrected year (1888/1889), matching 1889 in Gamle slægter i Ladegaard.' }],
       links: [BOOK_LADEGAARD('270–271')]
     },
     jensine_marie_jensen: {
-      findings: [{ text: 'Baptised at home on 23 Jun 1889 and in church on 18 Aug 1889. Her parents lived at Flansmosehus in Dybe.' }],
-      links: [BIRTH_JENSINE_1889, CENSUS_1940_AAGADE]
+      findings: [
+        { text: 'Baptised at home on 23 Jun 1889 and in church on 18 Aug 1889. Her parents lived at Flansmosehus in Dybe.' },
+        { text: 'Her 8 May 1914 wedding entry in Øse (no. 8) places her parents, mason Kristen Jensen Guldberg and Marie Pedersen, at Øse Mark.' }
+      ],
+      links: [BIRTH_JENSINE_1889, WEDDING_OESE_1914, CENSUS_1940_AAGADE]
     },
 
     // Larsen (Funen & Sweden)
     paul_larsen_1866: {
-      findings: [{ text: 'Born to unmarried mother Mette Cathrine Larsen; the register names farmhand Jens Nielsen as father.' }],
+      findings: [
+        { text: 'Born to unmarried mother Mette Cathrine Larsen; the register names farmhand Jens Nielsen as father.' },
+        { text: 'Consensus (Claude): The 1921 Ødis census scan also records an unmarried daughter Anna Larsen (b. 19 Sep 1898, added to the tree).' }
+      ],
       links: [BIRTH_POUL_1866, WEDDING_AASTRUP_1891, scan('1940 census, Borgergade 10, Kolding (Poul’s page)', 245269, 46736854)]
     },
     mathilde_gustavsdatter: { findings: [{ text: 'Her parents are named in Danish records only; Kräcklinge (Örebro län) Swedish registers await inspection.' }], links: [WEDDING_AASTRUP_1891, BIRTH_CARL_1891] },
@@ -191,23 +208,39 @@
         scan('First wedding, Kølstrup 1829', 449070, 80673862),
         scan('Second wedding, Kølstrup, March 1834', 449070, 80673866),
         scan('Third wedding, Kølstrup, December 1836', 449070, 80673869),
+        scan('Kølstrup burials from 1809', 539219, 84788194),
+        DEATH_POVEL_HANSEN_1814,
         web('Kølstrup births, 1814–1823', 'https://www.virgo-fyn.dk/index.php/kirkeboger-odense-amt/bjerge-herred/336-kolstrup-1814-1823-fodte', 'Transcription'),
         ...LADBY_LATER
       ]
     },
-    povel_hansen_1774: { links: [BAPTISM_LARS_1808] },
+    povel_hansen_1774: { links: [BAPTISM_LARS_1808, DEATH_POVEL_HANSEN_1814] },
     maria_larsdatter_1786: { links: [BAPTISM_LARS_1808] },
     kirstine_hansdatter_1808: {
       links: [BAPTISM_KIRSTINE_1808, CONFIRMATION_KIRSTINE_1822, WEDDING_LARS_1838, scan('Death, Kølstrup 1884', 449093, 80675206)]
     },
     hans_hansen_kolstrup: { links: [BAPTISM_KIRSTINE_1808, CONFIRMATION_KIRSTINE_1822] },
     karen_hintzesdatter: { links: [BAPTISM_KIRSTINE_1808, CONFIRMATION_KIRSTINE_1822, CENSUS_1787_LADBY] },
-    hindse_larsen: { links: [CENSUS_1787_LADBY] },
+    hindse_larsen: {
+      findings: [{ text: 'Consensus (Claude): Exact death 23 Nov 1821 aged 75, retired smallholder at Kildehuse (Kølstrup deaths 1821, no. 9).' }],
+      links: [DEATH_HINDSE_1821, CENSUS_1787_LADBY]
+    },
     sidsel_hansdatter: { links: [CENSUS_1787_LADBY] },
 
     // Schjønnemann (East Jutland)
     andreas_peter_schonemann: { findings: [{ text: 'Born in Ågård; lodger at Bølling Mark in 1890, in Brakker in 1901, smallholder in Vonsild in 1916.' }], links: [BIRTH_ANNA_1890, WEDDING_BRAMDRUP_1916, CENSUS_1870_AAGAARD, CENSUS_1901] },
-    maren_jensen_1864: { links: [BIRTH_ANNA_1890, WEDDING_BRAMDRUP_1916, CENSUS_1901] },
+    maren_jensen_1864: {
+      findings: [{ text: 'Baptised 23 Oct 1864 (Egtved no. 24), daughter of smallholder Jens Pedersen and Hanne Jensen of Vollund; confirmed 1878 in Egtved (14-6364039).' }],
+      links: [BIRTH_MAREN_1864, BIRTH_ANNA_1890, WEDDING_BRAMDRUP_1916, CENSUS_1901]
+    },
+    jens_pedersen_1826: {
+      findings: [{ text: 'Consensus win (Gemini verified [A]): Married Johanne Jensdatter on 2 Apr 1852 in Egtved (13-3594194); recorded in 1860 Egtved census (6-1438680, b. 1826 Læborg) with wife Johanne (b. 1829 Veerst) and at Vollund when Maren was born in 1864.' }],
+      links: [BIRTH_MAREN_1864]
+    },
+    johanne_jensdatter_1829: {
+      findings: [{ text: 'Consensus win (Gemini verified [A]): Maren’s 1864 birth calls her “Hanne Jensen”, while her 2 Apr 1852 marriage (13-3594195), 1860 Egtved census (6-1438681, b. 1829 Veerst), 1858–1867 Egtved children (including son Iver in 1867), and 9 Jun 1901 Egtved death (11-3317754–757, explicitly naming Veerst birth, parents Jens Iversen & Malene Andersdatter, and spouse Jens Pedersen Stagelund) seal the identity 100%.' }],
+      links: [BIRTH_MAREN_1864]
+    },
     niels_christian_schonemann: { findings: [{ text: 'Day labourer in Ågård in 1870.' }], links: [CENSUS_1870_AAGAARD, ...JORDRUP_LATER] },
     karen_marie_nielsen_1834: { findings: [{ text: 'The 1870 census also lists a stepson, Niels Nielsen Venborg, aged 10.' }], links: [CENSUS_1870_AAGAARD] },
     peder_lauritzen_skionnemand: { findings: [{ text: 'Baptised 16 Nov 1811; in 1834 he and Barbara lived with her parents in Jordrup.' }], links: [BIRTH_PEDER_1811, CENSUS_1834_JORDRUP, ...JORDRUP_LATER] },
@@ -221,14 +254,16 @@
     },
     maren_pedersdatter_1770: { links: [CENSUS_1834_JORDRUP, LEJRSKOV_WEDDINGS] },
     juchum_andersen: { findings: [{ text: 'A widower Jochum Andersen of Uhre married Maren Madsdatter on 29 Jun 1790 — likely the same man.' }], links: [LEJRSKOV_WEDDINGS, LEJRSKOV_CONFIRMATIONS] },
-    lauritz_jensen_skionnemand: { findings: [{ text: 'Baptised 22 Jul 1773 with Jesper Lauritzen as godfather.' }], links: [BIRTH_LAURITZ_1773, WEDDING_DALBY_1802, BIRTH_PEDER_1811, DALBY_FORUM] },
+    lauritz_jensen_skionnemand: { findings: [{ text: 'Baptised 22 Jul 1773 with Jesper Lauritzen as godfather. The father’s name has a struck-out correction mark (“NB”), settled by his parents’ 30 Oct 1772 Dalby wedding naming Jens Andresen of Skartved.' }], links: [BIRTH_LAURITZ_1773, WEDDING_DALBY_1802, BIRTH_PEDER_1811, DALBY_FORUM] },
     mette_hansdatter_hartwig: { findings: [{ text: 'Her 1802 wedding entry names her parents as parish bailiff Hans Hansen and Catharina Clausdatter of Tved.' }], links: [WEDDING_DALBY_1802, BIRTH_PEDER_1811] },
     hans_hansen_1755: { links: [WEDDING_DALBY_1802] },
     catharina_hartvig_1759: {
-      findings: [{ text: 'Consensus (Gemini verified): Re-inspection of the original 1759 Hejls register scan confirmed “Claus Hartvig og Mette Clauses” (corroborated by a second entry for Claus Hartvig’s son Jochum on the facing page and the 1829 Taps death).' }],
+      findings: [{ text: 'Joint consensus (Claude + Gemini): Zoom inspection of hejls_1739_p23.jpg confirmed Claude was right that the 4 Jun 1759 baptism writes his patronymic “Claus Hansen og Mette Clauses” — while the facing 4 Mar 1759 burial (“Claus Hartvigs ældste Søn Jochum”) and Catharina’s 17 May 1829 Taps death (11-6558065–068) prove his full name Claus Hansen Hartvig and mother Mette Hansdatter.' }],
       links: [WEDDING_DALBY_1802]
     },
-    jens_andreassen_1744: { links: [BIRTH_LAURITZ_1773, DALBY_FORUM] },
+    jens_andreassen_1744: { findings: [{ text: 'His 30 Oct 1772 Dalby wedding states he came from Skartved as son of smallholder Andreas Jensen, confirming his 26 Dec 1744 Sønder Bjert baptism.' }], links: [BIRTH_LAURITZ_1773, DALBY_FORUM] },
+    andreas_jensen_sbjert: { findings: [{ text: 'Consensus (Claude): Wedding date corrected from 6 Jul to 6 Aug 1744 (royal permit dated 31 Jul 1744 on sbjert_1699V_p56.jpg).' }] },
+    mette_jensdatter_sbjert: { findings: [{ text: 'Consensus (Claude): Wedding date corrected from 6 Jul to 6 Aug 1744 (permit dated 31 Jul 1744).' }] },
     sophia_dorothea_1745: { findings: [{ text: 'Family researchers date her birth to 25 Apr 1745.' }], links: [BIRTH_LAURITZ_1773, DALBY_FORUM] },
     lauritz_jespersen: { findings: [{ text: 'Family researchers date his wedding to Karen Hansdatter to 14 Jan 1745 in Vonsild.' }], links: [DALBY_FORUM] },
     karen_hansdatter_almind: { findings: [{ text: 'Family researchers date her wedding to Lauritz Jespersen to 14 Jan 1745 in Vonsild.' }], links: [DALBY_FORUM] },
@@ -256,7 +291,28 @@
     },
     lucia_maria_ravn: { links: [BOOK_HAMMELEV('176–178')] },
     niels_sorensen_ravn: { links: [BOOK_HAMMELEV('176–178')] },
-    soren_nielsen_ravn: { links: [BOOK_HAMMELEV('176–178')] },
+    soren_nielsen_ravn: {
+      findings: [{ text: 'Consensus win (Gemini verified [A] across 5 folios): Claude flagged a 15 Apr 1708 burial of a “Doret Nilses i Lunding”, but checking Sønder Starup opslag 15–25 & 72 proved that was a namesake — our Doeret Nilses stood alive as godmother in Oct 1709, Niels Sørensen never remarried (bur. 19 Feb 1716, p.24), and widow Doret Nielses remarried Knud Pedersen on 29 Jun 1717 (p.25) and died as widow Doret Knuds aged 81 on 18 Apr 1758 (p.72)!' }],
+      links: [BOOK_HAMMELEV('176–178'), DEATH_NIELS_SORENSEN_1716, WEDDING_DORET_KNUD_1717, DEATH_DORET_1758]
+    },
+    niels_sorensen_lunding: {
+      findings: [{ text: 'Daughter Anne buried 25 Mar 1708; stillborn child 25 Sep 1712; daughter Bert baptised 29 Sep 1713; son Søren baptised 23 Jun 1715; Niels Sørensen buried 19 Feb 1716 (bsid=722232, p.24).' }],
+      links: [DEATH_NIELS_SORENSEN_1716]
+    },
+    dorothea_jorgensdatter: {
+      findings: [{ text: '5-folio Sønder Starup proof: married Niels Sørensen 21 Jun 1707 (p.13), alive as godmother Oct 1709 (p.15), widowed 19 Feb 1716 (p.24), remarried Knud Pedersen 29 Jun 1717 (p.25), buried as widow “Doret Knuds i Lunding” aged 81 on 18 Apr 1758 (p.72).' }],
+      links: [WEDDING_DORET_KNUD_1717, DEATH_DORET_1758]
+    },
+    lucia_maria_scholer: {
+      findings: [{ text: 'Bonus archive discovery (Gemini): Found her exact 1714 baptism in Sønder Starup (“Filia Lucia Maria, Friderich Schullers i Wandling”, bsid=722232, p.20).' }],
+      links: [BAPTISM_LUCIA_1714]
+    },
+    friedrich_scholer: {
+      findings: [{ text: 'Joint discovery (Claude + Gemini): Claude spotted smith Nicolay Friderichsen’s 29 Jan 1771 Øsby burial (aged 53y 8m, born in Vandling to “Friderich Johansen and Bold”), and Gemini found Nicolaj’s exact 6 Jan 1717 baptism as son of “Friderich Schiller i Wandling” (bsid=722232, p.24) — proving Friedrich Schøler’s patronymic was Johansen!' }],
+      links: [BAPTISM_LUCIA_1714, DEATH_NIELS_SORENSEN_1716]
+    },
+    hans_nissen_fallesen: { findings: [{ text: 'His 19 Oct 1771 Øsby burial entry names three sons: Lauritz (on the farm in Råd), Nis, and Fall.' }] },
+    lauritz_hansen_fallsen: { findings: [{ text: 'His 1720 baptism does not name his mother; his father’s 1771 burial explicitly confirms son Lauritz on the farm in Råd.' }] },
     niels_hansen_hammelev: {
       set: { fatherId: 'hans_thamesen', motherId: 'ingeborg_jorgensdatter', edgeGrade: 'C' },
       findings: [{ text: 'Married Cathrine Marie Christensdatter on 6 Oct 1758. Parentage (Hans Thamesen & Ingeborg Jørgensdatter) added from printed local histories (grade C).' }],
@@ -273,13 +329,26 @@
       links: [
         CENSUS_1911_OSE,
         BIRTH_JENSINE_1889,
+        WEDDING_OESE_1914,
         census('1870 census, Guldberg, Vandborg', 'D4236, line 414'),
         web('Farms in Vandborg, 1787–1834', 'http://vandborghistorie.dk/wp-content/uploads/2013/02/EjendomsOgFormueudviklingenVandborg1787_1834.pdf', 'Local study')
       ]
     },
     marie_kirstine_pedersen: {
-      findings: [{ text: 'Aged 32 at Flansmosehus, Dybe in 1889; exact birthdate 22 Nov 1856 confirmed on the 1911 Øse census.' }],
-      links: [BIRTH_JENSINE_1889, CENSUS_1911_OSE]
+      findings: [{ text: 'Aged 32 at Flansmosehus, Dybe in 1889 and at Øse Mark in 1914; exact birthdate 22 Nov 1856 confirmed on the 1911 Øse census.' }],
+      links: [BIRTH_JENSINE_1889, WEDDING_OESE_1914, CENSUS_1911_OSE]
+    },
+    lorentz_peter_pedersen: {
+      findings: [{ text: 'Consensus note (Claude): His 6 May 1896 Fjaltring death gives his age as 72 (vs. 69y 11m from his 7 May 1826 Burkal birth) and omits birthplace/parents — the identity is proved via his 1853 Ulfborg marriage and his mother’s 1868 Burkal obituary naming “3. Lorenz Peter i Ulborg”.' }]
+    },
+    simon_poulsen_herping: {
+      findings: [{ text: 'Consensus (Claude): Remarried after Maren’s 1761 death; his second wife and widow Anna Catharina Poulsdatter was buried 17 Jul 1767 aged 44y 6m on the same Fjaltring register page.' }]
+    },
+    kirsten_henriksdatter: {
+      findings: [{ text: 'Consensus (Claude): Lowered from [A] to [B] because the lower corner of the 1722 Ulfborg baptism scan is torn away, leaving only “...ch i Ugelkier Datter Døbt”.' }]
+    },
+    maren_christensdatter_pilgaard: {
+      findings: [{ text: 'Consensus (Claude): Her 26 Aug 1714 Sønder Nissum marriage securely names her “Maren Christensdatter Piilgaard” [A]; the faded child’s name on the 7 May 1690 baptism may read “Margrete” (a sister).' }]
     },
     jens_pedersen_nerup: { links: [census('1870 census, Guldberg, Vandborg', 'D4236, line 414')] },
     ane_marie_simonsdatter: { links: [census('1870 census, Guldberg, Vandborg', 'D4236, line 414')] }
