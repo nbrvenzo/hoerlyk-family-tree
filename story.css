@@ -374,6 +374,7 @@ body.is-story .bottom-chrome {
     break-after: avoid;
   }
 
+  .story-chapter header,
   .story-figure,
   .story-questions,
   .story-main blockquote {
