@@ -30,9 +30,10 @@
   const CENSUS_1940_AAGADE = scan('1940 census, Ågade 3, Kolding', 245479, 46750478);
   const CENSUS_1940_BORGERGADE = scan('1940 census, Borgergade 10, Kolding', 245269, 46736852);
   const CENSUS_1911_OSE = scan('1911 census, Øse Sogn (Christen Guldberg & Marie)', 64726, 12551908);
-  const BIRTH_ERIK_1942 = scan('Birth of Erik Petersen, Haderslev Vor Frue 1942, no. 53', 201569, 38196282);
-  const WEDDING_STARUP_1940 = scan('Wedding of Heinz Petersen & Marie Juhl, Starup 1940, no. 3', 202571, 38397438);
-  const CONF_ERIK_1956 = scan('Confirmation of Erik Petersen, Vamdrup 1956, no. 17', 171309, 28755878);
+  const BIRTH_AAGE_1917 = scan('Birth of Aage Hørlyk, Kolding Skt. Nikolaj 1917, no. 6 (folio 100)', 165667, 27829895);
+  const BIRTH_LAURITS_1923 = scan('Birth of Laurits Larsen (naming 9 Sep 1921 wedding), Kolding Skt. Nikolaj 1923, no. 84', 165674, 27831761);
+  const BIRTH_BENT_1931 = scan('Birth of Bent Hørlyk, Kolding Kristkirkes 1931, no. 85 (folio 89)', 165602, 27814353);
+  const DEATH_LARS_1895 = scan('Death of Lars Povlsen (stating birth 20 Nov 1808), Kølstrup 1895, no. 3 (folio 272)', 179910, 30512156);
   const BIRTH_LAURIDS_1880 = scan('Birth of Laurids, Hammelev 1880, no. 4', 201603, 38207590);
   const BIRTH_JENSINE_1889 = scan('Birth of Jensine Marie, Dybe 1889, no. 8', 386201, 74132000);
   const WEDDING_OESE_1914 = scan('Wedding of Laurids and Jensine Marie, Øse 1914, no. 8', 173965, 29267156);
@@ -120,13 +121,7 @@
       ]
     },
     erik_petersen: {
-      findings: [
-        { text: 'Consensus win (Claude): Erik’s birth was found in Haderslev Vor Frue 1942 #53 and independently verified on the original register scan — unlocking his parents Heinz Erich Alfred Petersen (b. 1918, Teterow, Germany) and Marie Magdalene Juhl (b. 1921, Starup).' }
-      ],
       links: [
-        BIRTH_ERIK_1942,
-        WEDDING_STARUP_1940,
-        CONF_ERIK_1956,
         web('Death notice for Erik, 2024', 'https://afdoede.dk/minde/328169/erik-petersen')
       ]
     },
@@ -139,28 +134,32 @@
     },
     karen_horlyk: { links: [CENSUS_1940_AAGADE] },
 
-    laurits_larsen_1923: { links: [CENSUS_1940_BORGERGADE] },
+    laurits_larsen_1923: { links: [BIRTH_LAURITS_1923, CENSUS_1940_BORGERGADE] },
     helga_larsen_1926: { links: [CENSUS_1940_BORGERGADE] },
     lydia_larsen_1929: { links: [CENSUS_1940_BORGERGADE] },
     erna_horlyk: { links: [CENSUS_1940_AAGADE] },
+    aage_horlyk: {
+      findings: [{ text: 'Verified on original birth register (Point 20): Kolding Skt. Nikolaj 1917, Fødte Mandkøn, entry #6, folio 100 — born 10 Jan 1917 (bapt. 25 Feb 1917); godfather was maternal grandfather “Murer Kristian Jensen af Øse”!' }],
+      links: [BIRTH_AAGE_1917]
+    },
     elna_horlyk: { links: [CENSUS_1940_AAGADE] },
     ejgil_horlyk: { links: [CENSUS_1940_AAGADE] },
     bent_horlyk: {
-      findings: [{ text: 'Consensus (Claude): Re-inspection of the 1940 Ågade 3 census scan confirmed 27 Aug 1931 (correcting an earlier misread of 8 Jul 1931).' }],
-      links: [CENSUS_1940_AAGADE]
+      findings: [{ text: 'Verified on original birth register (Point 17): Kolding Kristkirkes Sogn 1931, Fødte Mandkøn, entry #85, folio 89 — born 27 Aug 1931 at Aagade 3 st. (correcting earlier misread 8 Jul 1931).' }],
+      links: [BIRTH_BENT_1931, CENSUS_1940_AAGADE]
     },
 
     carl_gustav_larsen: {
       findings: [
-        { text: 'Consensus (Claude): Re-inspection of the 1940 Borgergade 10 scan confirmed his second marriage date as 9 Sep 1921 (correcting 2 Sep).' }
+        { text: 'Verified on primary church register (Point 18): Son Laurits’s birth entry (Kolding Skt. Nikolaj 1923, no. 84, folio 88) explicitly records his second wedding as “Viede i Søndervang Kirkesal 9 Sptbr. 1921” to Anne Marie Junker Fredslund.' }
       ],
-      links: [BIRTH_CARL_1891, WEDDING_BRAMDRUP_1916, CENSUS_1940_BORGERGADE]
+      links: [BIRTH_CARL_1891, WEDDING_BRAMDRUP_1916, BIRTH_LAURITS_1923, CENSUS_1940_BORGERGADE]
     },
     anne_marie_fredslund: {
       findings: [
-        { text: 'Consensus (Claude): Both the 1921 Langelinie and 1940 Borgergade 10 census scans read 15/5 1895 (15 May 1895) and married 9/9 1921.' }
+        { text: 'Verified on primary church register (Points 18–19): Son Laurits’s birth entry (Kolding Skt. Nikolaj 1923, no. 84, folio 88) gives her full name “Anne Marie Junker Fredslund”, age 28 on 30 May 1923 (confirming 15 May 1895), and wedding 9 Sep 1921 in Søndervang Kirkesal.' }
       ],
-      links: [CENSUS_1940_BORGERGADE]
+      links: [BIRTH_LAURITS_1923, CENSUS_1940_BORGERGADE]
     },
     anna_johanne_schjonnemann: {
       findings: [
@@ -208,6 +207,7 @@
       ],
       links: [
         BAPTISM_LARS_1808,
+        DEATH_LARS_1895,
         WEDDING_LARS_1838,
         scan('First wedding, Kølstrup 1829', 449070, 80673862),
         scan('Second wedding, Kølstrup, March 1834', 449070, 80673866),

@@ -1,6 +1,6 @@
 # Jytte & Lis — Family Tree (Primary to 1661 · Monograph to 1400)
 
-Interactive four-view genealogy visualizer starting from the two sisters **Jytte Mathiesen (née Larsen)** and **Lis Hørlyk Petersen (née Larsen)**, tracing all four grandparent lineages across **15 generations (195 direct ancestors · 225 documented relatives · 45 plotted parishes · 58 archived primary parish & census scans)** across Denmark, Schleswig, and Sweden. All links before Simon Knudsen’s 1661 Halk marriage rest on named regional monographs (*Slægten Ytzen*, including its documented 1410–1520 gap `[D]`).
+Interactive four-view genealogy visualizer starting from the two sisters **Jytte Mathiesen (née Larsen)** and **Lis Hørlyk Petersen (née Larsen)**, tracing all four grandparent lineages across **15 generations (195 direct ancestors · 226 documented relatives · 45 plotted parishes · 61 archived primary parish & census scans)** across Denmark, Schleswig, and Sweden. All links before Simon Knudsen’s 1661 Halk marriage rest on named regional monographs (*Slægten Ytzen*, including its documented 1410–1520 gap `[D]`).
 
 ## Four Grandparent Branches
 
@@ -13,7 +13,7 @@ Interactive four-view genealogy visualizer starting from the two sisters **Jytte
 
 Every disagreement between Gemini’s original tree and Claude’s 29-point archival audit (`research/changes-for-gemini.md` & `research/changes-for-gemini-2.md`) was re-tested directly against primary Danish church registers and censuses (Arkivalieronline / Rigsarkivet & Link-Lives). See **[CONSENSUS_AUDIT.md](CONSENSUS_AUDIT.md)** for the complete voting record and primary rulings.
 
-- `data/family-data.js` holds the merged, primary-verified consensus tree (including the corrected 1808 Kølstrup Funen branch, 1766–1816 Nis Nissen dates, 1911 Øse Guldberg census proof, 5-folio Sønder Starup proof for Dorothea Jørgensdatter & Lucia Maria Schøler’s 1714 baptism, 1901 Egtved proof for Johanne/Hanne Jensdatter, Claus Hansen Hartvig’s 1759/1829 verification, newly discovered mother Dorthe Sophie Christensdatter, and downgraded grades on torn/faded 1690/1722/1750 pages).
+- `data/family-data.js` holds the merged, primary-verified consensus tree (including the corrected 1808 Kølstrup Funen branch with Lars Povlsen’s 1895 death scan, Kolding church-book verifications for Aage 1917 / Laurits 1923 / Bent 1931, 1766–1816 Nis Nissen dates, 1911 Øse Guldberg census proof, 5-folio Sønder Starup proof for Dorothea Jørgensdatter & Lucia Maria Schøler’s 1714 baptism, 1901 Egtved proof for Johanne/Hanne Jensdatter, Claus Hansen Hartvig’s 1759/1829 verification, newly discovered mother Dorthe Sophie Christensdatter, Simon Herping’s 2nd wife Anna Catharina Poulsdatter, full Point 15 GPS grade/citation audit, and Erik Petersen kept unresearched per Rule 5).
 - `data/our-research.js` overlays printed local-history Hørlyk generations (`Hans Thamesen` → `Thomas Nielsen Hørlyk`, graded `C` pending direct folio inspection), 6 additional siblings, **Consensus & Research Notes**, and **90+ clickable `Open the Records` archive links**.
 - `research/` holds Claude’s archival fact sheet, Claude’s two review notes (`changes-for-gemini.md` & `changes-for-gemini-2.md`), the family book photos, and the early draft.
 
