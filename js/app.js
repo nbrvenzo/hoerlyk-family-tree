@@ -1,0 +1,926 @@
+/**
+ * Jytte & Lis (née Larsen) — Interactive Family Tree Controller
+ * Coordinates 4 views, timeline playback, pan/zoom, search, legend, and profile drawer.
+ */
+(() => {
+  const data = window.FAMILY_DATA;
+  const engines = window.VIZ_ENGINES;
+
+  const byId = new Map(data.people.map(p => [p.id, p]));
+  const childrenMap = new Map();
+  for (const p of data.people) {
+    for (const pid of [p.fatherId, p.motherId]) {
+      if (!pid) continue;
+      if (!childrenMap.has(pid)) childrenMap.set(pid, []);
+      childrenMap.get(pid).push(p.id);
+    }
+  }
+
+  // DOM References
+  const svg = document.getElementById('vizSvg');
+  const stage = document.getElementById('stage');
+  const tooltip = document.getElementById('tooltip');
+  const liveStatus = document.getElementById('liveStatus');
+
+  const tabs = Array.from(document.querySelectorAll('.view-tab'));
+  const tabIndicator = document.getElementById('tabIndicator');
+  const ancestorsControl = document.getElementById('ancestorsControl');
+  const ancestorsOnlyCheckbox = document.getElementById('ancestorsOnly');
+  const visibleCountEl = document.getElementById('visibleCount');
+  const fanControls = document.getElementById('fanControls');
+  const fanDepthSelect = document.getElementById('fanDepthSelect');
+
+  const playBtn = document.getElementById('playBtn');
+  const playLabel = document.getElementById('playLabel');
+  const yearRangeLabel = document.getElementById('yearRangeLabel');
+  const yearSlider = document.getElementById('yearSlider');
+  const scrubberFill = document.getElementById('scrubberFill');
+  const scrubberThumb = document.getElementById('scrubberThumb');
+  const histogramSvg = document.getElementById('histogramSvg');
+  const resetYearBtn = document.getElementById('resetYearBtn');
+
+  const branchPills = Array.from(document.querySelectorAll('.branch-pill'));
+  const legendBtn = document.getElementById('legendBtn');
+  const legendPopover = document.getElementById('legendPopover');
+  const rightHint = document.getElementById('rightHint');
+
+  const zoomOutBtn = document.getElementById('zoomOutBtn');
+  const zoomResetBtn = document.getElementById('zoomResetBtn');
+  const zoomInBtn = document.getElementById('zoomInBtn');
+  const fullscreenBtn = document.getElementById('fullscreenBtn');
+
+  const detailDrawer = document.getElementById('detailDrawer');
+  const drawerEyebrow = document.getElementById('drawerEyebrow');
+  const drawerBody = document.getElementById('drawerBody');
+  const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+
+  const searchBtn = document.getElementById('searchBtn');
+  const searchDialog = document.getElementById('searchDialog');
+  const searchInput = document.getElementById('searchInput');
+  const searchResults = document.getElementById('searchResults');
+  const closeSearchBtn = document.getElementById('closeSearchBtn');
+
+  const scanDialog = document.getElementById('scanDialog');
+  const scanDialogImg = document.getElementById('scanDialogImg');
+  const scanDialogCaption = document.getElementById('scanDialogCaption');
+  const closeScanBtn = document.getElementById('closeScanBtn');
+
+  // Application State
+  const state = {
+    view: 'fan', // 'family' | 'tree' | 'places' | 'fan'
+    ancestorsOnly: true,
+    fanDepth: 15,
+    year: data.yearMax,
+    playing: false,
+    branchFilter: null,
+    hoveredId: null,
+    hoveredPlaceId: null,
+    selectedId: null,
+    selectedCluster: null,
+    transforms: {
+      family: { x: 0, y: 0, k: 1 },
+      tree: { x: 0, y: 0, k: 1 },
+      places: { x: 0, y: 0, k: 1 },
+      fan: { x: 0, y: 0, k: 1 }
+    }
+  };
+
+  let rafPlay = null;
+  let lastTick = 0;
+  let searchActiveIndex = 0;
+  let lastTriggerEl = null;
+
+  // =========================================================================
+  // HISTOGRAM SETUP (62 vertical bars across 1400–2026)
+  // =========================================================================
+  const BIN_COUNT = 64;
+  const BIN_SPAN = (data.yearMax - data.yearMin) / BIN_COUNT;
+  let histRects = [];
+
+  function buildHistogram() {
+    const bins = new Array(BIN_COUNT).fill(0);
+    for (const p of data.people) {
+      if (state.ancestorsOnly && !p.ancestor) continue;
+      if (!p.birthYear) continue;
+      const idx = Math.min(BIN_COUNT - 1, Math.max(0, Math.floor((p.birthYear - data.yearMin) / BIN_SPAN)));
+      bins[idx]++;
+    }
+    // Use gentle sqrt scaling so both 1400–1600 singletons and dense 1700–1850 clusters read clearly
+    const maxVal = Math.max(1, ...bins.map(v => Math.sqrt(v)));
+    histogramSvg.setAttribute('viewBox', `0 0 ${BIN_COUNT * 10} 30`);
+    histogramSvg.innerHTML = '';
+    histRects = [];
+
+    const NS = 'http://www.w3.org/2000/svg';
+    bins.forEach((count, i) => {
+      const h = count === 0 ? 0 : Math.max(3.5, (Math.sqrt(count) / maxVal) * 26);
+      const rect = document.createElementNS(NS, 'rect');
+      rect.setAttribute('x', String(i * 10 + 1));
+      rect.setAttribute('y', String((30 - h).toFixed(1)));
+      rect.setAttribute('width', '8');
+      rect.setAttribute('height', h.toFixed(1));
+      rect.setAttribute('rx', '1');
+      rect.setAttribute('fill', '#dfe3e7');
+      histogramSvg.appendChild(rect);
+      histRects.push({ rect, endYear: data.yearMin + (i + 1) * BIN_SPAN });
+    });
+    updateTimelineUI();
+  }
+
+  function updateTimelineUI() {
+    const pct = ((state.year - data.yearMin) / (data.yearMax - data.yearMin)) * 100;
+    scrubberFill.style.width = `${pct.toFixed(2)}%`;
+    scrubberThumb.style.left = `${pct.toFixed(2)}%`;
+    yearSlider.value = String(Math.round(state.year));
+
+    const isFull = Math.round(state.year) >= data.yearMax;
+    yearRangeLabel.textContent = isFull
+      ? `${data.yearMin} – ${data.yearMax}`
+      : `Until ${Math.round(state.year)}`;
+    resetYearBtn.hidden = isFull;
+
+    playBtn.classList.toggle('is-playing', state.playing);
+    playBtn.setAttribute('aria-pressed', String(state.playing));
+    playBtn.setAttribute('aria-label', state.playing ? 'Pause timeline playback' : 'Play timeline from 1400 to 2026');
+    playLabel.textContent = state.playing ? 'Pause' : 'Play';
+
+    for (const item of histRects) {
+      const passed = item.endYear - BIN_SPAN * 0.5 <= state.year;
+      item.rect.setAttribute('fill', isFull ? '#dde1e6' : passed ? '#8f98a0' : '#e4e7eb');
+    }
+
+    // Update live visible count readout (e.g., "195" or "64 / 195")
+    const pool = state.ancestorsOnly ? data.people.filter(p => p.ancestor) : data.people;
+    const total = pool.length;
+    const shown = pool.filter(p => !p.birthYear || p.birthYear <= state.year).length;
+    visibleCountEl.textContent = shown === total ? String(total) : `${shown} / ${total}`;
+  }
+
+  // =========================================================================
+  // RELATIONSHIP & GPS HELPERS
+  // =========================================================================
+  function relationToRoot(person) {
+    if (person.id === data.rootId) return 'The two sisters (Root)';
+    if (!person.ancestor) return person.role || 'Extended family';
+    const g = person.gen;
+    if (g === 2) return person.sex === 'M' ? 'Father' : 'Mother';
+    if (g === 3) {
+      const side = (person.branch === 'larsen' || person.branch === 'schjonnemann') ? 'Paternal' : 'Maternal';
+      return `${side} ${person.sex === 'M' ? 'Grandfather' : 'Grandmother'}`;
+    }
+    if (g === 4) return person.sex === 'M' ? 'Great-Grandfather' : 'Great-Grandmother';
+    const greats = g - 3;
+    return `${greats}× Great-${person.sex === 'M' ? 'Grandfather' : 'Grandmother'}`;
+  }
+
+  function gradeLabel(g) {
+    if (g === 'A') return 'A · Direct primary proof';
+    if (g === 'B') return 'B · Probable convergence';
+    if (g === 'C') return 'C · Published monograph';
+    return 'D · Open / Archival gap';
+  }
+
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  // =========================================================================
+  // RENDER ENGINE DISPATCH
+  // =========================================================================
+  function render() {
+    const rect = stage.getBoundingClientRect();
+    const width = Math.max(320, rect.width);
+    const height = Math.max(260, rect.height);
+    svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+
+    const ctx = {
+      data,
+      byId,
+      childrenMap,
+      state,
+      width,
+      height,
+      transform: state.transforms[state.view],
+      callbacks: {
+        onHoverPerson: handleHoverPerson,
+        onHoverCluster: handleHoverCluster,
+        onMoveTooltip: positionTooltip,
+        onSelectPerson: openPersonDrawer,
+        onSelectCluster: openClusterDrawer
+      }
+    };
+
+    if (state.view === 'fan') engines.renderFan(svg, ctx);
+    else if (state.view === 'tree') engines.renderTree(svg, ctx);
+    else if (state.view === 'family') engines.renderFamily(svg, ctx);
+    else if (state.view === 'places') engines.renderPlaces(svg, ctx);
+
+    updateTimelineUI();
+  }
+
+  // =========================================================================
+  // TOOLTIP & HOVER HANDLERS
+  // =========================================================================
+  function positionTooltip(e) {
+    if (!e || tooltip.hidden) return;
+    const pad = 14;
+    const tw = tooltip.offsetWidth || 220;
+    const th = tooltip.offsetHeight || 72;
+    let x = e.clientX + pad;
+    let y = e.clientY + pad;
+    if (x + tw > window.innerWidth - 12) x = e.clientX - tw - pad;
+    if (y + th > window.innerHeight - 12) y = e.clientY - th - pad;
+    tooltip.style.left = `${Math.max(8, x)}px`;
+    tooltip.style.top = `${Math.max(8, y)}px`;
+  }
+
+  function handleHoverPerson(id, event) {
+    if (state.hoveredId === id) {
+      if (event) positionTooltip(event);
+      return;
+    }
+    state.hoveredId = id;
+    if (!id) {
+      tooltip.hidden = true;
+      render();
+      return;
+    }
+    const p = byId.get(id);
+    if (!p) return;
+    const pl = p.placeId ? data.places[p.placeId] : null;
+    const dates = [p.birthDisplay, p.deathDisplay].filter(Boolean).join(' – ');
+    tooltip.innerHTML = `
+      <div class="tooltip-title">${escapeHtml(p.name)}</div>
+      <div class="tooltip-sub">${escapeHtml(dates || 'Dates unknown')}${pl ? ' · ' + escapeHtml(pl.name) : ''}</div>
+      <div class="tooltip-badge-row">
+        <span class="gps-badge gps-${p.grade}">${escapeHtml(p.grade)}</span>
+        <span class="meta-pill">Gen ${p.gen} · ${escapeHtml(relationToRoot(p))}</span>
+      </div>
+    `;
+    tooltip.hidden = false;
+    positionTooltip(event);
+    render();
+  }
+
+  function handleHoverCluster(cluster, event) {
+    const cid = cluster ? cluster.id : null;
+    if (state.hoveredPlaceId === cid) {
+      if (event) positionTooltip(event);
+      return;
+    }
+    state.hoveredPlaceId = cid;
+    if (!cluster) {
+      tooltip.hidden = true;
+      render();
+      return;
+    }
+    const placeNames = cluster.places.map(pl => pl.name).slice(0, 4).join(', ');
+    const more = cluster.places.length > 4 ? ` +${cluster.places.length - 4} more` : '';
+    const years = cluster.people.map(p => p.birthYear).filter(Boolean);
+    const span = years.length ? `${Math.min(...years)} – ${Math.max(...years)}` : '';
+    tooltip.innerHTML = `
+      <div class="tooltip-title">${escapeHtml(cluster.primaryName)}</div>
+      <div class="tooltip-sub">${cluster.people.length} recorded ${cluster.people.length === 1 ? 'person' : 'people'}${span ? ' · ' + span : ''}</div>
+      ${cluster.places.length > 1 ? `<div class="tooltip-sub" style="margin-top:4px;font-size:0.75rem">${escapeHtml(placeNames + more)}</div>` : ''}
+    `;
+    tooltip.hidden = false;
+    positionTooltip(event);
+    render();
+  }
+
+  // =========================================================================
+  // RIGHT SLIDE-OVER PROFILE & PLACE DRAWER
+  // =========================================================================
+  function openPersonDrawer(id) {
+    const p = byId.get(id);
+    if (!p) return;
+    lastTriggerEl = document.activeElement;
+    state.selectedId = id;
+    state.selectedCluster = null;
+    tooltip.hidden = true;
+
+    const branch = data.branches[p.branch] || data.branches.root;
+    const place = p.placeId ? data.places[p.placeId] : null;
+    const parents = [
+      p.fatherId ? { role: 'Father', p: byId.get(p.fatherId) } : null,
+      p.motherId ? { role: 'Mother', p: byId.get(p.motherId) } : null
+    ].filter(x => x && x.p);
+
+    const children = (childrenMap.get(p.id) || []).map(cid => byId.get(cid)).filter(Boolean);
+    const spouses = (p.spouseIds || []).map(sid => byId.get(sid)).filter(Boolean);
+
+    drawerEyebrow.innerHTML = `
+      <span class="branch-dot" style="background:${branch.color}"></span>
+      <span>${p.gen > 0 ? `Gen ${p.gen} · ` : ''}${escapeHtml(relationToRoot(p))}</span>
+    `;
+
+    let html = `
+      <h2 class="drawer-title">${escapeHtml(p.name)}</h2>
+      ${p.role ? `<p class="drawer-subtitle">${escapeHtml(p.role)}</p>` : ''}
+      <div class="badge-row">
+        <span class="gps-badge gps-${p.grade}">${escapeHtml(gradeLabel(p.grade))}</span>
+        <span class="meta-pill">${escapeHtml(branch.label)}</span>
+      </div>
+
+      <div class="fact-grid">
+        <div>
+          <div class="fact-label">Born / Active</div>
+          <div class="fact-value">${escapeHtml(p.birthDisplay || 'Unknown')}</div>
+        </div>
+        <div>
+          <div class="fact-label">Died</div>
+          <div class="fact-value">${escapeHtml(p.deathDisplay || (p.birthDisplay === 'Living' ? '—' : 'Unknown'))}</div>
+        </div>
+        <div>
+          <div class="fact-label">Parish / Town</div>
+          <div class="fact-value">${escapeHtml(place ? place.name : 'Unknown')}</div>
+        </div>
+        <div>
+          <div class="fact-label">Region</div>
+          <div class="fact-value">${escapeHtml(place ? `${place.region}, ${place.country}` : '—')}</div>
+        </div>
+      </div>
+    `;
+
+    if (p.sisters && p.sisters.length) {
+      html += `
+        <div class="deed-callout">
+          <div class="deed-callout-title">The Two Sisters</div>
+          ${p.sisters.map(s => `<div style="margin-top:6px"><strong>${escapeHtml(s.name)}</strong><div style="color:var(--ink-secondary);font-size:0.8125rem;margin-top:2px">${escapeHtml(s.detail)}</div></div>`).join('')}
+        </div>
+      `;
+    }
+
+    if (p.deed) {
+      html += `
+        <div class="deed-callout">
+          <div class="deed-callout-title">Notable Historical Deed</div>
+          <div>${escapeHtml(p.deed)}</div>
+        </div>
+      `;
+    }
+
+    if (p.notes) {
+      html += `
+        <div class="drawer-section">
+          <h3 class="drawer-section-title">Archival Notes</h3>
+          <p class="drawer-prose">${escapeHtml(p.notes)}</p>
+        </div>
+      `;
+    }
+
+    if (p.source) {
+      html += `
+        <div class="drawer-section">
+          <h3 class="drawer-section-title">Primary Source</h3>
+          <p class="drawer-prose">${escapeHtml(p.source)}</p>
+        </div>
+      `;
+    }
+
+    if (parents.length) {
+      html += `
+        <div class="drawer-section">
+          <h3 class="drawer-section-title">Parents</h3>
+          <div class="relation-list">
+            ${parents.map(({ role, p: rel }) => relationRowHtml(rel, role)).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    if (spouses.length) {
+      html += `
+        <div class="drawer-section">
+          <h3 class="drawer-section-title">Spouse</h3>
+          <div class="relation-list">
+            ${spouses.map(rel => relationRowHtml(rel, 'Spouse')).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    if (children.length) {
+      html += `
+        <div class="drawer-section">
+          <h3 class="drawer-section-title">Children in Tree</h3>
+          <div class="relation-list">
+            ${children.map(rel => relationRowHtml(rel, rel.birthDisplay || `Gen ${rel.gen}`)).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    if (p.scans && p.scans.length) {
+      html += `
+        <div class="drawer-section">
+          <h3 class="drawer-section-title">Archived Primary Parish Scans (${p.scans.length})</h3>
+          <div class="scan-grid">
+            ${p.scans.map((s, idx) => `
+              <button type="button" class="scan-card" data-scan-idx="${idx}">
+                <img class="scan-thumb" src="${escapeHtml(s.file)}" alt="${escapeHtml(s.label)}" loading="lazy" />
+                <span class="scan-label">${escapeHtml(s.label)}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    html += `
+      <div class="drawer-actions">
+        ${place ? `<button type="button" class="action-btn" id="jumpPlaceBtn">Show on Map</button>` : ''}
+        ${state.view !== 'tree' ? `<button type="button" class="action-btn" id="jumpTreeBtn">View in Tree</button>` : ''}
+      </div>
+    `;
+
+    drawerBody.innerHTML = html;
+    detailDrawer.hidden = false;
+    drawerBody.scrollTop = 0;
+
+    drawerBody.querySelectorAll('[data-person-id]').forEach(btn => {
+      btn.addEventListener('click', () => openPersonDrawer(btn.dataset.personId));
+    });
+
+    drawerBody.querySelectorAll('[data-scan-idx]').forEach(btn => {
+      const scan = p.scans[Number(btn.dataset.scanIdx)];
+      btn.addEventListener('click', () => openScanLightbox(scan.file, `${p.name} — ${scan.label}`));
+    });
+
+    const jumpPlaceBtn = document.getElementById('jumpPlaceBtn');
+    if (jumpPlaceBtn) {
+      jumpPlaceBtn.addEventListener('click', () => switchView('places'));
+    }
+    const jumpTreeBtn = document.getElementById('jumpTreeBtn');
+    if (jumpTreeBtn) {
+      jumpTreeBtn.addEventListener('click', () => switchView('tree'));
+    }
+
+    liveStatus.textContent = `Opened profile for ${p.name}`;
+    render();
+  }
+
+  function relationRowHtml(person, tag) {
+    const col = (data.branches[person.branch] || data.branches.root).color;
+    return `
+      <button type="button" class="relation-btn" data-person-id="${person.id}">
+        <span class="relation-main">
+          <span class="branch-dot" style="background:${col}"></span>
+          <span class="relation-name">${escapeHtml(person.name)}</span>
+        </span>
+        <span class="relation-tag">${escapeHtml(tag)}</span>
+      </button>
+    `;
+  }
+
+  function openClusterDrawer(cluster) {
+    lastTriggerEl = document.activeElement;
+    state.selectedCluster = cluster;
+    state.selectedId = null;
+    tooltip.hidden = true;
+
+    drawerEyebrow.innerHTML = `<span>${escapeHtml(cluster.primaryRegion)} · ${cluster.places.length} ${cluster.places.length === 1 ? 'parish' : 'parishes'}</span>`;
+
+    const sortedPeople = [...cluster.people].sort((a, b) => (a.birthYear || 9999) - (b.birthYear || 9999));
+    const years = sortedPeople.map(p => p.birthYear).filter(Boolean);
+    const span = years.length ? `${Math.min(...years)} – ${Math.max(...years)}` : '';
+
+    let html = `
+      <h2 class="drawer-title">${escapeHtml(cluster.primaryName)}</h2>
+      <p class="drawer-subtitle">${cluster.people.length} recorded ${cluster.people.length === 1 ? 'person' : 'people'}${span ? ` · ${span}` : ''}</p>
+    `;
+
+    if (cluster.places.length > 1) {
+      html += `
+        <div class="drawer-actions" style="margin-top:0;margin-bottom:16px">
+          <button type="button" class="action-btn" id="zoomClusterBtn">Zoom in to separate ${cluster.places.length} parishes</button>
+        </div>
+      `;
+    }
+
+    html += `
+      <div class="drawer-section" style="margin-top:8px">
+        <h3 class="drawer-section-title">Recorded Ancestors &amp; Family</h3>
+        <div class="relation-list">
+          ${sortedPeople.map(p => {
+            const pl = data.places[p.placeId];
+            const tag = `${p.birthYear || '?'}${cluster.places.length > 1 && pl ? ' · ' + pl.name.split(',')[0] : ''}`;
+            return relationRowHtml(p, tag);
+          }).join('')}
+        </div>
+      </div>
+    `;
+
+    drawerBody.innerHTML = html;
+    detailDrawer.hidden = false;
+    drawerBody.scrollTop = 0;
+
+    drawerBody.querySelectorAll('[data-person-id]').forEach(btn => {
+      btn.addEventListener('click', () => openPersonDrawer(btn.dataset.personId));
+    });
+
+    const zoomClusterBtn = document.getElementById('zoomClusterBtn');
+    if (zoomClusterBtn) {
+      zoomClusterBtn.addEventListener('click', () => {
+        const rect = stage.getBoundingClientRect();
+        const t = state.transforms.places;
+        const targetK = Math.min(7, t.k * 2.3);
+        t.x = rect.width / 2 - cluster.x * targetK;
+        t.y = rect.height / 2 - cluster.y * targetK;
+        t.k = targetK;
+        closeDrawer();
+        render();
+      });
+    }
+  }
+
+  function closeDrawer() {
+    detailDrawer.hidden = true;
+    state.selectedId = null;
+    state.selectedCluster = null;
+    render();
+    if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
+      lastTriggerEl.focus({ preventScroll: true });
+    }
+  }
+
+  function openScanLightbox(src, caption) {
+    scanDialogImg.src = src;
+    scanDialogImg.alt = caption;
+    scanDialogCaption.textContent = caption;
+    scanDialog.showModal();
+  }
+
+  // =========================================================================
+  // VIEW SWITCHING & SLIDING TAB INDICATOR
+  // =========================================================================
+  function updateTabIndicator() {
+    const activeTab = tabs.find(t => t.dataset.view === state.view);
+    if (!activeTab) return;
+    tabIndicator.style.width = `${activeTab.offsetWidth}px`;
+    tabIndicator.style.transform = `translateX(${activeTab.offsetLeft}px)`;
+  }
+
+  function updateContextChrome() {
+    const isFan = state.view === 'fan';
+    ancestorsControl.hidden = isFan;
+    fanControls.hidden = !isFan;
+
+    if (isFan) {
+      rightHint.innerHTML = '<span class="hatch-chip" aria-hidden="true"></span><span>In research / monograph</span>';
+    } else if (state.view === 'places') {
+      rightHint.textContent = 'Recorded places · Natural Earth';
+    } else if (!state.ancestorsOnly) {
+      rightHint.textContent = 'Includes spouses, children & siblings · Click any point';
+    } else {
+      rightHint.textContent = 'Hover or click a point to open profile';
+    }
+  }
+
+  function switchView(nextView) {
+    if (state.view === nextView) return;
+    state.view = nextView;
+    state.hoveredId = null;
+    state.hoveredPlaceId = null;
+    tooltip.hidden = true;
+
+    tabs.forEach(t => {
+      const active = t.dataset.view === nextView;
+      t.classList.toggle('is-active', active);
+      t.setAttribute('aria-selected', String(active));
+    });
+    updateTabIndicator();
+    updateContextChrome();
+    render();
+  }
+
+  // =========================================================================
+  // TIMELINE PLAYBACK
+  // =========================================================================
+  function stopPlayback() {
+    state.playing = false;
+    if (rafPlay) cancelAnimationFrame(rafPlay);
+    rafPlay = null;
+    updateTimelineUI();
+  }
+
+  function tickPlayback(now) {
+    if (!state.playing) return;
+    const dt = Math.min(0.08, (now - lastTick) / 1000);
+    lastTick = now;
+    // 626 years in ~14 seconds (~45 years/sec)
+    const speed = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 90 : 44;
+    state.year += dt * speed;
+    if (state.year >= data.yearMax) {
+      state.year = data.yearMax;
+      render();
+      stopPlayback();
+      return;
+    }
+    render();
+    rafPlay = requestAnimationFrame(tickPlayback);
+  }
+
+  function togglePlayback() {
+    if (state.playing) {
+      stopPlayback();
+    } else {
+      if (state.year >= data.yearMax - 1) {
+        state.year = data.yearMin;
+      }
+      state.playing = true;
+      lastTick = performance.now();
+      updateTimelineUI();
+      rafPlay = requestAnimationFrame(tickPlayback);
+    }
+  }
+
+  // =========================================================================
+  // PAN & ZOOM (Wheel + Drag + Single-Pointer Toolbar Buttons)
+  // =========================================================================
+  let dragging = false;
+  let dragStart = { x: 0, y: 0, tx: 0, ty: 0 };
+
+  svg.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0) return;
+    if (e.target.closest('.viz-node, .viz-wedge, .viz-cluster')) return;
+    dragging = true;
+    svg.classList.add('is-panning');
+    const t = state.transforms[state.view];
+    dragStart = { x: e.clientX, y: e.clientY, tx: t.x, ty: t.y };
+    svg.setPointerCapture(e.pointerId);
+  });
+
+  svg.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    const t = state.transforms[state.view];
+    t.x = dragStart.tx + (e.clientX - dragStart.x);
+    t.y = dragStart.ty + (e.clientY - dragStart.y);
+    render();
+  });
+
+  function endDrag() {
+    if (!dragging) return;
+    dragging = false;
+    svg.classList.remove('is-panning');
+  }
+
+  svg.addEventListener('pointerup', endDrag);
+  svg.addEventListener('pointercancel', endDrag);
+
+  svg.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    const rect = svg.getBoundingClientRect();
+    const mx = e.clientX - rect.left;
+    const my = e.clientY - rect.top;
+    const factor = e.deltaY < 0 ? 1.15 : 1 / 1.15;
+    applyZoom(factor, mx, my);
+  }, { passive: false });
+
+  function applyZoom(factor, cx, cy) {
+    const rect = stage.getBoundingClientRect();
+    const px = cx !== undefined ? cx : rect.width / 2;
+    const py = cy !== undefined ? cy : rect.height / 2;
+    const t = state.transforms[state.view];
+    const nextK = Math.max(0.55, Math.min(8, t.k * factor));
+    const ratio = nextK / t.k;
+    t.x = px - (px - t.x) * ratio;
+    t.y = py - (py - t.y) * ratio;
+    t.k = nextK;
+    render();
+  }
+
+  function resetTransform() {
+    state.transforms[state.view] = { x: 0, y: 0, k: 1 };
+    render();
+  }
+
+  // =========================================================================
+  // SEARCH COMMAND PALETTE
+  // =========================================================================
+  function renderSearchList(query) {
+    const q = query.trim().toLowerCase();
+    const matches = (!q
+      ? data.people.filter(p => p.deed || p.gen <= 4 || (p.scans && p.scans.length >= 2))
+      : data.people
+          .map(p => {
+            const nameL = p.name.toLowerCase();
+            const pl = p.placeId ? data.places[p.placeId] : null;
+            const placeL = pl ? `${pl.name} ${pl.region} ${pl.country}`.toLowerCase() : '';
+            const roleL = (p.role || '').toLowerCase();
+            const hay = [nameL, roleL, p.birthDisplay, p.deathDisplay, p.notes, p.deed, `gen ${p.gen}`, `grade ${p.grade}`, placeL].join(' ').toLowerCase();
+            if (!hay.includes(q)) return null;
+            const score = nameL.startsWith(q) ? 4 : nameL.includes(q) ? 3 : (placeL.includes(q) || roleL.includes(q)) ? 2 : 1;
+            return { p, score };
+          })
+          .filter(Boolean)
+          .sort((a, b) => b.score - a.score || a.p.gen - b.p.gen)
+          .map(x => x.p)
+    ).slice(0, 30);
+
+    searchActiveIndex = 0;
+
+    if (!matches.length) {
+      searchResults.innerHTML = `<div class="search-empty">No ancestors or parishes match “${escapeHtml(query)}”.</div>`;
+      return;
+    }
+
+    searchResults.innerHTML = matches.map((p, idx) => {
+      const col = (data.branches[p.branch] || data.branches.root).color;
+      const pl = p.placeId ? data.places[p.placeId] : null;
+      const meta = [p.birthDisplay, pl ? pl.name : null, p.role].filter(Boolean).join(' · ');
+      return `
+        <button type="button" class="search-result-btn${idx === 0 ? ' is-active' : ''}" role="option" aria-selected="${idx === 0}" data-person-id="${p.id}">
+          <span class="search-result-left">
+            <span class="branch-dot" style="background:${col}"></span>
+            <span style="min-width:0">
+              <div class="search-result-name">${escapeHtml(p.name)}</div>
+              <div class="search-result-meta">${escapeHtml(meta)}</div>
+            </span>
+          </span>
+          <span class="gps-badge gps-${p.grade}">${p.grade} · G${p.gen}</span>
+        </button>
+      `;
+    }).join('');
+
+    searchResults.querySelectorAll('.search-result-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const pid = btn.dataset.personId;
+        searchDialog.close();
+        if (state.year < (byId.get(pid)?.birthYear || 0)) {
+          state.year = data.yearMax;
+        }
+        if (!byId.get(pid)?.ancestor && state.ancestorsOnly) {
+          state.ancestorsOnly = false;
+          ancestorsOnlyCheckbox.checked = false;
+          buildHistogram();
+        }
+        openPersonDrawer(pid);
+      });
+    });
+  }
+
+  function openSearch() {
+    searchInput.value = '';
+    renderSearchList('');
+    searchDialog.showModal();
+    searchInput.focus();
+  }
+
+  // =========================================================================
+  // EVENT WIRING
+  // =========================================================================
+  tabs.forEach(t => t.addEventListener('click', () => switchView(t.dataset.view)));
+
+  ancestorsOnlyCheckbox.addEventListener('change', () => {
+    state.ancestorsOnly = ancestorsOnlyCheckbox.checked;
+    updateContextChrome();
+    buildHistogram();
+    render();
+  });
+
+  fanDepthSelect.addEventListener('change', () => {
+    state.fanDepth = Number(fanDepthSelect.value);
+    render();
+  });
+
+  playBtn.addEventListener('click', togglePlayback);
+
+  yearSlider.addEventListener('input', () => {
+    state.year = Number(yearSlider.value);
+    stopPlayback();
+    render();
+  });
+
+  resetYearBtn.addEventListener('click', () => {
+    stopPlayback();
+    state.year = data.yearMax;
+    render();
+  });
+
+  branchPills.forEach(pill => {
+    pill.addEventListener('click', () => {
+      const b = pill.dataset.branch;
+      state.branchFilter = state.branchFilter === b ? null : b;
+      branchPills.forEach(el => {
+        const active = state.branchFilter === el.dataset.branch;
+        el.classList.toggle('is-selected', active);
+        el.classList.toggle('is-unselected', Boolean(state.branchFilter) && !active);
+        el.setAttribute('aria-pressed', String(active));
+      });
+      render();
+    });
+  });
+
+  legendBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const opening = legendPopover.hidden;
+    legendPopover.hidden = !opening;
+    legendBtn.setAttribute('aria-expanded', String(opening));
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!legendPopover.hidden && !legendPopover.contains(e.target) && e.target !== legendBtn) {
+      legendPopover.hidden = true;
+      legendBtn.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  zoomInBtn.addEventListener('click', () => applyZoom(1.28));
+  zoomOutBtn.addEventListener('click', () => applyZoom(1 / 1.28));
+  zoomResetBtn.addEventListener('click', resetTransform);
+
+  fullscreenBtn.addEventListener('click', () => {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen?.().catch(() => {});
+    } else {
+      document.exitFullscreen?.().catch(() => {});
+    }
+  });
+
+  closeDrawerBtn.addEventListener('click', closeDrawer);
+  searchBtn.addEventListener('click', openSearch);
+  closeSearchBtn.addEventListener('click', () => searchDialog.close());
+  closeScanBtn.addEventListener('click', () => scanDialog.close());
+
+  searchDialog.addEventListener('click', (e) => {
+    if (e.target === searchDialog) searchDialog.close();
+  });
+  scanDialog.addEventListener('click', (e) => {
+    if (e.target === scanDialog) scanDialog.close();
+  });
+
+  searchInput.addEventListener('input', () => renderSearchList(searchInput.value));
+  searchInput.addEventListener('keydown', (e) => {
+    const items = Array.from(searchResults.querySelectorAll('.search-result-btn'));
+    if (!items.length) return;
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      searchActiveIndex = (searchActiveIndex + 1) % items.length;
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      searchActiveIndex = (searchActiveIndex - 1 + items.length) % items.length;
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      items[searchActiveIndex]?.click();
+      return;
+    } else {
+      return;
+    }
+    items.forEach((el, idx) => {
+      el.classList.toggle('is-active', idx === searchActiveIndex);
+      el.setAttribute('aria-selected', String(idx === searchActiveIndex));
+    });
+    items[searchActiveIndex]?.scrollIntoView({ block: 'nearest' });
+  });
+
+  // Global keyboard shortcuts (/, Cmd+K, Esc, 1-4 views, Space play/pause)
+  document.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      openSearch();
+      return;
+    }
+    const inField = ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName);
+    if (e.key === 'Escape') {
+      if (!legendPopover.hidden) {
+        legendPopover.hidden = true;
+        legendBtn.setAttribute('aria-expanded', 'false');
+      } else if (!detailDrawer.hidden && !scanDialog.open && !searchDialog.open) {
+        closeDrawer();
+      }
+      return;
+    }
+    if (inField || searchDialog.open || scanDialog.open) return;
+    if (e.key === '/') {
+      e.preventDefault();
+      openSearch();
+    } else if (e.key === '1') switchView('family');
+    else if (e.key === '2') switchView('tree');
+    else if (e.key === '3') switchView('places');
+    else if (e.key === '4') switchView('fan');
+    else if (e.key === ' ' && document.activeElement?.tagName !== 'BUTTON') {
+      e.preventDefault();
+      togglePlayback();
+    }
+  });
+
+  // Resize observer
+  const ro = new ResizeObserver(() => {
+    updateTabIndicator();
+    render();
+  });
+  ro.observe(stage);
+
+  // Initial boot
+  updateContextChrome();
+  buildHistogram();
+  requestAnimationFrame(() => {
+    updateTabIndicator();
+    render();
+  });
+})();

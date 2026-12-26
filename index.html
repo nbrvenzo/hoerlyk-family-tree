@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Jytte &amp; Lis — Family Tree (1400–2026)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23111315'/%3E%3Ccircle cx='11' cy='13' r='2.5' fill='%23345EC9'/%3E%3Ccircle cx='16' cy='10' r='2.5' fill='%232E7D4A'/%3E%3Ccircle cx='21' cy='13' r='2.5' fill='%23A82873'/%3E%3Ccircle cx='16' cy='21' r='2.5' fill='%23CE8418'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#stage">Skip to visualization</a>
+
+  <!-- Top Navigation Chrome -->
+  <header class="topbar" role="banner">
+    <div class="topbar-left">
+      <button type="button" id="searchBtn" class="search-trigger" aria-label="Search ancestors and places (Shortcut: /)">
+        <svg class="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="9" cy="9" r="5.75" />
+          <path d="M13.5 13.5 17 17" />
+        </svg>
+        <span>Search</span>
+      </button>
+    </div>
+
+    <div class="topbar-right">
+      <!-- Ancestors-only toggle (Family, Tree, Places) -->
+      <div id="ancestorsControl" class="context-control">
+        <label class="checkbox-control">
+          <input type="checkbox" id="ancestorsOnly" checked />
+          <span class="checkbox-box" aria-hidden="true">
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2.5 6.2 5 8.6 9.5 3.6" />
+            </svg>
+          </span>
+          <span class="checkbox-label">Ancestors only</span>
+          <span id="visibleCount" class="count-readout">193</span>
+        </label>
+      </div>
+
+      <!-- Fan-specific controls (Fan view only) -->
+      <div id="fanControls" class="context-control" hidden>
+        <label class="select-wrap" aria-label="Generation depth">
+          <select id="fanDepthSelect" class="minimal-select">
+            <option value="15">All (15)</option>
+            <option value="10">10 gen</option>
+            <option value="7">7 gen</option>
+            <option value="5">5 gen</option>
+          </select>
+          <svg class="select-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4.5 6.5 8 10l3.5-3.5" />
+          </svg>
+        </label>
+      </div>
+
+      <!-- 4 View Switcher Tabs -->
+      <nav class="view-tabs" role="tablist" aria-label="Visualization views">
+        <button type="button" role="tab" id="tab-family" data-view="family" aria-selected="false" class="view-tab">Family</button>
+        <button type="button" role="tab" id="tab-tree" data-view="tree" aria-selected="false" class="view-tab">Tree</button>
+        <button type="button" role="tab" id="tab-places" data-view="places" aria-selected="false" class="view-tab">Places</button>
+        <button type="button" role="tab" id="tab-fan" data-view="fan" aria-selected="true" class="view-tab is-active">Fan</button>
+        <span id="tabIndicator" class="tab-indicator" aria-hidden="true"></span>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Visualization Stage -->
+  <main id="stage" class="stage" tabindex="-1">
+    <svg id="vizSvg" class="viz-svg" role="img" aria-label="Interactive ancestor visualization starting from Jytte and Lis (née Larsen)"></svg>
+
+    <!-- Floating Zoom Toolbar -->
+    <div class="zoom-toolbar" role="group" aria-label="Zoom and view controls">
+      <button type="button" id="zoomOutBtn" class="zoom-btn" aria-label="Zoom out" title="Zoom out">
+        <svg class="icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+          <path d="M4.5 9h9" />
+        </svg>
+      </button>
+      <button type="button" id="zoomResetBtn" class="zoom-btn" aria-label="Reset view" title="Reset view">
+        <svg class="icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4.2 7.2A5.2 5.2 0 1 1 5.4 13" />
+          <path d="M4.2 3.8v3.5h3.5" />
+        </svg>
+      </button>
+      <button type="button" id="zoomInBtn" class="zoom-btn" aria-label="Zoom in" title="Zoom in">
+        <svg class="icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+          <path d="M9 4.5v9M4.5 9h9" />
+        </svg>
+      </button>
+      <button type="button" id="fullscreenBtn" class="zoom-btn" aria-label="Toggle fullscreen" title="Fullscreen">
+        <svg class="icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3.5 6.8V3.5h3.3M14.5 6.8V3.5h-3.3M3.5 11.2v3.3h3.3M14.5 11.2v3.3h-3.3" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Hover Tooltip -->
+    <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+
+    <!-- Live region for screen-reader status updates -->
+    <div id="liveStatus" class="sr-only" role="status" aria-live="polite"></div>
+  </main>
+
+  <!-- Persistent Bottom Timeline & Legend Chrome -->
+  <footer class="bottom-chrome" role="contentinfo">
+    <div class="timeline-row">
+      <div class="playback-group">
+        <button type="button" id="playBtn" class="play-btn" aria-label="Play timeline from 1400 to 2026" aria-pressed="false">
+          <svg class="play-icon icon-play" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="7.5,5.2 15.2,10 7.5,14.8" />
+          </svg>
+          <svg class="play-icon icon-pause" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M7.5 5.5v9M12.5 5.5v9" />
+          </svg>
+        </button>
+        <div class="playback-meta">
+          <span id="playLabel" class="play-label">Play</span>
+          <span id="yearRangeLabel" class="year-readout">1400 – 2026</span>
+        </div>
+      </div>
+
+      <div class="scrubber-wrap">
+        <svg id="histogramSvg" class="histogram-svg" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <div class="scrubber-track" aria-hidden="true">
+          <div id="scrubberFill" class="scrubber-fill"></div>
+          <div id="scrubberThumb" class="scrubber-thumb"></div>
+        </div>
+        <label class="sr-only" for="yearSlider">Timeline cutoff year</label>
+        <input type="range" id="yearSlider" class="year-slider" min="1400" max="2026" value="2026" step="1" />
+      </div>
+
+      <button type="button" id="resetYearBtn" class="reset-year-btn" hidden>All</button>
+    </div>
+
+    <div class="legend-row">
+      <div class="branch-filters" role="group" aria-label="Filter by grandparent line">
+        <button type="button" class="branch-pill" data-branch="larsen" aria-pressed="false" title="Paternal grandfather — Carl Gustav Larsen (Funen &amp; Sweden)">
+          <span class="branch-dot" style="background: var(--branch-larsen)"></span>
+          <span>Larsen</span>
+        </button>
+        <button type="button" class="branch-pill" data-branch="schjonnemann" aria-pressed="false" title="Paternal grandmother — Anna Johanne Schjønnemann (East Jutland)">
+          <span class="branch-dot" style="background: var(--branch-schjonnemann)"></span>
+          <span>Schjønnemann</span>
+        </button>
+        <button type="button" class="branch-pill" data-branch="horlyk" aria-pressed="false" title="Maternal grandfather — Laurids Hørlyk (Sønderjylland &amp; Ytzen)">
+          <span class="branch-dot" style="background: var(--branch-horlyk)"></span>
+          <span>Hørlyk</span>
+        </button>
+        <button type="button" class="branch-pill" data-branch="jensen" aria-pressed="false" title="Maternal grandmother — Jensine Marie Jensen (West Jutland &amp; Burkal)">
+          <span class="branch-dot" style="background: var(--branch-jensen)"></span>
+          <span>Jensen</span>
+        </button>
+      </div>
+
+      <div class="legend-center">
+        <button type="button" id="legendBtn" class="legend-trigger" aria-expanded="false" aria-controls="legendPopover">
+          <svg class="legend-glyph" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
+            <path d="M1 2.5h16" />
+            <path d="M1 7h6M10.5 7h6.5" />
+            <path d="M1 11.5h1.5M5.5 11.5h1.5M10 11.5h1.5M14.5 11.5h1.5" />
+          </svg>
+          <span>Legend</span>
+        </button>
+
+        <div id="legendPopover" class="legend-popover" role="region" aria-label="Visual encoding legend" hidden>
+          <div class="legend-section">
+            <h3 class="legend-heading">GPS Evidence Confidence</h3>
+            <ul class="legend-list">
+              <li><span class="line-sample line-solid"></span><span><strong>A · Direct</strong> — Primary church book or census proof</span></li>
+              <li><span class="line-sample line-dashed"></span><span><strong>B · Probable</strong> — Multi-point primary convergence</span></li>
+              <li><span class="line-sample line-dotted"></span><span><strong>C · Published</strong> — Named regional Danish monograph</span></li>
+              <li><span class="line-sample line-gap"></span><span><strong>D · Open / Gap</strong> — Archival gap or under research</span></li>
+            </ul>
+          </div>
+          <div class="legend-section">
+            <h3 class="legend-heading">Nodes &amp; Pedigree</h3>
+            <ul class="legend-list">
+              <li><span class="shape-sample shape-male"></span><span>Male</span></li>
+              <li><span class="shape-sample shape-female"></span><span>Female</span></li>
+              <li><span class="shape-sample shape-hatch"></span><span>Under research / monograph bridge</span></li>
+            </ul>
+          </div>
+          <div class="legend-section">
+            <h3 class="legend-heading">Four Grandparent Lines</h3>
+            <ul class="legend-list legend-list-compact">
+              <li><span class="branch-dot" style="background: var(--branch-larsen)"></span><span><strong>Paternal grandfather · Larsen</strong> — Funen &amp; Kräcklinge, Sweden</span></li>
+              <li><span class="branch-dot" style="background: var(--branch-schjonnemann)"></span><span><strong>Paternal grandmother · Schjønnemann</strong> — East Jutland (Dalby, Sdr. Bjert, Hejls)</span></li>
+              <li><span class="branch-dot" style="background: var(--branch-horlyk)"></span><span><strong>Maternal grandfather · Hørlyk</strong> — Sønderjylland &amp; Slægten Ytzen (to 1400)</span></li>
+              <li><span class="branch-dot" style="background: var(--branch-jensen)"></span><span><strong>Maternal grandmother · Jensen</strong> — West Jutland &amp; Burkal, Tønder Amt</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div id="rightHint" class="right-hint">
+        <span class="hatch-chip" aria-hidden="true"></span>
+        <span>In research</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Right Slide-Over Profile / Place Drawer -->
+  <aside id="detailDrawer" class="detail-drawer" role="region" aria-label="Ancestor details" hidden>
+    <div class="drawer-header">
+      <div id="drawerEyebrow" class="drawer-eyebrow"></div>
+      <button type="button" id="closeDrawerBtn" class="icon-close-btn" aria-label="Close panel">
+        <svg class="icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+          <path d="M4.5 4.5l9 9M13.5 4.5l-9 9" />
+        </svg>
+      </button>
+    </div>
+    <div id="drawerBody" class="drawer-body"></div>
+  </aside>
+
+  <!-- Command Palette Search Modal -->
+  <dialog id="searchDialog" class="search-dialog" aria-label="Search family tree">
+    <div class="search-dialog-inner">
+      <div class="search-input-row">
+        <svg class="icon search-input-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="9" cy="9" r="5.75" />
+          <path d="M13.5 13.5 17 17" />
+        </svg>
+        <label class="sr-only" for="searchInput">Search by name, parish, year, or occupation</label>
+        <input id="searchInput" type="search" class="search-input" placeholder="Search by name, parish, year, occupation, or deed…" autocomplete="off" />
+        <button type="button" id="closeSearchBtn" class="esc-badge" aria-label="Close search">Esc</button>
+      </div>
+      <div id="searchResults" class="search-results" role="listbox" aria-label="Matching people and places"></div>
+    </div>
+  </dialog>
+
+  <!-- Primary Parish Scan Lightbox -->
+  <dialog id="scanDialog" class="scan-dialog" aria-label="Primary parish register scan">
+    <div class="scan-dialog-inner">
+      <div class="scan-dialog-bar">
+        <span id="scanDialogCaption" class="scan-dialog-caption"></span>
+        <button type="button" id="closeScanBtn" class="icon-close-btn" aria-label="Close scan viewer">
+          <svg class="icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <path d="M4.5 4.5l9 9M13.5 4.5l-9 9" />
+          </svg>
+        </button>
+      </div>
+      <div class="scan-dialog-frame">
+        <img id="scanDialogImg" alt="" />
+      </div>
+    </div>
+  </dialog>
+
+  <script src="data/map-europe.js"></script>
+  <script src="data/family-data.js"></script>
+  <script src="js/views.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
