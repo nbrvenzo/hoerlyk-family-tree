@@ -24,6 +24,10 @@ I have decided to keep Erik's side out for now. His parents and grandparents, an
 
 **34. Add Mariane,** born 5 June 1886 in Lemvig (1901 census). She is already in `data/our-research.js`.
 
+## Change: one parent link is less certain than shown
+
+**35. `simon_pedersen_torring`, link to his parents: B, not A.** The 1787 census for Tørring (B5642, line 16) has Simon, 2, with Peder Veye and Anne Marie Simonsdatter at Kallesøgaard. That fits by name, age and parish, but we have found no later record that names his parents. If you have one, please add the scan. The link is already set to B in `data/our-research.js`.
+
 ## Show the record
 
 These now have grade A, but the repo has no scan of the record that decides it. Please add a scan, or an exact page link:
