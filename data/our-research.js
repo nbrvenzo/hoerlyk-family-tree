@@ -31,9 +31,6 @@
   const CENSUS_1940_BORGERGADE = scan('1940 census, Borgergade 10, Kolding', 245269, 46736852);
   const CENSUS_1911_OSE = scan('1911 census, Øse Sogn (Christen Guldberg & Marie)', 64726, 12551908);
   const CENSUS_1901_VINDING = census('1901 census, Vinding near Vejle', 'D9803, line 335');
-  const BIRTH_ERIK_1942 = scan('Birth of Erik Petersen, Haderslev Vor Frue 1942, no. 53', 201569, 38196282);
-  const WEDDING_STARUP_1940 = scan('Wedding of Heinz Petersen & Marie Juhl, Starup 1940, no. 3', 202571, 38397438);
-  const CONF_ERIK_1956 = scan('Confirmation of Erik Petersen, Vamdrup 1956, no. 17', 171309, 28755878);
   const BIRTH_LAURIDS_1880 = scan('Birth of Laurids, Hammelev 1880, no. 4', 201603, 38207590);
   const BIRTH_JENSINE_1889 = scan('Birth of Jensine Marie, Dybe 1889, no. 8', 386201, 74132000);
   const WEDDING_OESE_1914 = scan('Wedding of Laurids and Jensine Marie, Øse 1914, no. 8', 173965, 29267156);
@@ -123,15 +120,7 @@
       ]
     },
     erik_petersen: {
-      findings: [
-        { text: 'Consensus win (Claude): Erik’s birth was found in Haderslev Vor Frue 1942 #53 and independently verified on the original register scan — unlocking his parents Heinz Erich Alfred Petersen (b. 1918, Teterow, Germany) and Marie Magdalene Juhl (b. 1921, Starup).' }
-      ],
-      links: [
-        BIRTH_ERIK_1942,
-        WEDDING_STARUP_1940,
-        CONF_ERIK_1956,
-        web('Death notice for Erik, 2024', 'https://afdoede.dk/minde/328169/erik-petersen')
-      ]
+      links: [web('Death notice for Erik, 2024', 'https://afdoede.dk/minde/328169/erik-petersen')]
     },
     poul_larsen: {
       findings: [

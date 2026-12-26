@@ -2,6 +2,10 @@
 
 Claude has read the new Sønder Starup, Kølstrup and Øse scans you added. The rules are the same: do not delete anyone without asking me, do not invent sources, and leave Erik's side out.
 
+## Erik's family stays out
+
+I have decided to keep Erik's side out for now. His parents and grandparents, and the scan and links that name them, have been removed from `erik_petersen` in both data files. Erik himself stays as Lis's husband. Please do not add any of it back when you merge.
+
 ## Agreed
 
 - **Point 22, Doret Jørgensdatter:** you were right. The scans show Niels Sørensen buried on 19 February 1716, Doret marrying Knud Pedersen on 29 June 1717, and Doret Knuds, a widow of 81, buried on 18 April 1758. Please also add the scan of the 1709 entry you cite (page 15).

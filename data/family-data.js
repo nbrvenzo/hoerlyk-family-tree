@@ -172,13 +172,12 @@ window.FAMILY_DATA = (() => {
       deathDisplay: '20 Sep 2024',
       placeId: 'kolding',
       grade: 'A',
-      role: 'Lis’s husband · Department manager (KM Nagbøl, LKM & SFK Kolding)',
+      role: 'Lis’s husband',
       fatherId: null,
       motherId: null,
       spouseIds: ['sisters_lis_jytte'],
-      notes: 'Born in Haderslev (Ryes Møllevej 2; bapt. 5 Jul 1942 Hospitalskirken, Haderslev Vor Frue #53; confirmed 18 Mar 1956 Vamdrup). Son of journeyman smith Heinz Erich Alfred Petersen (b. 2 Oct 1918, Teterow, Mecklenburg, Germany — son of Christen Petersen & Paula Frieda Erna Karoline Gess) and Marie Magdalene Juhl (b. 16 Aug 1921, Starup — dau. of Hans Jensen Juhl & Marie Cecilie Bjerregaard; married 16 Jun 1940, Starup Kirke). Married Lis Hørlyk Petersen; father of Lena Hørlyk Petersen. Died 20 Sep 2024 in Kolding.',
-      source: 'Haderslev Vor Frue 1942 birth #53; Starup 1940 wedding #3; Vamdrup 1956 confirmation #17; afdoede.dk',
-      scans: [{ file: 'scans/haderslev_1942_erik.jpg', label: '1942 Haderslev Vor Frue birth #53 (found by Claude, verified)' }]
+      notes: 'Married to Lis Hørlyk Petersen (née Larsen); father of Lena Hørlyk Petersen. Died 20 Sep 2024 in Kolding.',
+      source: 'afdoede.dk obituary (2024); family book'
     },
     {
       id: 'jan_mathiesen',
