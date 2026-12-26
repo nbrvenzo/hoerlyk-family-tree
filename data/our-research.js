@@ -151,7 +151,7 @@
     jensine_marie_jensen: { findings: [{ text: 'Baptised at home on 23 Jun 1889 and in church on 18 Aug 1889. Her parents lived at Flansmosehus in Dybe.' }, { text: 'We have read her wedding entry in Øse. It names the same parents, who had moved to Øse Mark by 1914.' }], links: [BIRTH_JENSINE_1889, WEDDING_OESE_1914, CENSUS_1940_AAGADE] },
 
     // Larsen
-    paul_larsen_1866: { findings: [{ text: 'His mother was unmarried. The register names the farmhand Jens Nielsen as the father.' }], links: [BIRTH_POUL_1866, WEDDING_AASTRUP_1891, scan('1940 census, Borgergade 10, Kolding (Poul’s page)', 245269, 46736854)] },
+    paul_larsen_1866: { findings: [{ text: 'His mother was unmarried. The register names the farmhand Jens Nielsen as the father.' }, { text: 'The 1921 census for Ødis also lists a daughter, Anna Larsen, born on 19 Sep 1898. The year is hard to read.' }], links: [BIRTH_POUL_1866, WEDDING_AASTRUP_1891, scan('1940 census, Borgergade 10, Kolding (Poul’s page)', 245269, 46736854)] },
     mathilde_gustavsdatter: { findings: [{ text: 'Her parents are named in Danish records only. The Swedish registers have not been checked.' }], links: [WEDDING_AASTRUP_1891, BIRTH_CARL_1891] },
     olof_gustaf_petersson: { links: [WEDDING_AASTRUP_1891, BIRTH_CARL_1891] },
     maja_kajsa_svensdotter: { links: [WEDDING_AASTRUP_1891, BIRTH_CARL_1891] },
@@ -207,11 +207,11 @@
     },
     maren_pedersdatter_1770: { links: [CENSUS_1834_JORDRUP, LEJRSKOV_WEDDINGS] },
     juchum_andersen: { findings: [{ text: 'A widower called Jochum Andersen, of Uhre, married Maren Madsdatter on 29 Jun 1790. He is probably the same man.' }], links: [LEJRSKOV_WEDDINGS, LEJRSKOV_CONFIRMATIONS] },
-    lauritz_jensen_skionnemand: { findings: [{ text: 'Baptised on 22 Jul 1773 with Jesper Lauritzen as godfather. The father’s name in the entry looks like “Anders Jensen” with a correction mark, but other researchers read it as Jens Andersen.' }], links: [BIRTH_LAURITZ_1773, WEDDING_DALBY_1802, BIRTH_PEDER_1811, DALBY_FORUM] },
+    lauritz_jensen_skionnemand: { findings: [{ text: 'Baptised on 22 Jul 1773 with Jesper Lauritzen as godfather. The father’s name in the entry looks like “Anders Jensen” with a correction mark, but other researchers read it as Jens Andersen. The 1772 wedding settles it: Jens Andresen of Skartved married Anna Sophia, daughter of Lauritz Jespersen in Tved, nine months earlier.' }], links: [BIRTH_LAURITZ_1773, WEDDING_DALBY_1802, BIRTH_PEDER_1811, DALBY_FORUM] },
     mette_hansdatter_hartwig: { findings: [{ text: 'Her wedding entry names her parents as the parish bailiff Hans Hansen and Catharina Clausdatter of Tved.' }], links: [WEDDING_DALBY_1802, BIRTH_PEDER_1811] },
     hans_hansen_1755: { findings: [{ text: 'Parish bailiff in Tved, Dalby, when his daughter Mette married in 1802.' }], links: [WEDDING_DALBY_1802] },
     catharina_hartvig_1759: { findings: [{ differs: true, text: 'We read her father’s name in the 1759 baptism as Claus Hansen, not Claus Hartvig.' }], links: [WEDDING_DALBY_1802] },
-    jens_andreassen_1744: { links: [BIRTH_LAURITZ_1773, DALBY_FORUM] },
+    jens_andreassen_1744: { findings: [{ text: 'His wedding entry in Dalby, 30 Oct 1772, says he came from Skartved and was the son of the smallholder Andreas Jensen. That supports the link to the boy baptised in Sønder Bjert in 1744.' }], links: [BIRTH_LAURITZ_1773, DALBY_FORUM] },
     sophia_dorothea_1745: { findings: [{ text: 'Family researchers give her birth date as 25 Apr 1745.' }], links: [BIRTH_LAURITZ_1773, DALBY_FORUM] },
     lauritz_jespersen: { findings: [{ text: 'Family researchers date his wedding to Karen Hansdatter to 14 Jan 1745, in Vonsild.' }], links: [DALBY_FORUM] },
     karen_hansdatter_almind: { findings: [{ text: 'Family researchers date her wedding to Lauritz Jespersen to 14 Jan 1745, in Vonsild.' }], links: [DALBY_FORUM] },
@@ -236,7 +236,7 @@
     nis_nissen_brorsbol: { findings: [{ differs: true, text: 'The book on Hammelev says Nis Nissen lived from 8 Mar 1766 to 21 Dec 1816. The man in this tree was baptised in 1751 and would have been 62 when Trine Kirstine was born, so he may be someone else. That would also change his parents.' }], links: [BOOK_HAMMELEV('176–178')] },
     lucia_maria_ravn: { links: [BOOK_HAMMELEV('176–178')] },
     niels_sorensen_ravn: { links: [BOOK_HAMMELEV('176–178')] },
-    soren_nielsen_ravn: { links: [BOOK_HAMMELEV('176–178')] },
+    soren_nielsen_ravn: { findings: [{ differs: true, text: 'His 1715 baptism names only his father, Niels Sørensen in Lunding. Doret, Niels’s wife in Lunding, appears to have been buried on 15 Apr 1708, so his mother was probably a later wife whose name we do not know.' }], links: [BOOK_HAMMELEV('176–178')] },
     niels_hansen_hammelev: {
       set: { fatherId: 'hans_thamesen', motherId: 'ingeborg_jorgensdatter', birthYear: 1731, birthDisplay: '1731', deathYear: 1805, deathDisplay: '13 May 1805' },
       findings: [{ text: 'Married Cathrine Marie Christiansdatter on 6 Oct 1758. His dates and his parents come from printed books, not from the registers themselves.' }],
@@ -248,7 +248,24 @@
       links: [BOOK_HAMMELEV('194–195')]
     },
 
+    // Read in the scans in this repo, 26 Dec 2026
+    dorothea_jorgensdatter: { findings: [{ differs: true, text: 'The 1708 burials in Sønder Starup list Niels Sørensen’s daughter Anne on 25 Mar and “Doret Nilses i Lunding” on 15 Apr. This is most likely her, ten months after the wedding. If so, she cannot be the mother of Søren, baptised in 1715, and the death year 1758 belongs to someone else.' }] },
+    niels_sorensen_lunding: { findings: [{ text: 'A daughter, Anne, was baptised in March 1708 and buried on 25 Mar 1708.' }, { differs: true, text: 'His wife Doret appears to have been buried on 15 Apr 1708, so he probably married again before Søren was born in 1715.' }] },
+    friedrich_scholer: { findings: [{ text: 'Possible son: the smith Nicolay Friderichsen of Flovt, who died on 29 Jan 1771 aged 53 years and 8 months. He was born in Vandling to Friderich Johansen and Bold. If this is the same couple, Friedrich’s father was called Johan.' }] },
+    hans_nissen_fallesen: { findings: [{ text: 'His 1771 burial entry names three sons: Lauritz, who lived on the farm in Råd, Nis and Fall.' }] },
+    lauritz_hansen_fallsen: { findings: [{ text: 'His 1720 baptism does not name his mother. His father’s 1771 burial entry confirms a son Lauritz on the farm in Råd.' }] },
+    andreas_jensen_sbjert: { findings: [{ differs: true, text: 'We read the wedding date as 6 Aug 1744, not 6 Jul. The permit in the same entry is dated 31 Jul 1744.' }] },
+    mette_jensdatter_sbjert: { findings: [{ differs: true, text: 'We read the wedding date as 6 Aug 1744, not 6 Jul. The permit in the same entry is dated 31 Jul 1744.' }] },
+
     // Jensen
+    maren_christensdatter_pilgaard: { findings: [{ text: 'Her wedding to Houni Eriksen in 1714 is in the scan and names her as Maren Christensdatter Pilgaard.' }, { differs: true, text: 'The child of Christen Pilgaard baptised on 7 May 1690 does not look like a Maren. The faded name looks more like Margrete, so this may be a sister.' }] },
+    christen_christensen_pilgaard: { findings: [{ differs: true, text: 'The 1690 baptism calls him only Christen Pilgaard, and the child’s name looks more like Margrete than Maren.' }] },
+    kirsten_henriksdatter: { findings: [{ differs: true, text: 'The page with her 1722 baptism is torn. It shows a daughter of someone at Ugelkær, but the father’s first name is almost gone and the child’s name is missing. Her name is not proven by this page.' }] },
+    mette_poulsdatter_ulfkaer: { findings: [{ text: 'The 1750 baptism says that the mother’s mother carried the child, but does not give her name.' }] },
+    christen_pedersen_norgaard: { findings: [{ text: 'The 1751 betrothal calls Kirsten Nielsdatter the widow of Peder Weye, which explains their son’s name. Jens Pedersen Nørgaard signed as bondsman. The entry does not say that he was a brother. The 1752 baptism calls Christen “Kallesøe”.' }] },
+    simon_poulsen_herping: { findings: [{ text: 'He married again after Maren died in 1761. His widow, Anna Catharina Poulsdatter, was buried on 17 Jul 1767, aged 44 years and 6 months, less than three weeks after him.' }, { text: 'None of the entries we read names his parents or says that he and Maren were cousins.' }] },
+    anne_marie_herping: { findings: [{ text: 'Her 1757 baptism names her father but not her mother. Maren fits, because she was Simon’s wife until 1761 and a Damsgaard was godparent.' }] },
+    lorentz_peter_pedersen: { findings: [{ differs: true, text: 'His 1896 death entry says he was 72. A man born on 7 May 1826 would have been 69. The entry does not name his birthplace or parents.' }] },
     christen_guldberg_jensen: {
       findings: [{ text: 'His daughter’s 1914 wedding entry calls him the mason Kristen Jensen Guldberg of Øse Mark.' }, { differs: true, text: 'The boy born at Guldberg in 1856 fits well, but we have found no record that ties him to the mason in Dybe. We grade his parents as possible (C), not proven.' }],
       links: [
