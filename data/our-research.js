@@ -41,6 +41,10 @@
   const BIRTH_LAURIDS_1880 = scan('Birth of Laurids, Hammelev 1880, no. 4', 201603, 38207590);
   const BIRTH_JENSINE_1889 = scan('Birth of Jensine Marie, Dybe 1889, no. 8', 386201, 74132000);
   const WEDDING_OESE_1914 = scan('Wedding of Laurids and Jensine Marie, Øse 1914, no. 8', 173965, 29267156);
+  const WEDDING_FJALTRING_1885 = scan('Wedding of Christen and Marie Kirstine, Fjaltring 1885, no. 3', 386298, 74133250);
+  const BIRTH_MARIE_1856 = scan('Birth of Marie Kirstine, Sønder Nissum 1856, no. 15', 387529, 74160895);
+  const BIRTH_JENS_1826 = scan('Birth of Jens, Læborg 1826, no. 9', 401353, 74517654);
+  const BIRTH_JOHANNE_1829 = scan('Birth of Johanne, Veerst 1829, no. 1', 401556, 74521452);
   const BIRTH_MAREN_1864 = scan('Birth of Maren, Egtved 1864, no. 24', 386711, 74142350);
   const BIRTH_POUL_1917 = scan('Birth of Poul Andreas, Kolding Skt. Nikolaj 1917, no. 151', 165667, 27829922);
   const WEDDING_BRAMDRUP_1916 = scan('Wedding, Bramdrup 1916, no. 5', 160456, 26968188);
@@ -192,8 +196,8 @@
     // Schjønnemann
     andreas_peter_schonemann: { findings: [{ text: 'Born in Ågård. A lodger at Bølling Mark in 1890, in Brakker in 1901, and a smallholder in Vonsild in 1916.' }], links: [BIRTH_ANNA_1890, WEDDING_BRAMDRUP_1916, CENSUS_1870_AAGAARD, CENSUS_1901] },
     maren_jensen_1864: { findings: [{ text: 'Baptised on 23 Oct 1864. Her birth entry names her parents as the smallholder Jens Pedersen and Hanne Jensen of Vollund, Egtved.' }], links: [BIRTH_MAREN_1864, BIRTH_ANNA_1890, WEDDING_BRAMDRUP_1916, CENSUS_1901] },
-    jens_pedersen_1826: { findings: [{ text: 'Smallholder at Vollund, Egtved, when Maren was born in 1864.' }], links: [BIRTH_MAREN_1864] },
-    johanne_jensdatter_1829: { findings: [{ text: 'Maren’s birth entry calls her Hanne Jensen. That can be the same name as Johanne Jensdatter, but we have not checked her own birth.' }], links: [BIRTH_MAREN_1864] },
+    jens_pedersen_1826: { findings: [{ text: 'Smallholder at Vollund, Egtved, when Maren was born in 1864.' }, { text: 'The Læborg birth entry names his parents as the farmer Peder Christensen and Elisabeth Hansdatter of Stagelund. His birthplace and age in the 1860 and 1870 censuses fit, but no later record names his parents. We grade the link as likely (B).' }], links: [BIRTH_JENS_1826, BIRTH_MAREN_1864] },
+    johanne_jensdatter_1829: { findings: [{ text: 'Maren’s birth entry calls her Hanne Jensen. The 1860 census calls her Johanne Jensen, born in Veerst.' }, { text: 'The Veerst birth entry names her parents as the smith Jens Iversen and Malene Andersdatter. No later record names them, so we grade the link as likely (B).' }], links: [BIRTH_JOHANNE_1829, BIRTH_MAREN_1864] },
     niels_christian_schonemann: { findings: [{ text: 'A day labourer in Ågård in 1870.' }], links: [CENSUS_1870_AAGAARD, ...JORDRUP_LATER] },
     karen_marie_nielsen_1834: { findings: [{ text: 'The 1870 census also lists a stepson, Niels Nielsen Venborg, aged 10.' }], links: [CENSUS_1870_AAGAARD] },
     peder_lauritzen_skionnemand: { findings: [{ text: 'Baptised the day after he was born. In 1834 he and Barbara lived with her parents in Jordrup.' }], links: [BIRTH_PEDER_1811, CENSUS_1834_JORDRUP, ...JORDRUP_LATER] },
@@ -265,17 +269,18 @@
     christen_pedersen_norgaard: { findings: [{ text: 'The 1751 betrothal calls Kirsten Nielsdatter the widow of Peder Weye, which explains their son’s name. Jens Pedersen Nørgaard signed as bondsman. The entry does not say that he was a brother. The 1752 baptism calls Christen “Kallesøe”.' }] },
     simon_poulsen_herping: { findings: [{ text: 'He married again after Maren died in 1761. His widow, Anna Catharina Poulsdatter, was buried on 17 Jul 1767, aged 44 years and 6 months, less than three weeks after him.' }, { text: 'None of the entries we read names his parents or says that he and Maren were cousins.' }] },
     anne_marie_herping: { findings: [{ text: 'Her 1757 baptism names her father but not her mother. Maren fits, because she was Simon’s wife until 1761 and a Damsgaard was godparent.' }] },
-    lorentz_peter_pedersen: { findings: [{ differs: true, text: 'His 1896 death entry says he was 72. A man born on 7 May 1826 would have been 69. The entry does not name his birthplace or parents.' }] },
+    lorentz_peter_pedersen: { findings: [{ differs: true, text: 'His 1896 death entry says he was 72. A man born on 7 May 1826 would have been 69. The entry does not name his birthplace or parents.' }], links: [BIRTH_MARIE_1856, WEDDING_FJALTRING_1885] },
     christen_guldberg_jensen: {
-      findings: [{ text: 'His daughter’s 1914 wedding entry calls him the mason Kristen Jensen Guldberg of Øse Mark.' }, { differs: true, text: 'The boy born at Guldberg in 1856 fits well, but we have found no record that ties him to the mason in Dybe. We grade his parents as possible (C), not proven.' }],
+      findings: [{ text: 'His daughter’s 1914 wedding entry calls him the mason Kristen Jensen Guldberg of Øse Mark.' }, { differs: true, text: 'No record we have read names the mason’s parents. The boy born at Guldberg in December 1856 has the right name, and the mason was 28 at his wedding in October 1885, which fits. We grade his parents as likely (B), not proven.' }, { text: 'He married Marie Kirstine Pedersen in Fjaltring on 30 Oct 1885. He was then a mason in Lemvig.' }],
       links: [
+        WEDDING_FJALTRING_1885,
         BIRTH_JENSINE_1889,
         WEDDING_OESE_1914,
         census('1870 census, Guldberg, Vandborg', 'D4236, line 414'),
         web('Farms in Vandborg, 1787–1834', 'http://vandborghistorie.dk/wp-content/uploads/2013/02/EjendomsOgFormueudviklingenVandborg1787_1834.pdf', 'Local study')
       ]
     },
-    marie_kirstine_pedersen: { findings: [{ text: 'Aged 32 and living at Flansmosehus, Dybe, when Jensine Marie was born in 1889, and at Øse Mark in 1914.' }], links: [BIRTH_JENSINE_1889, WEDDING_OESE_1914] },
+    marie_kirstine_pedersen: { findings: [{ text: 'Her parents are proven. Her wedding entry from 1885 names her father, Lorents Peder Pedersen, and her birth entry names him and Marianne Christensen.' }, { text: 'Aged 32 and living at Flansmosehus, Dybe, when Jensine Marie was born in 1889, and at Øse Mark in 1914.' }], links: [BIRTH_MARIE_1856, WEDDING_FJALTRING_1885, BIRTH_JENSINE_1889, WEDDING_OESE_1914] },
     jens_pedersen_nerup: { links: [census('1870 census, Guldberg, Vandborg', 'D4236, line 414')] },
     ane_marie_simonsdatter: { links: [census('1870 census, Guldberg, Vandborg', 'D4236, line 414')] },
     niels_guldberg_jensen: { set: { deathYear: 1858, deathDisplay: 'Nov 1858' } }
