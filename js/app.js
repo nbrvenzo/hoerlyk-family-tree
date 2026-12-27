@@ -20,6 +20,8 @@
   const svg = document.getElementById('vizSvg');
   const stage = document.getElementById('stage');
   const storyView = document.getElementById('storyView');
+  const artifactsView = document.getElementById('artifactsView');
+  const timelineView = document.getElementById('timelineView');
   const tooltip = document.getElementById('tooltip');
   const liveStatus = document.getElementById('liveStatus');
 
@@ -32,6 +34,11 @@
   const fanDepthSelect = document.getElementById('fanDepthSelect');
   const fanLayoutBtns = Array.from(document.querySelectorAll('[data-fan-layout]'));
   const fanBreadcrumb = document.getElementById('fanBreadcrumb');
+  const artifactsControls = document.getElementById('artifactsControls');
+  const artifactsModeBtns = Array.from(document.querySelectorAll('[data-artifacts-mode]'));
+  const timelineControls = document.getElementById('timelineControls');
+  const timelineModeBtns = Array.from(document.querySelectorAll('[data-timeline-mode]'));
+  const artifactDialog = document.getElementById('artifactDialog');
 
   const playBtn = document.getElementById('playBtn');
   const playLabel = document.getElementById('playLabel');
@@ -608,6 +615,10 @@
   }
 
   function openScanLightbox(src, caption) {
+    if (window.ARTIFACTS_VIEW && artifactDialog) {
+      window.ARTIFACTS_VIEW.openByFile(src, caption);
+      return;
+    }
     scanDialogImg.src = src;
     scanDialogImg.alt = caption;
     scanDialogCaption.textContent = caption;
@@ -706,10 +717,22 @@
   function updateContextChrome() {
     const isFan = state.view === 'fan';
     const isStory = state.view === 'story';
+    const isArtifacts = state.view === 'artifacts';
+    const isTimeline = state.view === 'timeline';
+    const isEditorial = isStory || isArtifacts || isTimeline;
+
     document.body.classList.toggle('is-story', isStory);
+    document.body.classList.toggle('is-editorial', isEditorial);
+    document.body.classList.toggle('is-archive-paper', isArtifacts || isTimeline);
+
     storyView.hidden = !isStory;
-    ancestorsControl.hidden = isFan || isStory;
+    artifactsView.hidden = !isArtifacts;
+    timelineView.hidden = !isTimeline;
+
+    ancestorsControl.hidden = isFan || isEditorial;
     fanControls.hidden = !isFan;
+    artifactsControls.hidden = !isArtifacts;
+    timelineControls.hidden = !isTimeline;
     updateFanBreadcrumb();
 
     if (isFan) {
@@ -725,7 +748,7 @@
 
   function switchView(nextView) {
     if (state.view === nextView) return;
-    if (nextView === 'story') stopPlayback();
+    if (['story', 'artifacts', 'timeline'].includes(nextView)) stopPlayback();
     state.view = nextView;
     state.hoveredId = null;
     state.hoveredPlaceId = null;
@@ -739,7 +762,12 @@
     updateContextChrome();
     updateTabIndicator();
     window.STORY_VIEW.setActive(nextView === 'story');
-    render();
+    if (nextView === 'timeline') {
+      requestAnimationFrame(() => window.TIMELINE_VIEW.refresh());
+    }
+    if (['family', 'tree', 'places', 'fan'].includes(nextView)) {
+      render();
+    }
   }
 
   // =========================================================================
@@ -949,6 +977,32 @@
     });
   });
 
+  artifactsModeBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const mode = btn.dataset.artifactsMode;
+      artifactsModeBtns.forEach(b => {
+        const active = b.dataset.artifactsMode === mode;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      window.ARTIFACTS_VIEW.setMode(mode);
+      liveStatus.textContent = mode === 'gallery' ? 'Artifacts view set to Gallery' : 'Artifacts view set to Index';
+    });
+  });
+
+  timelineModeBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const mode = btn.dataset.timelineMode;
+      timelineModeBtns.forEach(b => {
+        const active = b.dataset.timelineMode === mode;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      window.TIMELINE_VIEW.setMode(mode);
+      liveStatus.textContent = mode === 'stories' ? 'Timeline set to curated Stories' : 'Timeline set to All events';
+    });
+  });
+
   playBtn.addEventListener('click', togglePlayback);
 
   yearSlider.addEventListener('input', () => {
@@ -1051,12 +1105,12 @@
       if (!legendPopover.hidden) {
         legendPopover.hidden = true;
         legendBtn.setAttribute('aria-expanded', 'false');
-      } else if (!detailDrawer.hidden && !scanDialog.open && !searchDialog.open) {
+      } else if (!detailDrawer.hidden && !scanDialog.open && !searchDialog.open && !artifactDialog?.open) {
         closeDrawer();
       }
       return;
     }
-    if (inField || searchDialog.open || scanDialog.open) return;
+    if (inField || searchDialog.open || scanDialog.open || artifactDialog?.open) return;
     if (e.key === '/') {
       e.preventDefault();
       openSearch();
@@ -1064,8 +1118,10 @@
     else if (e.key === '2') switchView('tree');
     else if (e.key === '3') switchView('places');
     else if (e.key === '4') switchView('fan');
-    else if (e.key === '5') switchView('story');
-    else if (state.view === 'story') return;
+    else if (e.key === '5') switchView('artifacts');
+    else if (e.key === '6') switchView('timeline');
+    else if (e.key === '7') switchView('story');
+    else if (['story', 'artifacts', 'timeline'].includes(state.view)) return;
     else if (e.key === ' ' && document.activeElement?.tagName !== 'BUTTON') {
       e.preventDefault();
       togglePlayback();
@@ -1079,7 +1135,18 @@
   });
   ro.observe(stage);
 
-  // Written family story (Danish)
+  // Written family story (Danish), Artifacts Gallery/Inspector, & Scrollable Timeline
+  window.ARTIFACTS_VIEW.mount(artifactsView, {
+    data,
+    openPerson: openPersonDrawer
+  });
+
+  window.TIMELINE_VIEW.mount(timelineView, {
+    data,
+    openPerson: openPersonDrawer,
+    openArtifact: openScanLightbox
+  });
+
   window.STORY_VIEW.mount(storyView, {
     data,
     openPerson: openPersonDrawer,
@@ -1087,11 +1154,14 @@
     show: () => switchView('story')
   });
 
+  if (location.hash === '#artifacts') switchView('artifacts');
+  else if (location.hash === '#timeline') switchView('timeline');
+
   // Initial boot
   updateContextChrome();
   buildHistogram();
   requestAnimationFrame(() => {
     updateTabIndicator();
-    render();
+    if (['family', 'tree', 'places', 'fan'].includes(state.view)) render();
   });
 })();

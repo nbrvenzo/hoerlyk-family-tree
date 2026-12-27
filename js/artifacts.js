@@ -1,0 +1,623 @@
+/**
+ * Archival Artifacts View (Gallery Light-Table + Index Catalog + Dark Museum Inspector)
+ * Inspired by archival light-table gallery & dark zoomable document inspector with callouts.
+ */
+window.ARTIFACTS_VIEW = (() => {
+  let root = null;
+  let dialog = null;
+  let app = null;
+  let catalog = [];
+  let byId = new Map();
+  let mode = 'gallery'; // 'gallery' | 'index'
+  let kindFilter = 'all'; // 'all' | 'parish' | 'census' | 'photo'
+  let branchFilter = null;
+  let query = '';
+  let sortCol = 'year';
+  let sortDir = 1;
+  let galleryScale = 100; // 70..140
+
+  // Inspector state
+  let filteredList = [];
+  let activeArtifact = null;
+  let activeIndex = -1;
+  let inspectorOpen = true;
+  let showParsedText = false;
+  let activeHighlightIdx = -1;
+  let zoom = 1;
+  let panX = 0;
+  let panY = 0;
+  let dragging = false;
+  let dragStart = { x: 0, y: 0, px: 0, py: 0 };
+
+  const escapeHtml = (str) => String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+
+  function getFiltered() {
+    const q = query.trim().toLowerCase();
+    const list = catalog.filter(a => {
+      if (kindFilter !== 'all' && a.kind !== kindFilter) return false;
+      if (branchFilter && a.branch !== branchFilter) return false;
+      if (!q) return true;
+      const peopleNames = a.peopleIds.map(id => byId.get(id)?.name || '').join(' ');
+      const hay = `${a.title} ${a.dateDisplay} ${a.parish} ${a.kindLabel} ${a.summary} ${peopleNames}`.toLowerCase();
+      return hay.includes(q);
+    });
+    if (mode === 'index') {
+      list.sort((a, b) => {
+        if (sortCol === 'year') return (a.year - b.year) * sortDir || a.title.localeCompare(b.title);
+        if (sortCol === 'parish') return a.parish.localeCompare(b.parish) * sortDir || (a.year - b.year);
+        if (sortCol === 'kind') return a.kindLabel.localeCompare(b.kindLabel) * sortDir || (a.year - b.year);
+        return a.title.localeCompare(b.title) * sortDir;
+      });
+    }
+    filteredList = list;
+    return list;
+  }
+
+  function branchColor(branchId) {
+    return (app.data.branches[branchId] || app.data.branches.root).color;
+  }
+
+  function renderMain() {
+    if (!root) return;
+    const items = getFiltered();
+    const counts = {
+      all: catalog.length,
+      parish: catalog.filter(a => a.kind === 'parish').length,
+      census: catalog.filter(a => a.kind === 'census').length,
+      photo: catalog.filter(a => a.kind === 'photo').length
+    };
+
+    const kinds = [
+      { id: 'all', label: `All (${counts.all})` },
+      { id: 'parish', label: `Parish registers (${counts.parish})` },
+      { id: 'census', label: `Censuses (${counts.census})` },
+      { id: 'photo', label: `Family photos (${counts.photo})` }
+    ];
+
+    const branches = ['larsen', 'schjonnemann', 'horlyk', 'jensen'];
+
+    const colMin = Math.round(168 * (galleryScale / 100));
+
+    root.innerHTML = `
+      <div class="archive-shell">
+        <div class="archive-toolbar">
+          <div class="archive-filter-row" role="group" aria-label="Filter artifacts by type">
+            ${kinds.map(k => `
+              <button type="button" class="archive-chip${kindFilter === k.id ? ' is-active' : ''}" data-kind="${k.id}" aria-pressed="${kindFilter === k.id}">${escapeHtml(k.label)}</button>
+            `).join('')}
+          </div>
+          <div class="archive-toolbar-right">
+            <div class="archive-branch-row" role="group" aria-label="Filter artifacts by grandparent line">
+              ${branches.map(b => {
+                const info = app.data.branches[b];
+                const active = branchFilter === b;
+                return `
+                  <button type="button" class="branch-pill${active ? ' is-selected' : branchFilter ? ' is-unselected' : ''}" data-art-branch="${b}" aria-pressed="${active}">
+                    <span class="branch-dot" style="background:${info.color}"></span>
+                    <span>${escapeHtml(info.short || info.label)}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            <label class="archive-search-wrap">
+              <span class="sr-only">Filter artifacts</span>
+              <input type="search" id="artifactFilterInput" class="archive-search-input" placeholder="Filter records…" value="${escapeHtml(query)}" autocomplete="off" />
+            </label>
+          </div>
+        </div>
+
+        ${items.length === 0 ? `
+          <div class="archive-empty">No archival records match the current filter.</div>
+        ` : mode === 'gallery' ? `
+          <div class="artifact-gallery" style="--tile-min:${colMin}px">
+            ${items.map(a => `
+              <button type="button" class="artifact-tile" data-artifact-id="${escapeHtml(a.id)}" aria-label="${escapeHtml(a.title)}, ${escapeHtml(a.dateDisplay)}, ${escapeHtml(a.parish)}">
+                <span class="artifact-paper">
+                  <img src="${escapeHtml(a.thumb)}" alt="${escapeHtml(a.title)}" loading="lazy" />
+                  ${a.highlights.length ? '<span class="artifact-callout-dot" title="Includes zoomed transcription callouts" aria-hidden="true"></span>' : ''}
+                </span>
+                <span class="artifact-tile-caption">
+                  <span class="artifact-tile-year">${escapeHtml(a.dateDisplay)}</span>
+                  <span class="artifact-tile-title">${escapeHtml(a.title)}</span>
+                </span>
+              </button>
+            `).join('')}
+          </div>
+        ` : `
+          <div class="artifact-index-wrap">
+            <table class="artifact-index-table">
+              <thead>
+                <tr>
+                  <th scope="col" class="col-thumb"><span class="sr-only">Preview</span></th>
+                  <th scope="col"><button type="button" class="index-sort-btn${sortCol === 'year' ? ' is-sorted' : ''}" data-sort="year">Year ${sortCol === 'year' ? (sortDir > 0 ? '↑' : '↓') : ''}</button></th>
+                  <th scope="col"><button type="button" class="index-sort-btn${sortCol === 'title' ? ' is-sorted' : ''}" data-sort="title">Document ${sortCol === 'title' ? (sortDir > 0 ? '↑' : '↓') : ''}</button></th>
+                  <th scope="col"><button type="button" class="index-sort-btn${sortCol === 'parish' ? ' is-sorted' : ''}" data-sort="parish">Parish / Place ${sortCol === 'parish' ? (sortDir > 0 ? '↑' : '↓') : ''}</button></th>
+                  <th scope="col"><button type="button" class="index-sort-btn${sortCol === 'kind' ? ' is-sorted' : ''}" data-sort="kind">Type ${sortCol === 'kind' ? (sortDir > 0 ? '↑' : '↓') : ''}</button></th>
+                  <th scope="col">People</th>
+                  <th scope="col">Grade</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${items.map(a => {
+                  const people = a.peopleIds.map(id => byId.get(id)).filter(Boolean);
+                  return `
+                    <tr class="artifact-index-row" data-artifact-id="${escapeHtml(a.id)}" tabindex="0" role="button" aria-label="Open ${escapeHtml(a.title)} (${escapeHtml(a.dateDisplay)})">
+                      <td class="col-thumb"><img class="index-thumb" src="${escapeHtml(a.thumb)}" alt="" loading="lazy" /></td>
+                      <td class="col-year">${escapeHtml(a.dateDisplay)}</td>
+                      <td class="col-title">
+                        <div class="index-doc-title">${escapeHtml(a.title)}</div>
+                        <div class="index-doc-sub">${escapeHtml(a.summary)}</div>
+                      </td>
+                      <td class="col-parish">${escapeHtml(a.parish)}</td>
+                      <td class="col-kind"><span class="meta-pill">${escapeHtml(a.kindLabel)}</span></td>
+                      <td class="col-people">
+                        ${people.slice(0, 3).map(p => `<span class="index-person-pill"><span class="branch-dot" style="background:${branchColor(p.branch)}"></span>${escapeHtml(p.shortName)}</span>`).join('')}
+                        ${people.length > 3 ? `<span class="index-more">+${people.length - 3}</span>` : ''}
+                      </td>
+                      <td class="col-grade"><span class="gps-badge gps-${a.grade}">${a.grade}</span></td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        `}
+      </div>
+
+      ${mode === 'gallery' ? `
+        <div class="archive-zoom-pill" role="group" aria-label="Gallery thumbnail size">
+          <button type="button" class="archive-zoom-btn" id="artZoomOut" aria-label="Smaller thumbnails">−</button>
+          <span class="archive-zoom-readout">${galleryScale}%</span>
+          <button type="button" class="archive-zoom-btn" id="artZoomIn" aria-label="Larger thumbnails">+</button>
+        </div>
+      ` : ''}
+    `;
+
+    // Wire interactions
+    root.querySelectorAll('[data-kind]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        kindFilter = btn.dataset.kind;
+        renderMain();
+      });
+    });
+
+    root.querySelectorAll('[data-art-branch]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const b = btn.dataset.artBranch;
+        branchFilter = branchFilter === b ? null : b;
+        renderMain();
+      });
+    });
+
+    const input = root.querySelector('#artifactFilterInput');
+    if (input) {
+      input.addEventListener('input', () => {
+        const pos = input.selectionStart;
+        query = input.value;
+        renderMain();
+        const nextInput = root.querySelector('#artifactFilterInput');
+        if (nextInput) {
+          nextInput.focus();
+          nextInput.setSelectionRange(pos, pos);
+        }
+      });
+    }
+
+    root.querySelectorAll('[data-sort]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const col = btn.dataset.sort;
+        if (sortCol === col) sortDir *= -1;
+        else { sortCol = col; sortDir = 1; }
+        renderMain();
+      });
+    });
+
+    root.querySelectorAll('[data-artifact-id]').forEach(el => {
+      const open = () => openById(el.dataset.artifactId);
+      el.addEventListener('click', open);
+      if (el.tagName === 'TR') {
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            open();
+          }
+        });
+      }
+    });
+
+    const zOut = root.querySelector('#artZoomOut');
+    const zIn = root.querySelector('#artZoomIn');
+    if (zOut) zOut.addEventListener('click', () => { galleryScale = Math.max(70, galleryScale - 15); renderMain(); });
+    if (zIn) zIn.addEventListener('click', () => { galleryScale = Math.min(145, galleryScale + 15); renderMain(); });
+  }
+
+  // =========================================================================
+  // DARK MUSEUM ARTIFACT INSPECTOR (<dialog id="artifactDialog">)
+  // =========================================================================
+  function ensureDialog() {
+    if (dialog) return dialog;
+    dialog = document.getElementById('artifactDialog');
+    if (!dialog) return null;
+
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+
+    dialog.addEventListener('keydown', (e) => {
+      if (!dialog.open) return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); stepArtifact(1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); stepArtifact(-1); }
+      else if (e.key === '+' || e.key === '=') { e.preventDefault(); setInspectorZoom(zoom * 1.25); }
+      else if (e.key === '-') { e.preventDefault(); setInspectorZoom(zoom / 1.25); }
+      else if (e.key === '0') { e.preventDefault(); resetInspectorZoom(); }
+      else if (e.key.toLowerCase() === 'i' && !e.metaKey && !e.ctrlKey) {
+        e.preventDefault();
+        inspectorOpen = !inspectorOpen;
+        renderInspector();
+      }
+    });
+
+    return dialog;
+  }
+
+  function applyStageTransform() {
+    const wrap = dialog?.querySelector('#inspectorMediaWrap');
+    const readout = dialog?.querySelector('#inspectorZoomReadout');
+    if (wrap) {
+      wrap.style.transform = `translate(${panX.toFixed(1)}px, ${panY.toFixed(1)}px) scale(${zoom.toFixed(3)})`;
+    }
+    if (readout) {
+      readout.textContent = `${Math.round(zoom * 100)}%`;
+    }
+  }
+
+  function resetInspectorZoom() {
+    zoom = 1;
+    panX = 0;
+    panY = 0;
+    activeHighlightIdx = -1;
+    updateHighlightUI();
+    applyStageTransform();
+  }
+
+  function setInspectorZoom(nextZoom) {
+    zoom = Math.max(0.6, Math.min(8, nextZoom));
+    if (zoom <= 1.02) { panX = 0; panY = 0; }
+    applyStageTransform();
+  }
+
+  function zoomToHighlight(idx) {
+    if (!activeArtifact || !activeArtifact.highlights[idx]) return;
+    if (activeHighlightIdx === idx) {
+      resetInspectorZoom();
+      return;
+    }
+    activeHighlightIdx = idx;
+    const h = activeArtifact.highlights[idx];
+    const stageEl = dialog?.querySelector('#inspectorCanvas');
+    const imgEl = dialog?.querySelector('#inspectorImg');
+    if (stageEl && imgEl && imgEl.clientWidth > 0 && imgEl.clientHeight > 0) {
+      const targetScale = Math.max(1.8, Math.min(4.2, Math.min(68 / Math.max(12, h.w), 62 / Math.max(10, h.h))));
+      const cxPct = (h.x + h.w / 2) / 100;
+      const cyPct = (h.y + h.h / 2) / 100;
+      zoom = targetScale;
+      panX = (0.5 - cxPct) * imgEl.clientWidth * zoom;
+      panY = (0.5 - cyPct) * imgEl.clientHeight * zoom;
+    }
+    updateHighlightUI();
+    applyStageTransform();
+  }
+
+  function updateHighlightUI() {
+    if (!dialog) return;
+    const box = dialog.querySelector('#inspectorHighlightBox');
+    if (box) {
+      const h = activeArtifact?.highlights?.[activeHighlightIdx];
+      if (h) {
+        box.hidden = false;
+        box.style.left = `${h.x}%`;
+        box.style.top = `${h.y}%`;
+        box.style.width = `${h.w}%`;
+        box.style.height = `${h.h}%`;
+      } else {
+        box.hidden = true;
+      }
+    }
+    dialog.querySelectorAll('[data-callout-idx]').forEach(btn => {
+      const on = Number(btn.dataset.calloutIdx) === activeHighlightIdx;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-pressed', String(on));
+    });
+  }
+
+  function stepArtifact(delta) {
+    const list = filteredList.length ? filteredList : catalog;
+    if (!list.length) return;
+    const idx = list.findIndex(a => a.id === activeArtifact?.id);
+    const nextIdx = (idx + delta + list.length) % list.length;
+    openArtifact(list[nextIdx], list);
+  }
+
+  function renderInspector() {
+    if (!dialog || !activeArtifact) return;
+    const a = activeArtifact;
+    const list = filteredList.length ? filteredList : catalog;
+    const pos = Math.max(1, list.findIndex(x => x.id === a.id) + 1);
+    const counter = `${String(pos).padStart(3, '0')} / ${String(list.length).padStart(3, '0')}`;
+    const people = a.peopleIds.map(id => byId.get(id)).filter(Boolean);
+
+    dialog.innerHTML = `
+      <div class="inspector-shell${inspectorOpen ? ' has-panel' : ''}">
+        <div class="inspector-topbar">
+          <div class="inspector-counter">${counter}</div>
+          <div class="inspector-top-actions">
+            ${a.archiveUrl ? `
+              <a class="inspector-icon-btn" href="${escapeHtml(a.archiveUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Open original scan at Rigsarkivet (opens in a new tab)" title="Open at Rigsarkivet">
+                <svg class="icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 4h7v7M14 4 4.5 13.5" />
+                </svg>
+              </a>
+            ` : ''}
+            <button type="button" class="inspector-icon-btn${inspectorOpen ? ' is-active' : ''}" id="inspectorInfoToggle" aria-pressed="${inspectorOpen}" aria-label="Toggle document details" title="Details (I)">
+              <svg class="icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="9" cy="9" r="6.5" />
+                <path d="M9 8.5v3.5M9 6h.01" />
+              </svg>
+            </button>
+            <button type="button" class="inspector-icon-btn" id="inspectorCloseBtn" aria-label="Close document viewer" title="Close (Esc)">
+              <svg class="icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+                <path d="M4.5 4.5l9 9M13.5 4.5l-9 9" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="inspector-body">
+          <div class="inspector-stage" id="inspectorCanvas">
+            ${list.length > 1 ? `
+              <button type="button" class="inspector-nav inspector-prev" id="inspectorPrev" aria-label="Previous document">
+                <svg class="icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4.5 6.5 9l4.5 4.5"/></svg>
+              </button>
+              <button type="button" class="inspector-nav inspector-next" id="inspectorNext" aria-label="Next document">
+                <svg class="icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5 11.5 9 7 13.5"/></svg>
+              </button>
+            ` : ''}
+
+            <div class="inspector-media-wrap" id="inspectorMediaWrap">
+              <img id="inspectorImg" class="inspector-img" src="${escapeHtml(a.src)}" alt="${escapeHtml(a.title)}" draggable="false" />
+              <div id="inspectorHighlightBox" class="inspector-highlight-box" hidden></div>
+            </div>
+
+            <div class="inspector-footer">
+              <div class="inspector-caption">
+                <div class="inspector-caption-title">${escapeHtml(a.title)}</div>
+                <div class="inspector-caption-meta">${escapeHtml(a.citation)}</div>
+              </div>
+              <div class="inspector-zoom-pill" role="group" aria-label="Document zoom">
+                <button type="button" class="inspector-zoom-btn" id="inspZoomOut" aria-label="Zoom out">−</button>
+                <button type="button" class="inspector-zoom-readout" id="inspectorZoomReadout" title="Reset zoom (0)">100%</button>
+                <button type="button" class="inspector-zoom-btn" id="inspZoomIn" aria-label="Zoom in">+</button>
+              </div>
+            </div>
+          </div>
+
+          ${inspectorOpen ? `
+            <aside class="inspector-panel" aria-label="Document information">
+              ${showParsedText && a.parsedText ? `
+                <button type="button" class="inspector-back-btn" id="inspectorBackBtn">‹ Back to artifact</button>
+                <div class="inspector-parsed-head">
+                  <h2 class="inspector-panel-title">Parsed text</h2>
+                  <span class="inspector-lang-pill">Original &amp; English</span>
+                </div>
+                ${a.parsedText.original ? `
+                  <div class="inspector-parsed-block">
+                    <div class="inspector-parsed-label">Archival transcription / citation</div>
+                    <p class="inspector-parsed-verbatim">${escapeHtml(a.parsedText.original)}</p>
+                  </div>
+                ` : ''}
+                ${a.parsedText.translation ? `
+                  <div class="inspector-parsed-block">
+                    <div class="inspector-parsed-label">Plain-English reading</div>
+                    <p class="inspector-parsed-prose">${escapeHtml(a.parsedText.translation).replace(/\n\n/g, '</p><p class="inspector-parsed-prose">')}</p>
+                  </div>
+                ` : ''}
+              ` : `
+                <div class="inspector-eyebrow">${escapeHtml(a.kindLabel)} · ${escapeHtml(a.dateDisplay)}</div>
+                <h2 class="inspector-panel-title">${escapeHtml(a.title)}</h2>
+                <p class="inspector-summary">${escapeHtml(a.summary)}</p>
+
+                ${a.highlights.length ? `
+                  <div class="inspector-section">
+                    <div class="inspector-section-label">Inspect passages</div>
+                    <div class="inspector-callouts">
+                      ${a.highlights.map((h, idx) => `
+                        <button type="button" class="inspector-callout-btn${activeHighlightIdx === idx ? ' is-active' : ''}" data-callout-idx="${idx}" aria-pressed="${activeHighlightIdx === idx}">
+                          <span class="callout-diamond" aria-hidden="true">◇</span>
+                          <span>${escapeHtml(h.label)}</span>
+                        </button>
+                      `).join('')}
+                    </div>
+                  </div>
+                ` : ''}
+
+                ${people.length ? `
+                  <div class="inspector-section">
+                    <div class="inspector-section-label">People in this record</div>
+                    <div class="inspector-people-list">
+                      ${people.map(p => `
+                        <button type="button" class="inspector-person-btn" data-insp-person="${p.id}">
+                          <span class="branch-dot" style="background:${branchColor(p.branch)}"></span>
+                          <span>${escapeHtml(p.name)}</span>
+                        </button>
+                      `).join('')}
+                    </div>
+                  </div>
+                ` : ''}
+
+                ${a.parsedText ? `
+                  <button type="button" class="inspector-parsed-preview" id="openParsedTextBtn">
+                    <span class="inspector-parsed-preview-head">
+                      <span>Parsed text</span>
+                      <span class="inspector-parsed-arrow" aria-hidden="true">›</span>
+                    </span>
+                    <span class="inspector-parsed-excerpt">${escapeHtml(a.parsedText.translation || a.parsedText.original)}</span>
+                  </button>
+                ` : ''}
+
+                ${a.archiveUrl ? `
+                  <a class="inspector-archive-link" href="${escapeHtml(a.archiveUrl)}" target="_blank" rel="noopener noreferrer">Open original at Rigsarkivet ↗</a>
+                ` : ''}
+              `}
+            </aside>
+          ` : ''}
+        </div>
+      </div>
+    `;
+
+    // Wire inspector events
+    dialog.querySelector('#inspectorCloseBtn')?.addEventListener('click', () => dialog.close());
+    dialog.querySelector('#inspectorInfoToggle')?.addEventListener('click', () => {
+      inspectorOpen = !inspectorOpen;
+      renderInspector();
+    });
+    dialog.querySelector('#inspectorPrev')?.addEventListener('click', () => stepArtifact(-1));
+    dialog.querySelector('#inspectorNext')?.addEventListener('click', () => stepArtifact(1));
+    dialog.querySelector('#inspZoomOut')?.addEventListener('click', () => setInspectorZoom(zoom / 1.28));
+    dialog.querySelector('#inspZoomIn')?.addEventListener('click', () => setInspectorZoom(zoom * 1.28));
+    dialog.querySelector('#inspectorZoomReadout')?.addEventListener('click', resetInspectorZoom);
+    dialog.querySelector('#openParsedTextBtn')?.addEventListener('click', () => { showParsedText = true; renderInspector(); });
+    dialog.querySelector('#inspectorBackBtn')?.addEventListener('click', () => { showParsedText = false; renderInspector(); });
+
+    dialog.querySelectorAll('[data-callout-idx]').forEach(btn => {
+      btn.addEventListener('click', () => zoomToHighlight(Number(btn.dataset.calloutIdx)));
+    });
+
+    dialog.querySelectorAll('[data-insp-person]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const pid = btn.dataset.inspPerson;
+        dialog.close();
+        app.openPerson(pid);
+      });
+    });
+
+    // Pan & wheel zoom on image canvas
+    const stageEl = dialog.querySelector('#inspectorCanvas');
+    if (stageEl) {
+      stageEl.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const factor = e.deltaY < 0 ? 1.18 : 1 / 1.18;
+        setInspectorZoom(zoom * factor);
+      }, { passive: false });
+
+      stageEl.addEventListener('dblclick', (e) => {
+        if (e.target.closest('button')) return;
+        if (zoom > 1.2) resetInspectorZoom();
+        else setInspectorZoom(2.4);
+      });
+
+      stageEl.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0 || e.target.closest('button')) return;
+        if (zoom <= 1.01) return;
+        dragging = true;
+        stageEl.classList.add('is-panning');
+        dragStart = { x: e.clientX, y: e.clientY, px: panX, py: panY };
+        stageEl.setPointerCapture(e.pointerId);
+      });
+
+      stageEl.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        panX = dragStart.px + (e.clientX - dragStart.x);
+        panY = dragStart.py + (e.clientY - dragStart.y);
+        applyStageTransform();
+      });
+
+      const stopDrag = () => {
+        dragging = false;
+        stageEl.classList.remove('is-panning');
+      };
+      stageEl.addEventListener('pointerup', stopDrag);
+      stageEl.addEventListener('pointercancel', stopDrag);
+    }
+
+    updateHighlightUI();
+    applyStageTransform();
+  }
+
+  function openArtifact(artifact, listOverride) {
+    const dlg = ensureDialog();
+    if (!dlg || !artifact) return;
+    if (listOverride) filteredList = listOverride;
+    activeArtifact = artifact;
+    activeIndex = (filteredList.length ? filteredList : catalog).findIndex(a => a.id === artifact.id);
+    showParsedText = false;
+    activeHighlightIdx = -1;
+    zoom = 1;
+    panX = 0;
+    panY = 0;
+    renderInspector();
+    if (!dlg.open) dlg.showModal();
+  }
+
+  function openById(id) {
+    const found = catalog.find(a => a.id === id);
+    if (found) openArtifact(found, filteredList.length ? filteredList : catalog);
+  }
+
+  function openByFile(filePath, fallbackCaption) {
+    const found = catalog.find(a => a.src === filePath || a.thumb === filePath);
+    if (found) {
+      openArtifact(found, catalog);
+      return true;
+    }
+    if (filePath) {
+      openArtifact({
+        id: 'adhoc',
+        src: filePath,
+        thumb: filePath,
+        title: fallbackCaption || 'Archival record',
+        dateDisplay: '',
+        year: 0,
+        kind: 'parish',
+        kindLabel: 'Archival image',
+        parish: '',
+        branch: 'root',
+        grade: 'A',
+        peopleIds: [],
+        summary: fallbackCaption || '',
+        parsedText: null,
+        highlights: [],
+        archiveUrl: null,
+        citation: fallbackCaption || ''
+      }, []);
+      return true;
+    }
+    return false;
+  }
+
+  function setMode(nextMode) {
+    if (mode === nextMode) return;
+    mode = nextMode;
+    renderMain();
+  }
+
+  function mount(containerEl, appApi) {
+    root = containerEl;
+    app = appApi;
+    byId = new Map(app.data.people.map(p => [p.id, p]));
+    catalog = window.ARCHIVE_DATA.buildCatalog(app.data);
+    filteredList = catalog;
+    renderMain();
+  }
+
+  return {
+    mount,
+    setMode,
+    openById,
+    openByFile,
+    getCount: () => catalog.length
+  };
+})();

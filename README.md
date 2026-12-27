@@ -1,6 +1,6 @@
 # Jytte & Lis — Family Tree (Primary to 1661 · Monograph to 1400)
 
-Interactive five-view genealogy visualizer starting from the two sisters **Jytte Mathiesen (née Larsen)** and **Lis Hørlyk Petersen (née Larsen)**, tracing all four grandparent lineages across **15 generations (195 direct ancestors · 226 documented relatives · 48 plotted parishes · 67 archived primary parish & census scans)** across Denmark, Schleswig, and Sweden. All links before Simon Knudsen’s 1661 Halk marriage rest on named regional monographs (*Slægten Ytzen*, including its documented 1410–1520 gap `[D]`).
+Interactive seven-view genealogy visualizer starting from the two sisters **Jytte Mathiesen (née Larsen)** and **Lis Hørlyk Petersen (née Larsen)**, tracing all four grandparent lineages across **15 generations (195 direct ancestors · 226 documented relatives · 48 plotted parishes · 67 archived primary parish & census scans)** across Denmark, Schleswig, and Sweden. All links before Simon Knudsen’s 1661 Halk marriage rest on named regional monographs (*Slægten Ytzen*, including its documented 1410–1520 gap `[D]`).
 
 ## Four Grandparent Branches
 
@@ -23,7 +23,9 @@ Every disagreement between Gemini’s original tree and Claude’s 34-point arch
 - **Tree (`2`):** Botanical upward-growing ancestor tree with Male (`■`) / Female (`●`) shapes, GPS confidence line styles (`A` solid, `B` dashed, `C` dotted, `D` archival gap), and pedigree-collapse paths.
 - **Family (`1`):** Concentric radial constellation across 15 generations (`1st`–`14th` ancestor rings), with an `Ancestors only` toggle to reveal both sisters’ husbands, children, aunts, uncles, and cousins.
 - **Places (`3`):** Offline **Natural Earth 50m** Nordic vector map with zoom-aware parish clustering, multi-branch donut rings, and lineage migration arcs.
-- **Historie (`5`):** The written family story in Danish, in eleven chapters with the family book photos and cropped parish records. Text in `data/story-da.js`, images in `story/`. Each chapter ends with how certain it is and its sources. Link straight to a chapter with `#historie/kiosken`.
+- **Artifacts (`5`):** Warm archival light-table **Gallery** and sortable **Index** of all 67 primary parish & census scans plus 7 family-book photographs, opening in a full-screen **dark document inspector** with pan/zoom, passage callouts, parsed transcriptions/translations, and direct Rigsarkivet links.
+- **Timeline (`6`):** Scrollable editorial chronology with **Stories** (29 curated milestones with scan thumbnails and monogrammed ancestor chips) and **All events** (complete chronological ledger from `1400` to `2024`), plus a floating century jump rail.
+- **Historie (`7`):** The written family story in Danish, in eleven chapters with the family book photos and cropped parish records. Text in `data/story-da.js`, images in `story/`. Each chapter ends with how certain it is and its sources. Link straight to a chapter with `#historie/kiosken`.
 - **Timeline Playback (`Space`):** Scrub or animate from `1400` to `2026` with a live birth-year histogram.
 - **Search (`/` or `⌘K`) & Profile Drawer:** Instant search by name, parish, year, occupation, or historical deed, plus clickable primary archival church-book scans in a full-screen lightbox.
 
