@@ -1,7 +1,7 @@
 /**
  * Archival Artifacts & Curated Timeline Stories
- * Combines all 67 archived primary parish & census scans with 8 family-book and
- * archival photographs, verified transcriptions, interactive zoom callouts, and 30
+ * Combines all 67 archived primary parish & census scans with 39 family-book and
+ * archival photographs, verified transcriptions, interactive zoom callouts, and 38
  * chronological timeline stories (1400–2020) grounded strictly in verified sources.
  */
 window.ARCHIVE_DATA = (() => {
@@ -1415,6 +1415,684 @@ window.ARCHIVE_DATA = (() => {
       grade: 'C',
       peopleIds: ['karen_horlyk'],
       summary: 'Warm outdoor portrait of a woman resting her cheek on her hand from the final chapter of the family book.'
+    },
+
+    // =========================================================================
+    // ARCHIVAL PORTRAITS, KOLDING & GESTEN STREETS, ANCESTRAL FARMS & CHURCHES
+    // =========================================================================
+    {
+      id: 'archive_halk_langmose',
+      src: 'story/archive/halk-langmose.jpg',
+      thumb: 'story/archive/halk-langmose.jpg',
+      title: 'Langmose freehold estate in Halk',
+      dateDisplay: 'Halkvej 140',
+      year: 1663,
+      kind: 'photo',
+      kindLabel: 'Archival photograph',
+      parish: 'Langmose, Halk Sogn, Haderslev Amt',
+      branch: 'horlyk',
+      grade: 'A',
+      peopleIds: ['simon_knudsen_ytzen', 'ingeborg_hansdatter_boysen', 'ingeborg_simonsdatter', 'knud_hansen_1580'],
+      summary: 'Classical white manor house of Langmose (Halkvej 140) seen down its 280-meter tree-lined avenue, with “LANGMOSE” inscribed above the entrance. Home of frimand Simon Knudsen (Ytzen), whose ancient freehold privileges King Frederik III confirmed in 1663.',
+      parsedText: {
+        original: 'Halk. Langmose (B17498, Museum Sønderjyllands Mediearkiv): Stilfuldt i klassicistisk stil ligger stuehuset på Langmose for enden af en 280 m lang allé.',
+        translation: 'Langmose estate at Halkvej 140 in Halk Sogn (Museum Sønderjylland, B17498). Acquired by Knud Hansen by 1598 and inherited by his son Simon Knudsen (Ytzen), who wed Ingeborg Hansdatter in 1661 and received royal freehold confirmation from King Frederik III in 1663.'
+      },
+      highlights: [
+        { label: 'LANGMOSE inscription above the classical entrance', x: 36, y: 29, w: 28, h: 25 }
+      ],
+      archiveUrl: 'https://arkiv.dk/vis/5468328',
+      citation: 'Halkvej 140 · Museum Sønderjyllands Mediearkiv (B17498)'
+    },
+    {
+      id: 'archive_halk_kirke_interior',
+      src: 'story/archive/halk-kirke-interior-1925.jpg',
+      thumb: 'story/archive/halk-kirke-interior-1925.jpg',
+      title: 'Halk Kirke interior & 1675 altar',
+      dateDisplay: '1925–1930',
+      year: 1675,
+      kind: 'photo',
+      kindLabel: 'Archival photograph',
+      parish: 'Halk Kirke, Haderslev Amt',
+      branch: 'horlyk',
+      grade: 'A',
+      peopleIds: ['simon_knudsen_ytzen', 'ingeborg_hansdatter_boysen', 'ingeborg_simonsdatter'],
+      summary: 'Interior of Halk Kirke looking toward the altar where Simon Knudsen & Ingeborg Hansdatter wed on 19 Feb 1661, and where Simon’s 1675 brass altar candlesticks engraved “Simon Ytzen Langmos 1675” still stand.',
+      parsedText: {
+        original: 'Halk Kirke, interiør, 1925–1930 (B21029, Historie Haderslev). På alteret står messinglysestager skænket i 1675 med indskriften ”Simon Ytzen Langmos 1675”.',
+        translation: 'Postcard view down the nave of Halk Kirke toward the Renaissance pulpit and altar (Historie Haderslev, B21029, 1925–1930). In 1675 frimand Simon Knudsen (Ytzen) of Langmose donated the engraved brass altar candlesticks still standing on this altar.'
+      },
+      highlights: [
+        { label: 'Halk Kirke altar — standing site of Simon Ytzen’s 1675 candlesticks', x: 43, y: 40, w: 17, h: 26 }
+      ],
+      archiveUrl: 'https://arkiv.dk/vis/6975450',
+      citation: '1925–1930 · Historie Haderslev (B21029)'
+    },
+    {
+      id: 'archive_vandborg_guldbjerg',
+      src: 'story/archive/vandborg-guldbjerg-1950.jpg',
+      thumb: 'story/archive/vandborg-guldbjerg-1950.jpg',
+      title: 'Guldbjerg Farm (Knakkervej 30), Vandborg',
+      dateDisplay: '1946 (owned 1847–1871)',
+      year: 1856,
+      kind: 'photo',
+      kindLabel: 'Archival painting',
+      parish: 'Guldbjerg, Vandborg Sogn, Ringkøbing Amt',
+      branch: 'jensen',
+      grade: 'A',
+      peopleIds: ['jens_pedersen_nerup', 'ane_marie_simonsdatter', 'christen_guldberg_jensen', 'niels_guldberg_jensen'],
+      summary: 'Oil painting of Guldbjerg Farm (Knakkervej 30, Matrikel 26a) painted 18 June 1946 by J. D. Flansmose. Local archive ownership records (A943) prove Jens Pedersen Nerup owned and farmed this property from 1847 to 1871 — where twins Christen Guldberg & Niels were born on 15 Dec 1856.',
+      parsedText: {
+        original: 'Knakkervej 30, Guldbjerg i Vandborg Sogn — maleri af J. D. Flansmose, 18-6-1946 (B3563). Matrikel 26a-historik (A943): ”9. Jens Pedersen, 1847–71.” (Lokalhistorisk Arkiv for Klinkby og Omegn)',
+        translation: 'Oil painting of Guldbjerg Farm on Knakkervej 30 in Vandborg Sogn, signed J. D. Flansmose, 18 June 1946 (Klinkby Lokalarkiv B3563). The farm’s 1787–2009 ownership ledger (A943) lists Jens Pedersen (Nerup) as owner #9 from 1847 to 1871 — spanning the twin birth of Christen Guldberg Jensen and Niels on 15 December 1856.'
+      },
+      highlights: [
+        { label: 'Guldbjerg farmhouse & barns on Knakkervej 30 (owned by Jens Pedersen 1847–1871)', x: 34, y: 40, w: 52, h: 21 }
+      ],
+      archiveUrl: 'https://arkiv.dk/vis/2405205',
+      citation: '1946 / 1950 · Lokalhistorisk Arkiv for Klinkby og Omegn (B3563 & A943)'
+    },
+    {
+      id: 'archive_vandborg_kirke',
+      src: 'story/archive/vandborg-kirke-1925.jpg',
+      thumb: 'story/archive/vandborg-kirke-1925.jpg',
+      title: 'Vandborg Kirke & poorhouse',
+      dateDisplay: '1920–1930',
+      year: 1857,
+      kind: 'photo',
+      kindLabel: 'Archival photograph',
+      parish: 'Vandborg Sogn, Ringkøbing Amt',
+      branch: 'jensen',
+      grade: 'A',
+      peopleIds: ['christen_guldberg_jensen', 'niels_guldberg_jensen', 'jens_pedersen_nerup', 'ane_marie_simonsdatter'],
+      summary: 'Panoramic 1920s view of Vandborg Kirke (with the old parish poorhouse “Asylet” on the right), where twins Christen and Niels of Guldbjerg were brought to church on Palm Sunday, 5 April 1857.',
+      parsedText: {
+        original: 'Vandborg Kirke, 1920–1930. Til højre Vandborg Fattighus, også kaldet Asylet. (B15666, Lokalhistorisk Arkiv for Klinkby og Omegn)',
+        translation: 'Vandborg Kirke in West Jutland (1920–1930, Klinkby Lokalarkiv B15666), the parish church where twins Christen Guldberg Jensen and Niels were presented on Palm Sunday 1857 and where Niels was buried in November 1858.'
+      },
+      archiveUrl: 'https://arkiv.dk/vis/5719812',
+      citation: '1920–1930 · Lokalhistorisk Arkiv for Klinkby og Omegn (B15666)'
+    },
+    {
+      id: 'archive_kolstrup_kirke',
+      src: 'story/archive/kolstrup-kirke-1930.jpg',
+      thumb: 'story/archive/kolstrup-kirke-1930.jpg',
+      title: 'Kølstrup Kirke on Funen',
+      dateDisplay: 'ca. 1930–1935',
+      year: 1866,
+      kind: 'photo',
+      kindLabel: 'Archival photograph',
+      parish: 'Kølstrup Sogn, Odense Amt',
+      branch: 'larsen',
+      grade: 'A',
+      peopleIds: ['lars_povelsen_1807', 'kirstine_hansdatter_1808', 'mette_cathrine_larsen', 'paul_larsen_1866'],
+      summary: 'Two views of Kølstrup Kirke near Kerteminde on Funen (photo: Jens Larsen, ca. 1930–35) — the parish church for four generations of the Larsen line in Ladby from 1774 through Lars Povlsen’s burial in 1895.',
+      parsedText: {
+        original: '2 billeder af Kølstrup Kirke, ca. 1930–35. Fotograf: Jens Larsen. (B133, Kølstrup Sogns Lokalhistoriske Arkiv)',
+        translation: 'Two archival views of Kølstrup Kirke on Funen (ca. 1930–1935, Kølstrup Lokalarkiv B133), where Ladby tailor Lars Povlsen was baptized in 1808, married four times, and buried in 1895, and where his grandson Poul Larsen was baptized in 1866.'
+      },
+      archiveUrl: 'https://arkiv.dk/vis/855869',
+      citation: 'ca. 1930–1935 · Kølstrup Sogns Lokalhistoriske Arkiv (B133)'
+    },
+    {
+      id: 'archive_kracklinge_kyrka',
+      src: 'story/archive/kracklinge-kyrka-1937.jpg',
+      thumb: 'story/archive/kracklinge-kyrka-1937.jpg',
+      title: 'Kräcklinge kyrka bell tower, Sweden',
+      dateDisplay: '1937',
+      year: 1890,
+      kind: 'photo',
+      kindLabel: 'Archival photograph',
+      parish: 'Kräcklinge, Örebro län, Sweden',
+      branch: 'larsen',
+      grade: 'A',
+      peopleIds: ['mathilde_gustavsdatter', 'paul_larsen_1866', 'carl_gustav_larsen'],
+      summary: 'The 1640s wooden bell tower (klockstapeln) of medieval Kräcklinge kyrka in Närke, Sweden, photographed in 1937 by Bertil Waldén. Mathilde Gustavsdotter’s Swedish home parish — whose pastor issued the parish certificate noted on her 24 Oct 1891 wedding in Åstrup.',
+      parsedText: {
+        original: 'Kräcklinge kyrka, klockstapeln, 1937. Fotograf: Bertil Waldén. Riksantikvarieämbetet / Kulturmiljöbild (16000200046698).',
+        translation: 'The detached 17th-century timber bell tower at Kräcklinge kyrka in Lekeberg, Närke, Sweden (Bertil Waldén, 1937, Swedish National Heritage Board). Over 500 km northeast of Kolding, this was the home parish of Mathilde Gustavsdotter before she emigrated to Southern Jutland.'
+      },
+      archiveUrl: 'https://commons.wikimedia.org/wiki/File:Kr%C3%A4cklinge_kyrka_-_KMB_-_16000200046698.jpg',
+      citation: '1937 · Bertil Waldén · Riksantikvarieämbetet (KMB)'
+    },
+    {
+      id: 'archive_aastrup_kirke',
+      src: 'story/archive/aastrup-kirke-1905.jpg',
+      thumb: 'story/archive/aastrup-kirke-1905.jpg',
+      title: 'Åstrup Kirke near Haderslev',
+      dateDisplay: '1900–1910',
+      year: 1891,
+      kind: 'photo',
+      kindLabel: 'Archival postcard',
+      parish: 'Åstrup Sogn, Haderslev Amt',
+      branch: 'larsen',
+      grade: 'A',
+      peopleIds: ['paul_larsen_1866', 'mathilde_gustavsdatter', 'carl_gustav_larsen'],
+      summary: 'Turn-of-the-century postcard of Åstrup Kirke (Aastrup Allé 23), where Funen coachman Poul Larsen married Swedish-born Mathilde Gustavsdotter and baptized infant Carl Gustav on 24 October 1891.',
+      parsedText: {
+        original: 'Tegning af Aastrup Kirke, Aastrup Allé 23, 1900–1910. Postkort. (B13261, Historie Haderslev)',
+        translation: 'Postcard illustration of Åstrup Kirke near Haderslev (1900–1910, Historie Haderslev B13261), where Poul Larsen and Mathilde Gustavsdotter wed on 24 October 1891 with a parish certificate from Kräcklinge, Sweden.'
+      },
+      archiveUrl: 'https://arkiv.dk/vis/5680095',
+      citation: '1900–1910 · Historie Haderslev (B13261)'
+    },
+    {
+      id: 'archive_jernhyt_1900',
+      src: 'story/archive/jernhyt-1900.jpg',
+      thumb: 'story/archive/jernhyt-1900.jpg',
+      title: 'Jernhyt village street & smithy',
+      dateDisplay: '1900',
+      year: 1900,
+      kind: 'photo',
+      kindLabel: 'Archival photograph',
+      parish: 'Jernhyt, Hammelev Sogn, Haderslev Amt',
+      branch: 'horlyk',
+      grade: 'A',
+      peopleIds: ['laurids_horlyk_1880', 'augusta_horlyk', 'laurits_horlyk_1853', 'maren_iversen_1854'],
+      summary: 'The thatched grocer’s shop (K. Nissen, Jernhytvej 30), horse wagon, and old village smithy in Jernhyt in 1900 — Laurids Hørlyk’s birthplace (1880), photographed six years before he moved north across the border to Kolding.',
+      parsedText: {
+        original: 'K. Nissen, købmandsforretning, Jernhytvej 30, Jernhyt, år 1900. Bygningen overfor til højre er den gamle smedie. (B6354, Lokalhistorisk Arkiv for Vojens-området)',
+        translation: 'Village scene in Jernhyt, Hammelev parish in 1900 — then part of Prussian Schleswig (Vojens Lokalarkiv B6354). Shows K. Nissen’s thatched country store, horse cart, and the old smithy in the village where Laurids (1880) and Augusta Hørlyk (1889) were born.'
+      },
+      archiveUrl: 'https://arkiv.dk/vis/1150348',
+      citation: '1900 · Lokalhistorisk Arkiv for Vojens-området (B6354)'
+    },
+    {
+      id: 'archive_brakker_1925',
+      src: 'story/archive/brakker-1925.jpg',
+      thumb: 'story/archive/brakker-1925.jpg',
+      title: 'Views of Brakker village',
+      dateDisplay: '1920–1930',
+      year: 1901,
+      kind: 'photo',
+      kindLabel: 'Archival postcard',
+      parish: 'Brakker, Øster Starup / Egtved',
+      branch: 'schjonnemann',
+      grade: 'A',
+      peopleIds: ['johanne_jensdatter_1829', 'jens_pedersen_1826', 'maren_jensen_1864'],
+      summary: 'Four-panel 1920s postcard of Brakker showing the cooperative store (Brugs), village smithy, Brakkergård, and Brakker school — the community where widowed homeowner Johanne (“Hanne”) Jensdatter lived until her death on 9 June 1901.',
+      parsedText: {
+        original: 'Partier fra Brakker, 1920–1930: Brakker brugs (Brakkervej 30), Brakker smedie (Brakkervej 34), Brakkergård (Brakkervej 33) og Brakker skole. (B367, Øster Starup Lokalarkiv)',
+        translation: 'Multi-view postcard of Brakker in the 1920s (Øster Starup Lokalarkiv B367): the local co-op store, smithy, Brakkergård, and school in the village where Johanne Jensdatter lived after the death of shopkeeper-smallholder Jens Pedersen Stagelund.'
+      },
+      archiveUrl: 'https://arkiv.dk/vis/3408817',
+      citation: '1920–1930 · Øster Starup Lokalarkiv (B367)'
+    },
+    {
+      id: 'archive_kolding_aagade_1914',
+      src: 'story/archive/kolding-aagade-1914.jpg',
+      thumb: 'story/archive/kolding-aagade-1914.jpg',
+      title: 'Ågade newly built with railway tracks',
+      dateDisplay: 'ca. 1914–1918',
+      year: 1915,
+      kind: 'photo',
+      kindLabel: 'Archival photograph',
+      parish: 'Ågade, Kolding',
+      branch: 'horlyk',
+      grade: 'A',
+      peopleIds: ['laurids_horlyk_1880', 'jensine_marie_jensen', 'augusta_horlyk', 'karen_horlyk', 'erna_horlyk', 'aage_horlyk'],
+      summary: 'Ågade freshly built by master mason Chr. Jensen (“to keep work for his best journeymen”), with Kolding Sydbaner railway tracks running right outside the front doors. The white gabled house at far left is Ågade 3 — where Laurids & Jensine Marie raised six children.',
+      parsedText: {
+        original: 'Kolding. Ågade, ca. 1914–1918. Fotograf: Burcharth, Kolding. Alle ejendommene er bygget af murermester Chr. Jensen, Kolding. Bygget for egen regning, for at holde arbejde til de bedste svende. (B3855, Kolding Stadsarkiv)',
+        translation: 'Ågade in Kolding ca. 1914–1918, photographed by Burcharth (Kolding Stadsarkiv B3855). Archive notes reveal master mason Chr. Jensen built the entire row on his own account to keep work for his best bricklayers — right as journeyman mason Laurids Hørlyk moved his young family into Ågade 3 (the white gabled house on the left) facing the Kolding Sydbaner tracks.'
+      },
+      highlights: [
+        { label: 'Ågade 3 — White gabled house where the Hørlyk family lived', x: 4, y: 40, w: 25, h: 31 },
+        { label: 'Kolding Sydbaner railway tracks running along Ågade', x: 1, y: 68, w: 97, h: 17 }
+      ],
+      archiveUrl: 'https://arkiv.dk/vis/2443880',
+      citation: 'ca. 1914–1918 · Burcharth · Kolding Stadsarkiv (B3855)'
+    },
+    {
+      id: 'archive_kolding_dyrehavegaardsvej_1916',
+      src: 'story/archive/kolding-dyrehavegaardsvej-1916.jpg',
+      thumb: 'story/archive/kolding-dyrehavegaardsvej-1916.jpg',
+      title: 'Dyrehavegårdsvej as a gravel road',
+      dateDisplay: '1916',
+      year: 1916,
+      kind: 'photo',
+      kindLabel: 'Archival photograph',
+      parish: 'Dyrehavegårdsvej, Kolding',
+      branch: 'larsen',
+      grade: 'A',
+      peopleIds: ['poul_larsen', 'carl_gustav_larsen', 'anna_johanne_schjonnemann'],
+      summary: 'Dyrehavegårdsvej in Kolding in 1916 while still an unpaved gravel road — photographed one year before Poul Andreas Larsen was born at Dyrehavegårdsvej 33 on 14 October 1917.',
+      parsedText: {
+        original: 'Kolding. Dyrehavegårdsvej mens den endnu var grusvej, set fra nord, 1916. Den lyse ejendom for enden af gaden ligger på hjørnet af Mazantigade og Fynsvej og husede både købmand (Flø Nielsen), slagter og frisør. (B3990, Kolding Stadsarkiv)',
+        translation: 'Dyrehavegårdsvej looking south in 1916 while still a tree-lined gravel lane (Kolding Stadsarkiv B3990). One year later, coachman Carl Gustav Larsen and Anna Johanne Schjønnemann welcomed their son Poul Andreas at Dyrehavegårdsvej 33.'
+      },
+      archiveUrl: 'https://arkiv.dk/vis/2230608',
+      citation: '1916 · Kolding Stadsarkiv (B3990)'
+    },
+    {
+      id: 'archive_hammelev_kirke',
+      src: 'story/archive/hammelev-kirke-1930.jpg',
+      thumb: 'story/archive/hammelev-kirke-1930.jpg',
+      title: 'Hammelev Bygade & Hammelev Kirke',
+      dateDisplay: 'ca. 1930',
+      year: 1929,
+      kind: 'photo',
+      kindLabel: 'Archival postcard',
+      parish: 'Hammelev Sogn, Haderslev Amt',
+      branch: 'horlyk',
+      grade: 'A',
+      peopleIds: ['laurids_horlyk_1880', 'laurits_horlyk_1853', 'cathrine_marie_christensdatter', 'nis_nissen_brorsbol', 'lucia_maria_ravn'],
+      summary: 'Two-panel postcard of Hammelev Bygade and Hammelev Kirke ca. 1930 — the parish church of the Hørlyk, Ravn, and Nissen families across two centuries.',
+      parsedText: {
+        original: 'Partier fra Hammelev. To motiver: Hammelev Bygade og Hammelev Kirke, postkort o. 1930. (B12087, Lokalhistorisk Arkiv for Vojens-området)',
+        translation: 'Postcard showing Hammelev main street and Hammelev Kirke around 1930 (Vojens Lokalarkiv B12087). Here Cathrine Marie’s 1816 obituary first recorded her grandchildren “all called Hørlyk”, and here Nis Nissen and Lucia Maria Ravn married in 1807.'
+      },
+      archiveUrl: 'https://arkiv.dk/vis/1149799',
+      citation: 'ca. 1930 · Lokalhistorisk Arkiv for Vojens-området (B12087)'
+    },
+    {
+      id: 'archive_kolding_munkegade_1930',
+      src: 'story/archive/kolding-munkegade-1930.jpg',
+      thumb: 'story/archive/kolding-munkegade-1930.jpg',
+      title: 'Munkegade looking toward Klostergade',
+      dateDisplay: 'ca. 1930',
+      year: 1930,
+      kind: 'photo',
+      kindLabel: 'Archival photograph',
+      parish: 'Munkegade, Kolding',
+      branch: 'root',
+      grade: 'A',
+      peopleIds: ['karen_horlyk', 'poul_larsen'],
+      summary: 'Rooftop view down Munkegade toward Klostergade around 1930 — the Kolding shopping street where Karen worked behind the counter of a small chocolate shop and caught the eye of young barber Poul.',
+      parsedText: {
+        original: 'Kolding. Munkegade set mod Klostergade, omkring 1930. (B2983, Kolding Stadsarkiv)',
+        translation: 'Elevated view along Munkegade toward Klostergade in Kolding, ca. 1930 (Kolding Stadsarkiv B2983). Karen Marie Hørlyk worked in a chocolate shop along this street in 1940 while Poul Larsen cut hair nearby.'
+      },
+      archiveUrl: 'https://arkiv.dk/vis/2446645',
+      citation: 'ca. 1930 · Kolding Stadsarkiv (B2983)'
+    },
+    {
+      id: 'archive_kolding_borgergade_1940',
+      src: 'story/archive/kolding-borgergade-1940.jpg',
+      thumb: 'story/archive/kolding-borgergade-1940.jpg',
+      title: 'Borgergade in Kolding',
+      dateDisplay: '1935–1945',
+      year: 1940,
+      kind: 'photo',
+      kindLabel: 'Archival photograph',
+      parish: 'Borgergade, Kolding',
+      branch: 'larsen',
+      grade: 'A',
+      peopleIds: ['poul_larsen', 'carl_gustav_larsen', 'paul_larsen_1866', 'laurits_larsen_1923'],
+      summary: 'Gas-lit houses along Borgergade (1A–1D) photographed 1935–1945 — the street where three generations of the Larsen family (grandfather Poul 74, Carl Gustav, Poul 23, and half-brother Laurits upstairs) lived at Borgergade 10.',
+      parsedText: {
+        original: 'Kolding. Borgergade 1A efterfulgt af 1B, 1C og 1D, 1935–1945. Den bagerste bygning er Døtreskolen. (B2511, Kolding Stadsarkiv)',
+        translation: 'Borgergade in Kolding, 1935–1945 (Kolding Stadsarkiv B2511). Carl Gustav Larsen appeared in the Kolding directory at Borgergade 10 from 1929 onward, living on the first floor with his budgerigar while son Laurits and Ida lived upstairs.'
+      },
+      archiveUrl: 'https://arkiv.dk/vis/2446312',
+      citation: '1935–1945 · Kolding Stadsarkiv (B2511)'
+    },
+    {
+      id: 'archive_kolding_aagade_1940',
+      src: 'story/archive/kolding-aagade-1940.jpg',
+      thumb: 'story/archive/kolding-aagade-1940.jpg',
+      title: 'Railway tracks along Ågade in 1940',
+      dateDisplay: 'Mar 1940',
+      year: 1940,
+      kind: 'photo',
+      kindLabel: 'Archival photograph',
+      parish: 'Ågade, Kolding',
+      branch: 'horlyk',
+      grade: 'A',
+      peopleIds: ['laurids_horlyk_1880', 'jensine_marie_jensen', 'karen_horlyk', 'bent_horlyk'],
+      summary: 'Kolding Sydbaner’s rail yard running straight along Ågade in March 1940 — the same year Karen (21) and young brother Bent (8) are listed at Ågade 3 in the November 1940 census.',
+      parsedText: {
+        original: 'Kolding. Kolding Sydbaners sporanlæg langs Ågade, Marts 1940. Husene bagest ligger mellem Ågade og Kolding Å. (B6678, Kolding Stadsarkiv)',
+        translation: 'Kolding Sydbaner railway sidings along Ågade in March 1940 (Kolding Stadsarkiv B6678), looking toward the row of houses backing onto Kolding Å where the Hørlyk family lived.'
+      },
+      archiveUrl: 'https://arkiv.dk/vis/2447379',
+      citation: 'Mar 1940 · Kolding Stadsarkiv (B6678)'
+    },
+    {
+      id: 'archive_horlyck_1941_man',
+      src: 'story/archive/horlyck-kolding-1941-man.jpg',
+      thumb: 'story/archive/horlyck-kolding-1941-man.jpg',
+      title: 'Candidate portrait: “Hørlyck” (Kolding, 1941)',
+      dateDisplay: '1941',
+      year: 1941,
+      kind: 'photo',
+      kindLabel: 'Archival portrait',
+      parish: 'Kolding (Knudsen og Jochumsen)',
+      branch: 'horlyk',
+      grade: 'C',
+      peopleIds: ['laurids_horlyk_1880'],
+      summary: 'Unconfirmed candidate portrait for master mason Laurids Hørlyk (age 61 in 1941): studio portrait “Kolding. Hørlyck” (B9144) by Knudsen og Jochumsen, cataloged consecutively beside confirmed daughter Erna Hørlyck (B9143) and “Fru Hørlyck” (B9145). Note: Ruth Hørlyck of Konsul Grausgade 39 also sat in 1941 (B9146–B9147), so family confirmation is needed.',
+      parsedText: {
+        original: 'Kolding. Hørlyck, 1941. Fotograf: Knudsen og Jochumsen. Størrelse 5,8 × 4,9 cm. (B9144, Kolding Stadsarkiv)',
+        translation: 'Studio portrait labeled “Kolding. Hørlyck” (1941, Knudsen og Jochumsen, Kolding Stadsarkiv B9144). The sitter’s apparent age (~60) and archive sequence right beside Erna Hørlyck (B9143) make him a strong candidate for Laurids Hørlyk (b. 1880), pending family confirmation against the Konsul Grausgade Hørlyck household.'
+      },
+      archiveUrl: 'https://arkiv.dk/vis/2438495',
+      citation: '1941 · Knudsen og Jochumsen · Kolding Stadsarkiv (B9144)'
+    },
+    {
+      id: 'archive_horlyck_1941_fru',
+      src: 'story/archive/horlyck-kolding-1941-fru.jpg',
+      thumb: 'story/archive/horlyck-kolding-1941-fru.jpg',
+      title: 'Candidate portrait: “Fru Hørlyck” (Kolding, 1941)',
+      dateDisplay: '1941',
+      year: 1941,
+      kind: 'photo',
+      kindLabel: 'Archival portrait',
+      parish: 'Kolding (Knudsen og Jochumsen)',
+      branch: 'jensen',
+      grade: 'C',
+      peopleIds: ['jensine_marie_jensen'],
+      summary: 'Unconfirmed candidate portrait for Jensine Marie Hørlyk née Jensen (age 52 in 1941): companion portrait “Kolding. Fru Hørlyck” (B9145) taken at the same 1941 studio session as B9144 by Knudsen og Jochumsen. Awaits family confirmation.',
+      parsedText: {
+        original: 'Kolding. Fru Hørlyck, 1941. Fotograf: Knudsen og Jochumsen. Størrelse 5,8 × 4,7 cm. (B9145, Kolding Stadsarkiv)',
+        translation: 'Companion 1941 studio portrait labeled “Kolding. Fru Hørlyck” (Knudsen og Jochumsen, Kolding Stadsarkiv B9145). Candidate portrait for Jensine Marie Jensen (b. 1889), awaiting confirmation by Jytte or Lena.'
+      },
+      archiveUrl: 'https://arkiv.dk/vis/2438496',
+      citation: '1941 · Knudsen og Jochumsen · Kolding Stadsarkiv (B9145)'
+    },
+    {
+      id: 'archive_kolding_kaermindevej_1941',
+      src: 'story/archive/kolding-kaermindevej-1941.jpg',
+      thumb: 'story/archive/kolding-kaermindevej-1941.jpg',
+      title: 'Kærmindevej 16 (“Fremtiden”)',
+      dateDisplay: '17 Dec 1941',
+      year: 1941,
+      kind: 'photo',
+      kindLabel: 'Archival photograph',
+      parish: 'Kærmindevej, Kolding',
+      branch: 'root',
+      grade: 'A',
+      peopleIds: ['poul_larsen', 'karen_horlyk', 'sisters_lis_jytte'],
+      summary: 'Kærmindevej in Kolding photographed in December 1941 — four months before Lis was born (21 Apr 1942), along the garden-society street where barber Poul Larsen and Karen began married life (1943–1946 directories).',
+      parsedText: {
+        original: 'Kolding. Huset ”Fremtiden”, Kærmindevej 16, 17.12.1941. (B2558, Kolding Stadsarkiv)',
+        translation: 'House “Fremtiden” on Kærmindevej in Kolding, photographed 17 December 1941 (Kolding Stadsarkiv B2558). Kolding directories confirm barber Poul Larsen lived on Kærmindevej from 1943 to 1946 during Lis and Jytte’s earliest years.'
+      },
+      archiveUrl: 'https://arkiv.dk/vis/2446466',
+      citation: '17 Dec 1941 · Kolding Stadsarkiv (B2558)'
+    },
+    {
+      id: 'archive_elna_horlyk_1943',
+      src: 'story/archive/erna-horlyk-1943.jpg',
+      thumb: 'story/archive/erna-horlyk-1943.jpg',
+      title: 'Frk. Hørlyck of Ågade (likely Elna, 1943)',
+      dateDisplay: '1943',
+      year: 1943,
+      kind: 'photo',
+      kindLabel: 'Archival portrait',
+      parish: 'Ågade 3, Kolding',
+      branch: 'horlyk',
+      grade: 'B',
+      peopleIds: ['elna_horlyk', 'erna_horlyk'],
+      summary: 'Studio portrait “Frk. Hørlyck, husassistent, Ågade” (1943, Knudsen og Jochumsen, B9142). The archive guessed Erna, but comparing this ~19-year-old woman against Erna’s named 1944 portrait (B9143) and Kolding Vejviser 1943 — which lists both Elna (age 19) and Erna (age 28) as “Husassistent, Ågade 3” — points strongly to Karen’s younger sister Elna Hørlyk.',
+      parsedText: {
+        original: 'Kolding. Portræt af husassistent frk. Hørlyck, Ågade, 1943. Fotograf: Knudsen og Jochumsen. Bemærkning i arkivet: ”Der er sandsynligvis tale om Erna Hørlyck.” Kolding Vejviser 1943 opfører dog både Elna Hørlyck (f. 1923, husassistent) og Erna G. Hørlyck (f. 1914, husassistent) på Ågade 3. (B9142, Kolding Stadsarkiv)',
+        translation: 'Studio portrait of an unmarried domestic worker “Frk. Hørlyck, Ågade” taken in 1943 by Knudsen og Jochumsen (Kolding Stadsarkiv B9142). Clearly a different, younger woman (~19–20) than Erna Hørlyk in B9143 (1944); Kolding Vejviser 1943 confirms younger sister Elna Hørlyk (b. 27 Sep 1923) was also listed as “Husassistent, Ågade 3”.'
+      },
+      archiveUrl: 'https://arkiv.dk/vis/2438498',
+      citation: '1943 · Knudsen og Jochumsen · Kolding Stadsarkiv (B9142)'
+    },
+    {
+      id: 'archive_erna_horlyk_1944',
+      src: 'story/archive/erna-horlyk-1944.jpg',
+      thumb: 'story/archive/erna-horlyk-1944.jpg',
+      title: 'Erna Guldberg Hørlyk of Ågade (1944)',
+      dateDisplay: '1944',
+      year: 1944,
+      kind: 'photo',
+      kindLabel: 'Archival portrait',
+      parish: 'Ågade 3, Kolding',
+      branch: 'horlyk',
+      grade: 'A',
+      peopleIds: ['erna_horlyk', 'karen_horlyk', 'laurids_horlyk_1880', 'jensine_marie_jensen'],
+      summary: 'Confirmed studio portrait of Karen Marie Hørlyk’s eldest sister, Erna Guldberg Hørlyk (b. 2 Nov 1914, age 29 in 1944), listed in Kolding Vejviser 1941 & 1943 as “Erna G. Hørlyck, Husassistent, Ågade 3”. Photographed by Knudsen og Jochumsen.',
+      parsedText: {
+        original: 'Kolding. Portræt af husassistent frk. Erna Hørlyck, Ågade, 1944. Fotograf: Knudsen og Jochumsen. (B9143, Kolding Stadsarkiv)',
+        translation: 'Named 1944 studio portrait of Karen’s eldest sister, Erna Guldberg Hørlyk (born 2 November 1914 in Kolding, godmother to youngest brother Bent in 1931), photographed by Knudsen og Jochumsen (Kolding Stadsarkiv B9143).'
+      },
+      archiveUrl: 'https://arkiv.dk/vis/2445241',
+      citation: '1944 · Knudsen og Jochumsen · Kolding Stadsarkiv (B9143)'
+    },
+    {
+      id: 'archive_sorvad_1950',
+      src: 'story/archive/sorvad-1950.jpg',
+      thumb: 'story/archive/sorvad-1950.jpg',
+      title: 'Sørvad village from Borupsvej',
+      dateDisplay: '1940–1960',
+      year: 1947,
+      kind: 'photo',
+      kindLabel: 'Archival photograph',
+      parish: 'Sørvad, Vinding Sogn, Ringkøbing Amt',
+      branch: 'root',
+      grade: 'A',
+      peopleIds: ['poul_larsen', 'karen_horlyk', 'sisters_lis_jytte'],
+      summary: 'View across Sørvad in West Jutland (1940–1960) — the village where Poul, Karen, Lis, and Jytte lived briefly after leaving Kærmindevej in Kolding and before settling in Gesten.',
+      parsedText: {
+        original: 'Sørvad set fra Borupsvej, 1940–1960. (B1987, Lokalhistorisk Arkiv Vinding Sogn)',
+        translation: 'Mid-century view across Sørvad from Borupsvej (Vinding Sogn Lokalarkiv B1987), Poul and Karen’s first stop after leaving Kolding in the late 1940s.'
+      },
+      archiveUrl: 'https://arkiv.dk/vis/6773028',
+      citation: '1940–1960 · Lokalhistorisk Arkiv Vinding Sogn (B1987)'
+    },
+    {
+      id: 'archive_gesten_soes_1952',
+      src: 'story/archive/gesten-soes-1952.jpg',
+      thumb: 'story/archive/gesten-soes-1952.jpg',
+      title: 'Inside Købmand Otto Søes’s shop, Gesten',
+      dateDisplay: '1952–1953',
+      year: 1952,
+      kind: 'photo',
+      kindLabel: 'Archival photograph',
+      parish: 'Tværgade 19, Gesten',
+      branch: 'root',
+      grade: 'A',
+      peopleIds: ['poul_larsen', 'karen_horlyk', 'sisters_lis_jytte'],
+      summary: 'Inside Købmandsgården (Tværgade 19, Gesten) in 1952–1953 showing grocer Otto Søes and staff behind the counter. Poul, Karen, Lis, and Jytte lived in the apartment directly above this shop, where Karen helped out and received her lifelong nickname “Lasse” from the Søes family.',
+      parsedText: {
+        original: 'Købmandsgården, Tværgade 19, Gesten: Købmand Otto Søes med personale, 1952–1953. (B127, Gesten Sognearkiv)',
+        translation: 'Grocer Otto Søes (1910–2000) and his shop staff behind the counter of Købmandsgården in Gesten, 1952–1953 (Gesten Sognearkiv B127). The family book remembers Poul and Karen living in the 1st-floor apartment right above the Søes family’s grocery shop, forging a lifelong friendship.'
+      },
+      archiveUrl: 'https://arkiv.dk/vis/5815812',
+      citation: '1952–1953 · Gesten Sognearkiv (B127)'
+    },
+    {
+      id: 'archive_gesten_hovedgaden_1952',
+      src: 'story/archive/gesten-hovedgaden-1952.jpg',
+      thumb: 'story/archive/gesten-hovedgaden-1952.jpg',
+      title: 'Hovedgaden in Gesten (postcard)',
+      dateDisplay: '1950–1955',
+      year: 1953,
+      kind: 'photo',
+      kindLabel: 'Archival postcard',
+      parish: 'Hovedgaden, Gesten',
+      branch: 'root',
+      grade: 'A',
+      peopleIds: ['poul_larsen', 'karen_horlyk', 'sisters_lis_jytte'],
+      summary: 'Postcard view along Hovedgaden in Gesten during 1950–1955 — the main street where Poul ran his own barbershop before moving back to Kolding to open the kiosk in December 1955.',
+      parsedText: {
+        original: 'Hovedgaden i Gesten, postkort 1950–1955. (B1975, Gesten Sognearkiv)',
+        translation: 'Postcard of Hovedgaden in Gesten during the early 1950s (Gesten Sognearkiv B1975), the years when Poul operated his main-street barbershop.'
+      },
+      archiveUrl: 'https://arkiv.dk/vis/7213101',
+      citation: '1950–1955 · Gesten Sognearkiv (B1975)'
+    },
+    {
+      id: 'archive_gesten_hovedgaden_frisor',
+      src: 'story/archive/gesten-hovedgaden-frisor-1950s.jpg',
+      thumb: 'story/archive/gesten-hovedgaden-frisor-1950s.jpg',
+      title: 'Hovedgaden grocer & barbershop, Gesten',
+      dateDisplay: '1950–1960',
+      year: 1954,
+      kind: 'photo',
+      kindLabel: 'Archival photograph',
+      parish: 'Hovedgaden, Gesten',
+      branch: 'root',
+      grade: 'A',
+      peopleIds: ['poul_larsen', 'karen_horlyk'],
+      summary: 'Hovedgaden at the Andstvej / Stilundvej corner in Gesten (1950–1960), explicitly cataloged by Gesten Sognearkiv as showing the grocer’s shop (Købmandsforretning) and the men’s and women’s barber/hairdresser (Herre- og Damefrisør) on Hovedgaden.',
+      parsedText: {
+        original: 'Hovedgaden i krydset Andstvej, Stilundvej, 1950–1960: Lægeboligen på Stilundvej, Manufakturforretning på Andstvej, Købmandsforretning og Herre- og Damefrisør på Hovedgaden. (B25, Gesten Sognearkiv)',
+        translation: 'Street view of Hovedgaden in Gesten (1950–1960, Gesten Sognearkiv B25), showing the grocery shop sign and the main-street barber & hairdresser premises.'
+      },
+      highlights: [
+        { label: 'Købmand sign & main-street barber/hairdresser along Hovedgaden', x: 52, y: 40, w: 30, h: 25 }
+      ],
+      archiveUrl: 'https://arkiv.dk/vis/5423854',
+      citation: '1950–1960 · Gesten Sognearkiv (B25)'
+    },
+    {
+      id: 'archive_kolding_sygehus_1956',
+      src: 'story/archive/kolding-sygehus-1956.jpg',
+      thumb: 'story/archive/kolding-sygehus-1956.jpg',
+      title: 'Kolding gamle Sygehus on Sct. Jørgens Gade',
+      dateDisplay: '5 May 1956',
+      year: 1956,
+      kind: 'photo',
+      kindLabel: 'Archival photograph',
+      parish: 'Sct. Jørgens Gade, Kolding',
+      branch: 'root',
+      grade: 'A',
+      peopleIds: ['poul_larsen', 'karen_horlyk'],
+      summary: 'Kolding Folkeblad press photo of Kolding’s old hospital on Sct. Jørgens Gade, taken on 5 May 1956 — five months after Poul and Karen opened their basement kiosk down the street.',
+      parsedText: {
+        original: 'Kolding gamle Sygehus, Sct. Jørgensgade, 5. maj 1956. Fotograf: Kolding Folkeblad. (B34310, Kolding Stadsarkiv)',
+        translation: 'Press photograph by Kolding Folkeblad (5 May 1956, Kolding Stadsarkiv B34310) of Kolding’s old hospital at the end of Sct. Jørgens Gade — a steady source of staff, patients, and visitors passing Poul and Karen’s corner kiosk.'
+      },
+      archiveUrl: 'https://arkiv.dk/vis/2202095',
+      citation: '5 May 1956 · Kolding Folkeblad · Kolding Stadsarkiv (B34310)'
+    },
+    {
+      id: 'archive_kolding_aagade_3',
+      src: 'story/archive/kolding-aagade-3.jpg',
+      thumb: 'story/archive/kolding-aagade-3.jpg',
+      title: 'Ågade 3 — Karen’s childhood home',
+      dateDisplay: '1960–1965',
+      year: 1962,
+      kind: 'photo',
+      kindLabel: 'Archival photograph',
+      parish: 'Ågade 3, Kolding',
+      branch: 'horlyk',
+      grade: 'A',
+      peopleIds: ['karen_horlyk', 'laurids_horlyk_1880', 'jensine_marie_jensen', 'augusta_horlyk', 'erna_horlyk', 'bent_horlyk', 'poul_larsen'],
+      summary: 'Photograph of Ågade 3 in Kolding (1960–1965) with Solgården visible behind. Karen was born here on 12 May 1919, Aunt Augusta kept shop on the ground floor, six Hørlyk children grew up on the 2nd floor, and young brother Bent caught Poul and Karen kissing beneath its staircase.',
+      parsedText: {
+        original: 'Kolding. Ågade 3. I baggrunden ses Solgården, 1960–1965. (B2496, Kolding Stadsarkiv)',
+        translation: 'Ågade 3 in Kolding photographed in 1960–1965 (Kolding Stadsarkiv B2496) — the Hørlyk family’s longtime home (on the right) where Karen Marie Hørlyk grew up and where Poul and Karen’s courtship story under the stairs took place.'
+      },
+      highlights: [
+        { label: 'Ågade 3 — The Hørlyk family’s home (1919–1940s)', x: 64, y: 3, w: 35, h: 72 }
+      ],
+      archiveUrl: 'https://arkiv.dk/vis/2449724',
+      citation: '1960–1965 · Kolding Stadsarkiv (B2496)'
+    },
+    {
+      id: 'archive_gesten_otto_soes_1965',
+      src: 'story/archive/gesten-otto-soes-1965.jpg',
+      thumb: 'story/archive/gesten-otto-soes-1965.jpg',
+      title: 'Købmand Otto Søes of Gesten',
+      dateDisplay: '1965',
+      year: 1965,
+      kind: 'photo',
+      kindLabel: 'Archival portrait',
+      parish: 'Gesten',
+      branch: 'root',
+      grade: 'A',
+      peopleIds: ['poul_larsen', 'karen_horlyk'],
+      summary: 'Portrait of grocer Otto Søes (1910–2000) in 1965 on his election as chairman of grocery wholesaler A/S T. C. Oehlenschlæger. Poul and Karen lived upstairs over his shop in Gesten and stayed lifelong friends with the Søes family.',
+      parsedText: {
+        original: 'Købmand Otto Søes, Gesten, 1965 — valgt til formand for kolonial engros firmaet A/S T. C. Oehlenschlæger, Grindsted. Otto Søes har i mange år drevet købmandsbutik i Gesten. (B64, Gesten Sognearkiv)',
+        translation: 'Portrait of Gesten grocer Otto Søes (1910–2000), photographed in 1965 (Gesten Sognearkiv B64). His family’s grocery shop hosted Poul and Karen’s first-floor apartment and gave Karen her nickname “Lasse”.'
+      },
+      archiveUrl: 'https://arkiv.dk/vis/5641474',
+      citation: '1965 · Gesten Sognearkiv (B64)'
+    },
+    {
+      id: 'archive_kolding_vesterbrogade_1972',
+      src: 'story/archive/kolding-vesterbrogade-1972.jpg',
+      thumb: 'story/archive/kolding-vesterbrogade-1972.jpg',
+      title: 'Vesterbrogade / Sct. Jørgens Gade crossing',
+      dateDisplay: 'Jun 1972',
+      year: 1972,
+      kind: 'photo',
+      kindLabel: 'Archival photograph',
+      parish: 'Vesterbrogade & Sct. Jørgens Gade, Kolding',
+      branch: 'root',
+      grade: 'A',
+      peopleIds: ['poul_larsen', 'karen_horlyk'],
+      summary: 'The parking lot and back walls right at the Vesterbrogade & Sct. Jørgens Gade intersection in June 1972, photographed by Arnold Hansen.',
+      parsedText: {
+        original: 'Vesterbrogade. Parkeringspladsen ved krydset mellem Vesterbrogade og Sct. Jørgensgade, set mod sydøst, juni 1972. Fotograf: Arnold Hansen, Kolding. (B3655, Kolding Stadsarkiv)',
+        translation: 'View looking southeast at the Vesterbrogade and Sct. Jørgens Gade intersection in June 1972 (Arnold Hansen, Kolding Stadsarkiv B3655), right beside Poul and Karen’s kiosk.'
+      },
+      archiveUrl: 'https://arkiv.dk/vis/2438718',
+      citation: 'Jun 1972 · Arnold Hansen · Kolding Stadsarkiv (B3655)'
+    },
+    {
+      id: 'archive_kolding_sct_jorgens_baggaard',
+      src: 'story/archive/kolding-sct-jorgens-baggaard-1972.jpg',
+      thumb: 'story/archive/kolding-sct-jorgens-baggaard-1972.jpg',
+      title: 'Backyards in Sct. Jørgens Gade',
+      dateDisplay: '1972',
+      year: 1972,
+      kind: 'photo',
+      kindLabel: 'Archival photograph',
+      parish: 'Sct. Jørgens Gade, Kolding',
+      branch: 'root',
+      grade: 'A',
+      peopleIds: ['poul_larsen', 'karen_horlyk', 'sisters_lis_jytte'],
+      summary: 'Rear facades and courtyards along Sct. Jørgens Gade photographed in 1972 by Kolding’s technical department — evoking the small sunny backyard behind nr. 33 where Poul, Karen, and the grandchildren took breaks.',
+      parsedText: {
+        original: 'Kolding, Baggårde/facader i Sct. Jørgens Gade, 1972. Fotograf: Teknisk Forvaltning (boligkommissionens saneringsbilleder). (B3207, Kolding Stadsarkiv)',
+        translation: 'Courtyards and rear facades along Sct. Jørgens Gade in 1972 (Kolding Stadsarkiv B3207), capturing the tight urban yards typical of the block behind Poul and Karen’s kiosk.'
+      },
+      archiveUrl: 'https://arkiv.dk/vis/2206920',
+      citation: '1972 · Teknisk Forvaltning · Kolding Stadsarkiv (B3207)'
+    },
+    {
+      id: 'archive_kolding_fotex_1977',
+      src: 'story/archive/kolding-fotex-1977.jpg',
+      thumb: 'story/archive/kolding-fotex-1977.jpg',
+      title: 'Føtex in Helligkorsgade at Christmas',
+      dateDisplay: 'Dec 1977',
+      year: 1977,
+      kind: 'photo',
+      kindLabel: 'Archival photograph',
+      parish: 'Helligkorsgade 6, Kolding',
+      branch: 'root',
+      grade: 'A',
+      peopleIds: ['karen_horlyk', 'poul_larsen'],
+      summary: 'Shoppers outside Føtex in Helligkorsgade at Christmas 1977 — including a woman carrying the unmistakable white Føtex shopping bag! Opened in 1965 in S. W. Bruun’s former tobacco factory, Føtex eventually lured Karen with cheaper coffee, though she refused to walk past Købmand Sørensen carrying a Føtex bag.',
+      parsedText: {
+        original: 'Helligkorsgade, Kolding. ”Føtex” ved juletid, julen 1977. (B15592, Kolding Stadsarkiv). Åbnet i 1965 i S. W. Bruuns Tobaksfabrikkers tidligere bygninger.',
+        translation: 'Christmas shoppers outside Føtex in Helligkorsgade 6 in December 1977 (Kolding Stadsarkiv B15592). Opened in 1965 in the former Bruun tobacco factory, Føtex sparked Karen’s famous family-book rule: never be seen in Sct. Jørgens Gade carrying a Føtex bag past grocer Sørensen.'
+      },
+      highlights: [
+        { label: 'Føtex storefront in Helligkorsgade (opened 1965)', x: 28, y: 12, w: 30, h: 24 },
+        { label: 'Shopper leaving with the white Føtex shopping bag', x: 62, y: 47, w: 14, h: 36 }
+      ],
+      archiveUrl: 'https://arkiv.dk/vis/2214872',
+      citation: 'Dec 1977 · Kolding Stadsarkiv (B15592)'
+    },
+    {
+      id: 'archive_kolding_fotex_kasse_1978',
+      src: 'story/archive/kolding-fotex-kasse-1978.jpg',
+      thumb: 'story/archive/kolding-fotex-kasse-1978.jpg',
+      title: 'Inside Føtex checkouts, Helligkorsgade',
+      dateDisplay: '1978',
+      year: 1978,
+      kind: 'photo',
+      kindLabel: 'Archival photograph',
+      parish: 'Helligkorsgade 6, Kolding',
+      branch: 'root',
+      grade: 'A',
+      peopleIds: ['karen_horlyk', 'poul_larsen'],
+      summary: 'Self-service checkout lane inside Føtex in Helligkorsgade in 1978 — illustrating the modern supermarket revolution that challenged neighborhood grocers and kiosks across central Kolding.',
+      parsedText: {
+        original: 'Føtex, Helligkorsgade, 1978. Billedet viser en af kasserne. (B31257, Kolding Stadsarkiv)',
+        translation: 'Checkout lane inside Føtex on Helligkorsgade in 1978 (Kolding Stadsarkiv B31257), showing the self-service supermarket format that transformed Kolding shopping after 1965.'
+      },
+      archiveUrl: 'https://arkiv.dk/vis/2218822',
+      citation: '1978 · Kolding Stadsarkiv (B31257)'
     }
   ];
 
@@ -1578,13 +2256,24 @@ window.ARCHIVE_DATA = (() => {
     {
       id: 'story_1663',
       year: 1663,
-      yearDisplay: '1663–1675',
+      yearDisplay: '1663',
       branch: 'horlyk',
       grade: 'A',
       title: 'King Frederik III confirms Langmose',
-      body: 'On 21 November 1663, King Frederik III formally confirmed Simon Knudsen’s ancient freehold noble privileges at Langmose. Twelve years later, Simon inscribed “Simon Ytzen Langmose 1675” onto the standing altar of Halk Kirke.',
+      body: 'On 21 November 1663, King Frederik III formally confirmed Simon Knudsen’s ancient freehold noble privileges at Langmose (Halkvej 140) — the estate whose white manor house still bears “LANGMOSE” over its doorway.',
       peopleIds: ['simon_knudsen_ytzen'],
-      artifactFile: 'scans/halk_1660_p13.jpg'
+      artifactFile: 'story/archive/halk-langmose.jpg'
+    },
+    {
+      id: 'story_1675',
+      year: 1675,
+      yearDisplay: '1675',
+      branch: 'horlyk',
+      grade: 'A',
+      title: 'Simon Ytzen’s candlesticks in Halk Kirke',
+      body: 'In 1675, frimand Simon Knudsen (Ytzen) donated a pair of brass altar candlesticks to Halk Kirke engraved “Simon Ytzen Langmos 1675” — a physical relic from seven generations before Karen that still stands on the church altar.',
+      peopleIds: ['simon_knudsen_ytzen', 'ingeborg_hansdatter_boysen'],
+      artifactFile: 'story/archive/halk-kirke-interior-1925.jpg'
     },
     {
       id: 'story_1690',
@@ -1742,6 +2431,17 @@ window.ARCHIVE_DATA = (() => {
       artifactFile: 'scans/kolstrup_1895D_lars.jpg'
     },
     {
+      id: 'story_1847',
+      year: 1847,
+      yearDisplay: '1847–1871',
+      branch: 'jensen',
+      grade: 'A',
+      title: 'Guldbjerg Farm at Knakkervej 30',
+      body: 'Local archive land-registry records (Klinkby A943) confirm carpenter-farmer Jens Pedersen Nerup owned Guldbjerg Farm (Knakkervej 30, Matrikel 26a) in Vandborg for twenty-four years — the West Jutland hill farm painted in 1946 and birthplace of twins Christen & Niels.',
+      peopleIds: ['jens_pedersen_nerup', 'ane_marie_simonsdatter', 'christen_guldberg_jensen'],
+      artifactFile: 'story/archive/vandborg-guldbjerg-1950.jpg'
+    },
+    {
       id: 'story_1856',
       year: 1856,
       yearDisplay: '1856',
@@ -1777,6 +2477,17 @@ window.ARCHIVE_DATA = (() => {
       thumb: 'story/vielse-1891.jpg'
     },
     {
+      id: 'story_1900_jernhyt',
+      year: 1900,
+      yearDisplay: '1880–1906',
+      branch: 'horlyk',
+      grade: 'A',
+      title: 'Jernhyt & Hammelev under Prussia',
+      body: 'Laurids Hørlyk (1880) and sister Augusta (1889) grew up in thatched-roof Jernhyt while Haderslev Amt belonged to Imperial Germany. In 1906, six years after this village photograph, young mason Laurids crossed north into Denmark and settled in Kolding.',
+      peopleIds: ['laurids_horlyk_1880', 'augusta_horlyk', 'laurits_horlyk_1853'],
+      artifactFile: 'story/archive/jernhyt-1900.jpg'
+    },
+    {
       id: 'story_1901',
       year: 1901,
       yearDisplay: '1901',
@@ -1799,6 +2510,17 @@ window.ARCHIVE_DATA = (() => {
       artifactFile: 'scans/ft1911_ose_guldberg.jpg'
     },
     {
+      id: 'story_1916_dyrehave',
+      year: 1916,
+      yearDisplay: '1916–1917',
+      branch: 'larsen',
+      grade: 'A',
+      title: 'Gravel-road Dyrehavegårdsvej',
+      body: 'In 1916 Dyrehavegårdsvej in Kolding was still a tree-lined gravel road. That November, coachman Carl Gustav Larsen married Anna Johanne Schjønnemann in Bramdrup — and the following October their son Poul Andreas was born at Dyrehavegårdsvej 33.',
+      peopleIds: ['poul_larsen', 'carl_gustav_larsen', 'anna_johanne_schjonnemann'],
+      artifactFile: 'story/archive/kolding-dyrehavegaardsvej-1916.jpg'
+    },
+    {
       id: 'story_1917',
       year: 1917,
       yearDisplay: '1917–1919',
@@ -1809,6 +2531,17 @@ window.ARCHIVE_DATA = (() => {
       peopleIds: ['poul_larsen', 'karen_horlyk', 'carl_gustav_larsen', 'laurids_horlyk_1880'],
       artifactFile: 'scans/sn_1914F_p132.jpg',
       thumb: 'story/daab-poul-1917.jpg'
+    },
+    {
+      id: 'story_1919_aagade',
+      year: 1919,
+      yearDisplay: '1914–1940',
+      branch: 'horlyk',
+      grade: 'A',
+      title: 'The bricklayer’s street on Ågade',
+      body: 'Kolding Stadsarkiv notes that master mason Chr. Jensen built the entire row on Ågade around 1914–1918 “to keep work for his best journeymen” — right beside Kolding Sydbaner’s railway tracks. At the white gabled house Ågade 3, mason Laurids Hørlyk and Jensine Marie raised six children.',
+      peopleIds: ['laurids_horlyk_1880', 'jensine_marie_jensen', 'karen_horlyk', 'erna_horlyk'],
+      artifactFile: 'story/archive/kolding-aagade-1914.jpg'
     },
     {
       id: 'story_1921',
@@ -1834,6 +2567,17 @@ window.ARCHIVE_DATA = (() => {
       artifactFile: 'story/gathering.jpg'
     },
     {
+      id: 'story_1943_erna',
+      year: 1944,
+      yearDisplay: '1943–1944',
+      branch: 'horlyk',
+      grade: 'A',
+      title: 'The Hørlyk sisters at Kolding’s studio',
+      body: 'Kolding photographers Knudsen og Jochumsen preserved studio portraits of Karen’s eldest sister Erna Guldberg Hørlyk of Ågade (1944, B9143) and a younger Ågade sister (1943, B9142 — matching Elna Hørlyk in the 1943 directory), alongside two 1941 Hørlyck parent-age portraits awaiting family confirmation.',
+      peopleIds: ['erna_horlyk', 'elna_horlyk', 'laurids_horlyk_1880', 'jensine_marie_jensen'],
+      artifactFile: 'story/archive/erna-horlyk-1944.jpg'
+    },
+    {
       id: 'story_1948',
       year: 1948,
       yearDisplay: '1948–1955',
@@ -1845,6 +2589,17 @@ window.ARCHIVE_DATA = (() => {
       artifactFile: 'story/barber.jpg'
     },
     {
+      id: 'story_1952_soes',
+      year: 1952,
+      yearDisplay: '1952–1953',
+      branch: 'root',
+      grade: 'A',
+      title: 'Upstairs over Købmand Otto Søes',
+      body: 'While Poul cut hair on Gesten’s Hovedgaden, the family lived on the 1st floor above grocer Otto Søes’s shop at Tværgade 19. Karen helped out in the household, where the Søes family nicknamed her “Lasse” — a friendship that lasted a lifetime.',
+      peopleIds: ['poul_larsen', 'karen_horlyk', 'sisters_lis_jytte'],
+      artifactFile: 'story/archive/gesten-soes-1952.jpg'
+    },
+    {
       id: 'story_1955',
       year: 1955,
       yearDisplay: '1955–1985',
@@ -1854,6 +2609,17 @@ window.ARCHIVE_DATA = (() => {
       body: 'On 6 December 1955, Poul and Karen opened their basement corner kiosk at Sct. Jørgens Gade 33 & Vesterbrogade — selling newspapers, magazines, chocolate, lottery slips, and rotary phone calls for nearly thirty years alongside their Scottish terriers Skot and Daisy.',
       peopleIds: ['poul_larsen', 'karen_horlyk', 'sisters_lis_jytte'],
       artifactFile: 'story/kiosk.jpg'
+    },
+    {
+      id: 'story_1965_fotex',
+      year: 1965,
+      yearDisplay: '1965–1977',
+      branch: 'root',
+      grade: 'A',
+      title: 'The secret Føtex coffee run',
+      body: 'When Føtex opened in Helligkorsgade in 1965 inside Bruun’s former tobacco factory, Karen held out for Købmand Sørensen’s freshly ground coffee as long as she could — and even after prices won her over, she refused to walk past Sørensen carrying a white Føtex bag.',
+      peopleIds: ['karen_horlyk', 'poul_larsen'],
+      artifactFile: 'story/archive/kolding-fotex-1977.jpg'
     },
     {
       id: 'story_1970s',

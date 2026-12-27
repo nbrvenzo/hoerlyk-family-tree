@@ -487,6 +487,23 @@
       `;
     }
 
+    const personPhotos = window.ARTIFACTS_VIEW?.getByPerson ? window.ARTIFACTS_VIEW.getByPerson(p.id) : [];
+    if (personPhotos.length) {
+      html += `
+        <div class="drawer-section">
+          <h3 class="drawer-section-title">Photos &amp; places</h3>
+          <div class="scan-grid">
+            ${personPhotos.map(a => `
+              <button type="button" class="scan-card" data-photo-artifact-id="${escapeHtml(a.id)}">
+                <img class="scan-thumb" src="${escapeHtml(a.thumb)}" alt="${escapeHtml(a.title)}" loading="lazy" />
+                <span class="scan-label">${escapeHtml(a.title)}${a.dateDisplay ? ` (${escapeHtml(a.dateDisplay)})` : ''}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
     html += `
       <div class="drawer-actions">
         ${place ? `<button type="button" class="action-btn" id="jumpPlaceBtn">Show on Map</button>` : ''}
@@ -505,6 +522,10 @@
     drawerBody.querySelectorAll('[data-scan-idx]').forEach(btn => {
       const scan = p.scans[Number(btn.dataset.scanIdx)];
       btn.addEventListener('click', () => openScanLightbox(scan.file, `${p.name} — ${scan.label}`));
+    });
+
+    drawerBody.querySelectorAll('[data-photo-artifact-id]').forEach(btn => {
+      btn.addEventListener('click', () => window.ARTIFACTS_VIEW?.openById(btn.dataset.photoArtifactId));
     });
 
     const centerFanBtn = document.getElementById('centerFanBtn');

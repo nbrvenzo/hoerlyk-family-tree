@@ -529,18 +529,27 @@ window.ARTIFACTS_VIEW = (() => {
     const avgRow = totalRow / Math.max(1, ch);
     const lineThresh = Math.max(2.5, avgRow * 0.62);
 
-    const lines = [];
-    let inLine = false, ly0 = 0;
-    for (let y = 0; y <= ch; y++) {
-      const has = y < ch && rowSmooth[y] >= lineThresh;
-      if (has && !inLine) { inLine = true; ly0 = y; }
-      else if (!has && inLine) {
-        inLine = false;
-        const ly1 = y;
-        if (ly1 - ly0 >= Math.max(8, Math.round(ch * 0.04))) {
-          lines.push({ y0: Math.max(0, ly0 - 2), y1: Math.min(ch, ly1 + 2) });
+    const minLineH = Math.max(8, Math.min(16, Math.round(ch * 0.02)));
+    const findLines = (thresh) => {
+      const found = [];
+      let inLine = false, ly0 = 0;
+      for (let y = 0; y <= ch; y++) {
+        const has = y < ch && rowSmooth[y] >= thresh;
+        if (has && !inLine) { inLine = true; ly0 = y; }
+        else if (!has && inLine) {
+          inLine = false;
+          const ly1 = y;
+          if (ly1 - ly0 >= minLineH) {
+            found.push({ y0: Math.max(0, ly0 - 2), y1: Math.min(ch, ly1 + 2) });
+          }
         }
       }
+      return found;
+    };
+    let lines = findLines(lineThresh);
+    if (ch > 220 && (lines.length === 0 || (lines.length === 1 && (lines[0].y1 - lines[0].y0) > ch * 0.65))) {
+      const tighter = findLines(Math.max(3, avgRow * 0.88));
+      if (tighter.length > lines.length) lines = tighter;
     }
 
     // Split each detected text line into individual handwritten word clusters
@@ -707,7 +716,13 @@ window.ARTIFACTS_VIEW = (() => {
     const counter = `${pos} / ${list.length}`;
     const people = a.peopleIds.map(id => byId.get(id)).filter(Boolean);
 
-    const archiveHostLabel = a.archiveUrl?.includes('koldingstadsarkiv') ? 'Kolding Stadsarkiv' : 'Rigsarkivet';
+    const archiveHostLabel = a.archiveUrl?.includes('arkiv.dk')
+      ? 'arkiv.dk'
+      : a.archiveUrl?.includes('wikimedia.org')
+        ? 'Wikimedia Commons'
+        : a.archiveUrl?.includes('koldingstadsarkiv')
+          ? 'Kolding Stadsarkiv'
+          : 'Rigsarkivet';
 
     dialog.innerHTML = `
       <div class="inspector-shell${inspectorOpen ? ' has-panel' : ''}">
@@ -1032,6 +1047,7 @@ window.ARTIFACTS_VIEW = (() => {
     setMode,
     openById,
     openByFile,
+    getByPerson: (personId) => catalog.filter(a => a.kind === 'photo' && a.peopleIds.includes(personId)),
     getCount: () => catalog.length
   };
 })();
