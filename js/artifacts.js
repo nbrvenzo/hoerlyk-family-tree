@@ -101,7 +101,6 @@ window.ARTIFACTS_VIEW = (() => {
               <span class="sr-only">Filter artifacts</span>
               <input type="search" id="artifactFilterInput" class="archive-search-input" placeholder="Filter records…" value="${escapeHtml(query)}" autocomplete="off" />
             </label>
-            <span class="tl-count-readout">${items.length}</span>
           </div>
         </div>
 
@@ -483,10 +482,6 @@ window.ARTIFACTS_VIEW = (() => {
                     </span>
                     <span class="inspector-parsed-excerpt">${escapeHtml(a.parsedText.translation || a.parsedText.original)}</span>
                   </button>
-                ` : ''}
-
-                ${a.archiveUrl ? `
-                  <a class="inspector-archive-link" href="${escapeHtml(a.archiveUrl)}" target="_blank" rel="noopener noreferrer">Open original at Rigsarkivet</a>
                 ` : ''}
               `}
             </aside>

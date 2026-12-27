@@ -288,8 +288,8 @@ window.TIMELINE_VIEW = (() => {
             }).join('')}
           </div>
 
-          <div class="tl-toolbar-right">
-            ${mode === 'all' ? `
+          ${mode === 'all' ? `
+            <div class="tl-toolbar-right">
               <div class="archive-filter-row" role="group" aria-label="Filter by event type">
                 ${[
                   { id: 'all', label: 'All' },
@@ -300,9 +300,8 @@ window.TIMELINE_VIEW = (() => {
                   <button type="button" class="archive-chip${eventTypeFilter === t.id ? ' is-active' : ''}" data-tl-type="${t.id}" aria-pressed="${eventTypeFilter === t.id}">${t.label}</button>
                 `).join('')}
               </div>
-            ` : ''}
-            <span class="tl-count-readout">${totalCount} ${mode === 'stories' ? (totalCount === 1 ? 'story' : 'stories') : (totalCount === 1 ? 'event' : 'events')}</span>
-          </div>
+            </div>
+          ` : ''}
         </div>
 
         <div class="tl-canvas">

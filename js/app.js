@@ -353,26 +353,27 @@
           <button type="button" class="action-btn drawer-focus-btn" id="resetFanRootBtn">Reset fan to Jytte &amp; Lis</button>
         </div>
       ` : ''}
-
-      <div class="fact-grid">
-        <div>
-          <div class="fact-label">Born / Active</div>
-          <div class="fact-value">${escapeHtml(p.birthDisplay || 'Unknown')}</div>
-        </div>
-        <div>
-          <div class="fact-label">Died</div>
-          <div class="fact-value">${escapeHtml(p.deathDisplay || (p.birthDisplay === 'Living' ? '—' : 'Unknown'))}</div>
-        </div>
-        <div>
-          <div class="fact-label">Parish / Town</div>
-          <div class="fact-value">${escapeHtml(place ? place.name : 'Unknown')}</div>
-        </div>
-        <div>
-          <div class="fact-label">Region</div>
-          <div class="fact-value">${escapeHtml(place ? `${place.region}, ${place.country}` : '—')}</div>
-        </div>
-      </div>
     `;
+
+    const facts = [
+      p.birthDisplay ? { label: 'Born', value: p.birthDisplay } : null,
+      p.deathDisplay ? { label: 'Died', value: p.deathDisplay } : null,
+      place ? { label: 'Place', value: place.name } : null,
+      place ? { label: 'Region', value: `${place.region}, ${place.country}` } : null
+    ].filter(Boolean);
+
+    if (facts.length) {
+      html += `
+        <div class="fact-grid">
+          ${facts.map(f => `
+            <div>
+              <div class="fact-label">${f.label}</div>
+              <div class="fact-value">${escapeHtml(f.value)}</div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
 
     if (p.sisters && p.sisters.length) {
       html += `
@@ -395,7 +396,7 @@
     if (p.notes) {
       html += `
         <div class="drawer-section">
-          <h3 class="drawer-section-title">Archival Notes</h3>
+          <h3 class="drawer-section-title">Notes</h3>
           <p class="drawer-prose">${escapeHtml(p.notes)}</p>
         </div>
       `;
@@ -404,7 +405,7 @@
     if (p.source) {
       html += `
         <div class="drawer-section">
-          <h3 class="drawer-section-title">Primary Source</h3>
+          <h3 class="drawer-section-title">Source</h3>
           <p class="drawer-prose">${escapeHtml(p.source)}</p>
         </div>
       `;
@@ -413,7 +414,7 @@
     if (p.findings && p.findings.length) {
       html += `
         <div class="drawer-section">
-          <h3 class="drawer-section-title">Consensus &amp; Research Notes</h3>
+          <h3 class="drawer-section-title">Research notes</h3>
           <ul class="finding-list">
             ${p.findings.map(f => `<li class="${f.differs ? 'is-differing' : ''}">${f.differs ? '<strong>Differs:</strong> ' : ''}${escapeHtml(f.text)}</li>`).join('')}
           </ul>
@@ -424,7 +425,7 @@
     if (p.links && p.links.length) {
       html += `
         <div class="drawer-section">
-          <h3 class="drawer-section-title">Open the Records (${p.links.length})</h3>
+          <h3 class="drawer-section-title">Records</h3>
           <ul class="record-list">
             ${p.links.map(l => `
               <li>
@@ -473,7 +474,7 @@
     if (p.scans && p.scans.length) {
       html += `
         <div class="drawer-section">
-          <h3 class="drawer-section-title">Archived Primary Parish Scans (${p.scans.length})</h3>
+          <h3 class="drawer-section-title">Parish scans</h3>
           <div class="scan-grid">
             ${p.scans.map((s, idx) => `
               <button type="button" class="scan-card" data-scan-idx="${idx}">
@@ -577,7 +578,7 @@
         <div class="relation-list">
           ${sortedPeople.map(p => {
             const pl = data.places[p.placeId];
-            const tag = `${p.birthYearEstimated ? 'Year unknown' : p.birthYear || '?'}${cluster.places.length > 1 && pl ? ' · ' + pl.name.split(',')[0] : ''}`;
+            const tag = [p.birthYearEstimated ? 'Year unknown' : p.birthYear || '?', cluster.places.length > 1 && pl ? pl.name.split(',')[0] : null].filter(Boolean).join(', ');
             return relationRowHtml(p, tag);
           }).join('')}
         </div>
