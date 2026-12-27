@@ -256,7 +256,7 @@ window.ARTIFACTS_VIEW = (() => {
         showHighlights = !showHighlights;
         if (!showHighlights) resetInspectorZoom();
         renderInspector();
-      } else if (e.key.toLowerCase() === 't' && !e.metaKey && !e.ctrlKey) {
+      } else if (e.key.toLowerCase() === 't' && !e.metaKey && !e.ctrlKey && activeArtifact?.kind !== 'photo') {
         e.preventDefault();
         showWordTrace = !showWordTrace;
         if (showWordTrace && !showHighlights) showHighlights = true;
@@ -606,7 +606,17 @@ window.ARTIFACTS_VIEW = (() => {
 
   function renderAllWordTraces() {
     clearWordTrace();
-    if (!showWordTrace || !showHighlights || !activeArtifact || !activeArtifact.highlights?.length) return;
+    if (!showHighlights || !activeArtifact || !activeArtifact.highlights?.length) return;
+    if (activeArtifact.kind === 'photo') {
+      const bar = dialog?.querySelector('#inspectorTraceBar');
+      const focused = activeHighlightIdx >= 0 ? activeArtifact.highlights[activeHighlightIdx] : null;
+      if (bar && focused) {
+        bar.hidden = false;
+        bar.textContent = focused.label;
+      }
+      return;
+    }
+    if (!showWordTrace) return;
     const imgEl = dialog?.querySelector('#inspectorImg');
     const host = dialog?.querySelector('#inspectorTraceHost');
     const bar = dialog?.querySelector('#inspectorTraceBar');
@@ -697,19 +707,23 @@ window.ARTIFACTS_VIEW = (() => {
     const counter = `${pos} / ${list.length}`;
     const people = a.peopleIds.map(id => byId.get(id)).filter(Boolean);
 
+    const archiveHostLabel = a.archiveUrl?.includes('koldingstadsarkiv') ? 'Kolding Stadsarkiv' : 'Rigsarkivet';
+
     dialog.innerHTML = `
       <div class="inspector-shell${inspectorOpen ? ' has-panel' : ''}">
         <div class="inspector-topbar">
           <div class="inspector-counter">${counter}</div>
           <div class="inspector-top-actions">
-            ${a.highlights.length ? `
+            ${a.highlights.length && a.kind !== 'photo' ? `
               <button type="button" class="inspector-icon-btn${showWordTrace ? ' is-active' : ''}" id="inspectorTraceToggle" aria-pressed="${showWordTrace}" aria-label="Trace handwritten words" title="Trace words (T)">
                 <svg class="icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M3.5 13.5h11" />
                   <path d="M5 10.5c1.2-3 2.3-6 3.5-6s1.4 4.8 2.6 4.8c.9 0 1.4-2.2 2.4-2.2" />
                 </svg>
               </button>
-              <button type="button" class="inspector-icon-btn${showHighlights ? ' is-active' : ''}" id="inspectorHighlightToggle" aria-pressed="${showHighlights}" aria-label="Toggle text highlights" title="Highlights (H)">
+            ` : ''}
+            ${a.highlights.length ? `
+              <button type="button" class="inspector-icon-btn${showHighlights ? ' is-active' : ''}" id="inspectorHighlightToggle" aria-pressed="${showHighlights}" aria-label="Toggle highlights" title="Highlights (H)">
                 <svg class="icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="3" y="4.5" width="12" height="9" rx="1.5" />
                   <path d="M6 8h6M6 10.5h4" />
@@ -717,7 +731,7 @@ window.ARTIFACTS_VIEW = (() => {
               </button>
             ` : ''}
             ${a.archiveUrl ? `
-              <a class="inspector-icon-btn" href="${escapeHtml(a.archiveUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Open original scan at Rigsarkivet (opens in a new tab)" title="Open at Rigsarkivet">
+              <a class="inspector-icon-btn" href="${escapeHtml(a.archiveUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Open source at ${archiveHostLabel} (opens in a new tab)" title="Open at ${archiveHostLabel}">
                 <svg class="icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M7 4h7v7M14 4 4.5 13.5" />
                 </svg>
@@ -808,7 +822,7 @@ window.ARTIFACTS_VIEW = (() => {
 
                 ${a.highlights.length ? `
                   <div class="inspector-section">
-                    <div class="inspector-section-label">Highlight passages</div>
+                    <div class="inspector-section-label">${a.kind === 'photo' ? 'Highlighted details' : 'Highlight passages'}</div>
                     <div class="inspector-callouts">
                       ${a.highlights.map((h, idx) => `
                         <button type="button" class="inspector-callout-btn${activeHighlightIdx === idx ? ' is-active' : ''}" data-callout-idx="${idx}" aria-pressed="${activeHighlightIdx === idx}">
@@ -840,7 +854,7 @@ window.ARTIFACTS_VIEW = (() => {
                 ${a.parsedText ? `
                   <button type="button" class="inspector-parsed-preview" id="openParsedTextBtn">
                     <span class="inspector-parsed-preview-head">
-                      <span>Read transcription</span>
+                      <span>${a.kind === 'photo' ? 'Archival caption & notes' : 'Read transcription'}</span>
                       <span class="inspector-parsed-arrow" aria-hidden="true">›</span>
                     </span>
                     <span class="inspector-parsed-excerpt">${escapeHtml(a.parsedText.translation || a.parsedText.original)}</span>

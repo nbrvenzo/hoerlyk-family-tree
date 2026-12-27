@@ -223,13 +223,18 @@ window.FAMILY_STORY = (() => {
           { p: 'Den 6. december 1955 åbnede Poul og Karen deres kiosk i en kælder på hjørnet af Sct. Jørgens Gade og Vesterbrogade. De solgte aviser, ugeblade, chokolade, tobak og lykønskningskort. Man kunne aflevere sin tipskupon, og man kunne ringe fra en indbygget telefonboks med drejeskive. På væggen udenfor boksen hang et tælleapparat, så samtalen kunne gøres op og betales.' },
           { p: 'De første år boede alle fire i en lille lejlighed på 2. sal under kvisten. Senere flyttede Poul og Karen ned bag butikken: to bittesmå stuer, et køkken med gasblus og et toilet med ”verdens mindste håndvask”. Bagved lå en lille gård med blomster og solskin, hvor de kunne holde pause, og børnebørnene kunne lege.' },
           { p: 'Rundt om dem lå et helt kvarter af små butikker. Købmand Sørensen boede diagonalt overfor, Adsbøls havde brødudsalg på det ene hjørne, og længere henne solgte fru Andersen blomster. Mælken kom med hestevogn, og når Lena havde sovet hos mormor og morfar, var hun med ude at give hesten et stykke gammelt franskbrød.' },
+          { fig: 'story/sct-joergens-gade-1970s.jpg', width: 1600, height: 1215, wide: true, alt: 'Sort-hvidt gadefoto fra Sct. Jørgens Gade i 1970’erne ved krydset Vesterbrogade: til venstre ses KIOSK-skiltet på hjørnehuset, overfor ligger et brød- og isudsalg, i forgrunden til højre skiltet KØBMAND og i baggrunden Kolding By- og Amtssygehus', caption: 'Sct. Jørgens Gade i 1970’erne. På billedet ses bl.a. flere kiosker/købmænd og i baggrunden Kolding By- og Amtssygehus. Ukendt fotograf, Kolding Stadsarkiv.' },
           { quote: 'Var det en hanhund, hed den Skot og var det en hunhund, hed den Daisy.', by: 'Lena, barnebarn, om mormor og morfars skotskterriere' },
           { p: 'I 1965 åbnede Føtex i Helligkorsgade. Karen holdt længe fast i den friskmalede kaffe hos købmand Sørensen, men til sidst blev prisforskellen for stor. En bærepose fra Føtex ville hun dog aldrig vise sig med på gaden. Købmanden måtte ikke se, at hun havde været ham utro med kaffen.' },
           { fig: 'story/table.jpg', width: 1200, height: 730, alt: 'Fem voksne ved et kaffebord med tændte lys foran et stort vindue', caption: 'Kaffebord i familiens bog. Heller ikke her står der navne.' },
           { p: 'I 1985, efter næsten tredive år, lukkede de butikken og gik på pension.' }
         ],
         certainty: 'Historierne er familiens egne. Bogen er ikke enig med sig selv om åbningen: Et sted står der 6. december 1955, et andet sted 1959, og et tredje omkring 1956–1957. Kiosken står i vejviseren allerede i 1958, så 1959 er for sent. Vi har brugt den præcise dato.',
-        sources: [BOOK, text('Kolding Vejviser 1958–1977: Sct. Jørgensgades Kiosk, Poul Andreas Larsen, nr. 33')]
+        sources: [
+          BOOK,
+          text('Kolding Vejviser 1958–1977: Sct. Jørgensgades Kiosk, Poul Andreas Larsen, nr. 33'),
+          web('Kolding Stadsarkiv — Sct. Jørgens Gade i 1970’erne (ukendt fotograf)', 'https://koldingstadsarkiv.dk/')
+        ]
       },
       {
         id: 'kanne',

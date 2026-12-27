@@ -1,7 +1,7 @@
 /**
  * Archival Artifacts & Curated Timeline Stories
- * Combines all 67 archived primary parish & census scans with the 7 family-book
- * photographs, verified transcriptions, interactive zoom callouts, and 29
+ * Combines all 67 archived primary parish & census scans with 8 family-book and
+ * archival photographs, verified transcriptions, interactive zoom callouts, and 30
  * chronological timeline stories (1400–2020) grounded strictly in verified sources.
  */
 window.ARCHIVE_DATA = (() => {
@@ -1360,6 +1360,33 @@ window.ARCHIVE_DATA = (() => {
       summary: 'Poul and Karen’s basement corner kiosk at Sct. Jørgens Gade 33 & Vesterbrogade — opened 6 December 1955 and run for nearly thirty years with newspapers, chocolate, lottery slips, and a rotary payphone booth.'
     },
     {
+      id: 'photo_sct_joergens_gade_1970s',
+      src: 'story/sct-joergens-gade-1970s.jpg',
+      thumb: 'story/sct-joergens-gade-1970s.jpg',
+      title: 'Sct. Jørgens Gade in the 1970s',
+      dateDisplay: '1970s',
+      year: 1973,
+      kind: 'photo',
+      kindLabel: 'Archival photograph',
+      parish: 'Sct. Jørgens Gade & Vesterbrogade, Kolding',
+      branch: 'root',
+      grade: 'A',
+      peopleIds: ['poul_larsen', 'karen_horlyk', 'sisters_lis_jytte'],
+      summary: '1970s street view down Sct. Jørgens Gade at the Vesterbrogade intersection (unknown photographer, Kolding Stadsarkiv). Shows the rusticated corner building with Poul and Karen’s vertical KIOSK sign on the left, the corner bakery & ice-cream shop (Brød og Kager / Premier Is) across the crossing, a grocer (Købmand) diagonally opposite, and Kolding By- og Amtssygehus in the background.',
+      parsedText: {
+        original: 'Sct. Jørgens Gade i 1970’erne. På billedet ses bl.a. flere kiosker/købmænd. I baggrunden anes Kolding By- og Amtssygehus. Ukendt fotograf. (Kolding Stadsarkiv)',
+        translation: 'Sct. Jørgens Gade in the 1970s, showing several kiosks and grocers with Kolding By- og Amtssygehus visible in the background (unknown photographer, Kolding Stadsarkiv).\n\nOn the left corner, the alternating brick quoins and vertical KIOSK sign match Poul and Karen’s basement kiosk at Sct. Jørgens Gade 33. Across Vesterbrogade sits the corner bakery and ice-cream shop (Brød og Kager / Premier Is), and diagonally opposite in the right foreground stands the corner grocer (Købmand), matching the neighborhood recalled in the family book.'
+      },
+      highlights: [
+        { label: 'Sct. Jørgens Gade 33 — KIOSK sign & rusticated corner', x: 12, y: 26, w: 6, h: 31 },
+        { label: 'Vesterbrogade corner — Brød og Kager (Adsbøls) & Premier Is', x: 47, y: 33, w: 23, h: 22 },
+        { label: 'Diagonally opposite — Købmand (grocer’s shop)', x: 71, y: 25, w: 25, h: 35 },
+        { label: 'Background — Kolding By- og Amtssygehus', x: 18.5, y: 36, w: 8.5, h: 15 }
+      ],
+      archiveUrl: 'https://koldingstadsarkiv.dk/',
+      citation: '1970s · Kolding Stadsarkiv · Unknown photographer'
+    },
+    {
       id: 'photo_table',
       src: 'story/table.jpg',
       thumb: 'story/table.jpg',
@@ -1498,13 +1525,13 @@ window.ARCHIVE_DATA = (() => {
     for (const ph of FAMILY_PHOTOS) {
       artifacts.push({
         ...ph,
-        parsedText: {
+        parsedText: ph.parsedText || {
           original: 'Familiens bog om Poul og Karen',
           translation: ph.summary
         },
-        highlights: [],
-        archiveUrl: null,
-        citation: `${ph.dateDisplay} · ${ph.parish}`
+        highlights: ph.highlights || [],
+        archiveUrl: ph.archiveUrl || null,
+        citation: ph.citation || `${ph.dateDisplay} · ${ph.parish}`
       });
     }
 
@@ -1827,6 +1854,17 @@ window.ARCHIVE_DATA = (() => {
       body: 'On 6 December 1955, Poul and Karen opened their basement corner kiosk at Sct. Jørgens Gade 33 & Vesterbrogade — selling newspapers, magazines, chocolate, lottery slips, and rotary phone calls for nearly thirty years alongside their Scottish terriers Skot and Daisy.',
       peopleIds: ['poul_larsen', 'karen_horlyk', 'sisters_lis_jytte'],
       artifactFile: 'story/kiosk.jpg'
+    },
+    {
+      id: 'story_1970s',
+      year: 1973,
+      yearDisplay: '1970s',
+      branch: 'root',
+      grade: 'A',
+      title: 'The corner shops on Sct. Jørgens Gade',
+      body: 'A 1970s Kolding Stadsarkiv street view looking down Sct. Jørgens Gade toward Kolding By- og Amtssygehus captures the neighborhood recalled in the family book: Poul and Karen’s vertical KIOSK sign on the left corner of Vesterbrogade, the bakery and ice-cream shop across the crossing, and the grocer diagonally opposite.',
+      peopleIds: ['poul_larsen', 'karen_horlyk', 'sisters_lis_jytte'],
+      artifactFile: 'story/sct-joergens-gade-1970s.jpg'
     },
     {
       id: 'story_2018',
