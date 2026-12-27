@@ -64,6 +64,7 @@ window.FAMILY_STORY = (() => {
           { p: 'Ved dåben den 11. november stod Pouls mor selv ved døbefonten. Med som faddere var landmand Poul Larsen og hustru fra Ødis, drengens farfar og farmor, og købmand Kristian Schønnemann fra Vonsild, som sandsynligvis var hans morbror.' },
           { fig: 'story/archive/kolding-sct-nicolai-1915.jpg', width: 1280, height: 933, alt: 'Sct. Nicolai Kirke i Kolding fotograferet i 1915', caption: 'Sct. Nicolai Kirke i Kolding, 1915 — her blev både Poul, Karen, Erna, Åge og Laurits døbt. Kolding Stadsarkiv (B17433).' },
           { fig: 'story/daab-poul-1917.jpg', full: 'scans/sn_1914F_p132.jpg', wide: true, width: 1723, height: 216, alt: 'Håndskrevet linje i kirkebogen om Poul Andreas Larsens fødsel og dåb', caption: 'Poul i kirkebogen for Skt. Nikolaj Sogn, 1917, nr. 151. Yderst til højre står fadderne.' },
+          { fig: 'story/archive/kolding-map-1911-17.jpg', width: 1280, height: 972, wide: true, alt: 'Kort over Kolding med Slotssøen, åen og havnen', caption: 'Kolding i begyndelsen af 1900-tallet. Syd for Slotssøen ligger den gamle bykerne mellem slottet og åen. Arkiv.dk.' },
           { p: 'Få år efter var Anna Johanne væk. Da folketællingen blev skrevet i begyndelsen af 1921, var Carl Gustav enkemand, og Poul var tre år. En husbestyrerinde på 25, [[anne_marie_fredslund|Anne Marie Fredslund]], passede hjemmet. Den 9. september samme år blev hun og Carl Gustav gift. Poul fik med tiden tre mindre søskende: Laurits, Helga og Lydia.' },
           { fig: 'story/archive/kolding-langelinie-1937.jpg', width: 960, height: 1280, portrait: true, alt: 'Husene på Langelinie ved Borgergade i Kolding fotograferet i december 1937', caption: 'Langelinie ved Borgergade i 1937 — gaden hvor Carl Gustav boede med lille Poul i 1921, og hvor Laurits blev født i nr. 12 i 1923. Kolding Stadsarkiv (B15254).' },
           { p: 'Familien flyttede til Borgergade 10, hvor Carl Gustav stod i vejviseren fra 1929. Poul blev barber. I november 1940 boede tre generationer i ejendommen: Poul på 23, hans far og hans farfar, den gamle Poul Larsen på 74.' },
@@ -79,6 +80,7 @@ window.FAMILY_STORY = (() => {
           ao('Folketælling 1940, Borgergade 10', 245269, 46736852),
           text('Folketælling 1921, Langelinie, Kolding (scanning i Pouls og Carl Gustavs profil)'),
           web('Kolding Stadsarkiv — Dyrehavegårdsvej 1916 (B3990)', 'https://arkiv.dk/vis/2230608'),
+          web('Kolding Vejviser 1929 (hele bindet) — Borgergade 10', 'https://slaegtsbibliotek.dk/2023/938263.pdf'),
           web('Kolding Stadsarkiv — Borgergade 1935–1945 (B2511)', 'https://arkiv.dk/vis/2446312')
         ]
       },
@@ -92,6 +94,7 @@ window.FAMILY_STORY = (() => {
           { fig: 'story/archive/kolding-aagade-1914.jpg', width: 1280, height: 940, wide: true, alt: 'Ågade i Kolding omkring 1914–1918 med hvidt hjørnehus til venstre og Kolding Sydbaners skinner langs gaden', caption: 'Ågade nyopført omkring 1914–1918 af murermester Chr. Jensen ”for at holde arbejde til de bedste svende”. Det hvide gavlehus til venstre er Ågade 3, og i forgrunden løber Kolding Sydbaners skinner. Foto: Burcharth, Kolding Stadsarkiv (B3855).' },
           { p: 'I 1921 fyldte familien godt i huset. Lauritz, Marie og de tre ældste børn, [[erna_horlyk|Erna]], [[aage_horlyk|Åge]] og Karen, boede på 2. sal. Nede i stuen boede Lauritz’ søster [[augusta_horlyk|Augusta]], som var handlende. Siden kom [[ejgil_horlyk|Eigil]], [[elna_horlyk|Elna]] og til sidst Bent.' },
           { fig: 'story/aagade-1921.jpg', full: 'scans/ft1921_aagade3.jpg', width: 1330, height: 383, alt: 'Håndskrevet folketællingsskema med familien Hørlyck i Ågade 3', caption: 'Ågade 3 i folketællingen 1921. Augusta står øverst, i stuen. Nederst Lauritz, Marie, Erna, Aage og Karen på 2. sal.' },
+          { fig: 'story/wave3/1943-52-detail.jpg', full: 'story/wave3/1943-52.jpg', width: 720, height: 330, alt: 'Elna og Erna G Hørlyck står begge som husassistenter i Aagade 3', caption: 'Kolding Vejviser 1943, PDF-side 52. Karens søstre Elna og Erna står på hver sin linje under Hørlyck. Stregen foran Ernas navn gentager efternavnet.' },
           { p: 'Lauritz var murersvend, da Karen blev født. Det var ham, der gav hende det kælenavn, hun beholdt:' },
           { quote: 'Jeg husker, at mor blev kaldt ”Kanne” fra barnsben, af sin far, den gamle murermester i Ågade.', by: 'Jytte, datter' },
           { p: 'Karen holdt af at læse Karen Blixens noveller, og Blixen var selv blevet kaldt ”Tanne” som barn. I 1940 var Karen 21 og stod stadig opført hos sine forældre i Ågade. I skemaet er hun ekspeditrice i en chokoladeforretning. I Kolding Stadsarkiv er der også bevaret atelierportrætter fra 1943–1944 af hendes ældre søster [[erna_horlyk|Erna]] — og et ungdomsportræt fra 1943, der efter vejviseren sandsynligvis viser søsteren [[elna_horlyk|Elna]].' },
@@ -104,6 +107,7 @@ window.FAMILY_STORY = (() => {
           text('Folketælling 1921, Ågade 3 (scanning i Lauritz’ profil)'),
           ao('Folketælling 1940, Ågade 3', 245479, 46750478),
           ao('Forældrenes vielse, Øse 1914, nr. 8', 173965, 29267156),
+          web('Kolding Vejviser 1943, PDF-side 52 — Aagade 3', 'https://slaegtsbibliotek.dk/2023/938283.pdf#page=52'),
           web('Kolding Stadsarkiv — Frk. Erna Hørlyck, Ågade, 1944 (B9143)', 'https://arkiv.dk/vis/2445241'),
           web('Kolding Stadsarkiv — Ågade ca. 1914–1918 (B3855)', 'https://arkiv.dk/vis/2443880')
         ]
@@ -181,7 +185,9 @@ window.FAMILY_STORY = (() => {
         blocks: [
           { p: 'Da Karens far, Lauritz, blev født i Jernhyt den 13. februar 1880, hørte Haderslev-egnen til Tyskland. Sådan havde det været siden krigen i 1864, og sådan blev det ved til 1920. Lauritz var søn af gårdmand [[laurits_horlyk_1853|Laurids Hørlyk]] og [[maren_iversen_1854|Maren Iversen]]. I 1906 slog han sig ned i Kolding, nord for grænsen. Hvorfor ved vi ikke.' },
           { fig: 'story/archive/jernhyt-1900.jpg', width: 1280, height: 726, alt: 'Stråtækt købmandsforretning, hestevogn og smedie i Jernhyt omkring år 1900', caption: 'Jernhyt i år 1900 — landsbyen hvor Lauritz Hørlyk blev født i 1880. Lokalhistorisk Arkiv for Vojens-området (B6354).' },
+          { fig: 'story/wave3/1897-4-detail.jpg', full: 'story/wave3/1897-4.jpg', width: 620, height: 340, alt: 'Auktion over indbo, dyr og hø hos Lauritz Hørlyck i Jernhyt', caption: 'Dannevirke, 23. marts 1897, PDF-side 4. Lauritz Hørlyck i Jernhyt annoncerer en auktion den 31. marts. Navn og sted peger på Karens farfar, men annoncen oplyser ingen alder.' },
           { p: 'Hans slægt havde været bønder i Hammelev Sogn i flere generationer. De trykte lokalhistorier fører den tilbage til [[niels_hansen_hammelev|Niels Hansen]], født 1731, som var sandemand, altså en af de edsvorne mænd ved retten. Hans søn [[christen_nielsen_1759|Christian Nielsen]] druknede den 18. august 1819. Bøgerne følger familien endnu to led tilbage, til Thomas Nielsen Hørlyk og hans kone, Sara, i Styding.' },
+          { fig: 'story/wave3/1917-4-detail.jpg', full: 'story/wave3/1917-4.jpg', width: 570, height: 490, alt: 'Maren Hørlyk meddeler, at hendes mand Lauritz er død, 64 år gammel', caption: 'Kolding Socialdemokrat, 29. december 1917, PDF-side 4. Både alderen og hustruens navn passer på Karens farfar. Dødsannoncen oplyser hverken adresse eller dødsdato.' },
           { fig: 'story/archive/hammelev-kirke-1930.jpg', width: 857, height: 1280, portrait: true, alt: 'Postkort med to motiver fra Hammelev Bygade og Hammelev Kirke omkring 1930', caption: 'Hammelev Bygade og Hammelev Kirke omkring 1930 — slægterne Hørlyk og Ravns sogn gennem tohundrede år. Lokalhistorisk Arkiv for Vojens-området (B12087).' },
           { fig: 'story/archive/horlyk-domaenegaard-1899.jpg', width: 1280, height: 832, alt: 'Postkort med fire motiver fra domænegården Hørlyk ved Vojens, poststemplet 18. marts 1899', caption: '”Königl. Domäne Horlyk b. Woyens” — postkort fra 1899 med domænegården Hørlyk nær Hammelev. Foto: Andreas Andersen Juul, Museum Sønderjylland (B78345).' },
           { p: 'Christians kone, [[kirsten_laudsdatter|Kirsten]], kom fra Råd i Øsby Sogn. Følger man hendes mødre tilbage, når man til Halk syd for Haderslev og til en af de ældste bevarede sider i sognets kirkebog. Her står [[simon_knudsen_ytzen|Simon Knudsen]] fra Langmose og [[ingeborg_hansdatter_boysen|Ingeborg Hansdatter]]. De blev trolovet den 13. december 1660 og viet den 19. februar 1661.' },
@@ -212,6 +218,7 @@ window.FAMILY_STORY = (() => {
           { p: '[[christen_guldberg_jensen|Christen]] voksede op, blev murer og tog senere gårdens navn til sig som Guldberg. I 1885 giftede han sig i Fjaltring med [[marie_kirstine_pedersen|Marie Kirstine Pedersen]]. Hun var født i Sønder Nissum kun tre uger før ham. Hendes far, tømreren [[lorentz_peter_pedersen|Lorentz Peter Pedersen]], var selv kommet langvejs fra, helt nede fra Burkal ved den nuværende grænse.' },
           { p: 'Murerfamilien blev aldrig længe det samme sted. Man kan følge den på børnenes fødesteder: Lemvig i 1886, Dybe i 1889, Fanø i 1892 og Esbjerg i 1895 og 1898. I 1901 boede de i Vinding ved Vejle, og ti år senere i Øse øst for Varde.' },
           { p: 'Barnet fra Dybe var Jensine Marie, Karens mor. Den 8. maj 1914 blev hun gift i Øse med murersvenden Lauritz Hørlyk fra Kolding. Deres ældste datter fik navnet Erna Guldberg. Og da Karen blev døbt i 1919, stod en murer Kristian Jensen fra Agtrup fadder. Det var sandsynligvis hendes morfar.' },
+          { fig: 'story/wave3/1902-3-detail.jpg', full: 'story/wave3/1902-3.jpg', width: 720, height: 330, alt: 'Lauritz Hørlyck blandt murerlærlingene under overskriften Svendeprøver', caption: 'Kolding Folkeblad, 1. maj 1902, PDF-side 3. En Lauritz Hørlyck står først blandt murerlærlingene. Navnet og faget passer på Karens far. Avisen oplyser ingen fødselsdato, så vi kan ikke være sikre.' },
           { fig: 'story/archive/ose-kirke-1900.jpg', width: 1280, height: 903, alt: 'Øse Kirke, den gamle skole og Øse Kro omkring 1890–1910', caption: 'Øse Kirke og den gamle skole omkring 1900 — her stod Lauritz Hørlyk og Jensine Marie brud den 8. maj 1914. Øse Sognearkiv (B3215).' },
           { fig: 'story/daab-karen-1919.jpg', full: 'scans/sn_1914F_girls_p187.jpg', wide: true, width: 1730, height: 208, alt: 'Håndskrevet linje i kirkebogen om Karen Marie Hørlyks fødsel og dåb', caption: 'Karen i kirkebogen for Skt. Nikolaj Sogn, 1919, nr. 61, med mureren fra Agtrup som fadder.' }
         ],
@@ -234,7 +241,8 @@ window.FAMILY_STORY = (() => {
         branch: 'root',
         blocks: [
           { p: 'Tilbage til de to under trappen. Poul og Karen begyndte deres liv sammen på Kærmindevej i Kolding. Lis blev født den 21. april 1942, og Jytte kom til, mens de stadig boede i byen.' },
-          { fig: 'story/archive/kolding-kaermindevej-1941.jpg', width: 1280, height: 854, alt: 'Huset Fremtiden på Kærmindevej 16 i Kolding fotograferet december 1941', caption: 'Kærmindevej i december 1941 — kvarteret hvor Poul og Karen boede, da Lis og Jytte kom til verden. Kolding Stadsarkiv (B2558).' },
+          { fig: 'story/wave3/1943-72-detail.jpg', full: 'story/wave3/1943-72.jpg', width: 710, height: 230, alt: 'Poul, Rentier, Borgergade 10 og Poul A, Barber, Kærmindevej 21', caption: 'Kolding Vejviser 1943, PDF-side 72. Farfar og barnebarn står lige under hinanden. Den ældre Poul bor stadig i Borgergade 10. Barber Poul A Larsen er flyttet til Kærmindevej 21.' },
+          { fig: 'story/archive/kolding-kaermindevej-1941.jpg', width: 1280, height: 854, alt: 'Huset Fremtiden på Kærmindevej 16 i Kolding fotograferet december 1941', caption: 'Huset Fremtiden på Kærmindevej 16, december 1941. Poul stod i vejviseren under nr. 21 i 1943. Kolding Stadsarkiv (B2558).' },
           { p: 'Så rykkede familien teltpælene op, først til Sørvad og siden til Gesten. Her fik Poul sin egen frisørsalon i hovedgaden. På billedet i bogen ses en høj ovn, stålrørsstole til kunderne og et akvarium.' },
           { fig: 'story/barber.jpg', width: 1200, height: 930, alt: 'Mand i hvid kittel bag en frisørstol i en salon med kakkelovn, flasker og akvarium', caption: 'Billedet fra bogens side om salonen i Gesten.' },
           { fig: 'story/archive/gesten-hovedgaden-frisor-1950s.jpg', width: 1280, height: 836, alt: 'Hovedgaden i Gesten i 1950’erne med købmandsforretning og herre- og damefrisør', caption: 'Hovedgaden i Gesten i 1950’erne med både købmandsforretning og herre- og damefrisør. Gesten Sognearkiv (B25).' },
@@ -246,7 +254,7 @@ window.FAMILY_STORY = (() => {
         certainty: 'Det meste er familiens egne erindringer fra bogen. Vejviserne bekræfter, at barber Poul Larsen boede på Kærmindevej fra 1943 til 1946. Gesten Sognearkiv bekræfter købmand Otto Søes (1910–2000) og hans butik i 1952–1953.',
         sources: [
           BOOK,
-          web('Kolding Vejviser 1943', 'https://slaegtsbibliotek.dk/2023/938283.pdf'),
+          web('Kolding Vejviser 1943, PDF-side 72 — Kærmindevej og Borgergade', 'https://slaegtsbibliotek.dk/2023/938283.pdf#page=72'),
           web('Mindeside for Lis Hørlyk Petersen', 'https://afdoede.dk/minde/200413/lis-hoerlyk-petersen'),
           web('Gesten Sognearkiv — Købmand Otto Søes med personale 1952–1953 (B127)', 'https://arkiv.dk/vis/5815812'),
           web('Gesten Sognearkiv — Hovedgaden i Gesten 1950’erne (B25)', 'https://arkiv.dk/vis/5423854')
@@ -258,21 +266,25 @@ window.FAMILY_STORY = (() => {
         when: 'Sct. Jørgens Gade 33, 1955–1985',
         branch: 'root',
         blocks: [
-          { p: 'Den 6. december 1955 åbnede Poul og Karen deres kiosk i en kælder på hjørnet af Sct. Jørgens Gade og Vesterbrogade. De solgte aviser, ugeblade, chokolade, tobak og lykønskningskort. Man kunne aflevere sin tipskupon, og man kunne ringe fra en indbygget telefonboks med drejeskive. På væggen udenfor boksen hang et tælleapparat, så samtalen kunne gøres op og betales.' },
+          { p: 'Ifølge én af familiens beretninger åbnede Poul og Karen den 6. december 1955 deres kiosk i en kælder på hjørnet af Sct. Jørgens Gade og Vesterbrogade. De solgte aviser, ugeblade, chokolade, tobak og lykønskningskort. Man kunne aflevere sin tipskupon, og man kunne ringe fra en indbygget telefonboks med drejeskive. På væggen udenfor boksen hang et tælleapparat, så samtalen kunne gøres op og betales.' },
+          { fig: 'story/archive/kolding-map-1950.jpg', width: 947, height: 1280, portrait: true, alt: 'Bykort med gule gader, røde hovedveje og gaderegister nederst', caption: 'Kort over Kolding Købstad, 1950. Få år før kiosken åbnede, strakte byen sig langt syd for åen. Mod øst lå havnen med jernbanespor langs kajen. Arkiv.dk.' },
           { p: 'De første år boede alle fire i en lille lejlighed på 2. sal under kvisten. Senere flyttede Poul og Karen ned bag butikken: to bittesmå stuer, et køkken med gasblus og et toilet med ”verdens mindste håndvask”. Bagved lå en lille gård med blomster og solskin, hvor de kunne holde pause, og børnebørnene kunne lege.' },
+          { fig: 'story/wave3/1958_59-167-detail.jpg', full: 'story/wave3/1958_59-167.jpg', width: 700, height: 320, alt: 'Kioskejer Poul A Larsen under nr. 33', caption: 'Kolding Vejviser 1958–59, PDF-side 167. Nederst i venstre spalte står Poul som kioskejer i Sct. Jørgensgade 33.' },
           { p: 'Rundt om dem lå et helt kvarter af små butikker. Købmand Sørensen boede diagonalt overfor, Adsbøls havde brødudsalg på det ene hjørne, og længere henne solgte fru Andersen blomster. Mælken kom med hestevogn, og når Lena havde sovet hos mormor og morfar, var hun med ude at give hesten et stykke gammelt franskbrød.' },
           { fig: 'story/sct-joergens-gade-1970s.jpg', width: 1600, height: 1215, wide: true, alt: 'Sort-hvidt gadefoto fra Sct. Jørgens Gade i 1970’erne ved krydset Vesterbrogade: til venstre ses KIOSK-skiltet på hjørnehuset, overfor ligger et brød- og isudsalg, i forgrunden til højre skiltet KØBMAND og i baggrunden Kolding By- og Amtssygehus', caption: 'Sct. Jørgens Gade i 1970’erne. På billedet ses bl.a. flere kiosker/købmænd og i baggrunden Kolding By- og Amtssygehus. Ukendt fotograf, Kolding Stadsarkiv.' },
           { fig: 'story/archive/kolding-maelkemand-1968.jpg', width: 1280, height: 826, alt: 'Mælkemand med hestevogn fuld af mælkekasser på en gade i Kolding i 1968', caption: 'Mælkemanden med hestevogn i Kolding i 1968 — præcis sådan kom mælken om morgenen, når Lena var med ude at give hesten et stykke gammelt franskbrød. Kolding Stadsarkiv (B35711).' },
+          { fig: 'story/wave3/1963_64-78-detail.jpg', full: 'story/wave3/1963_64-78.jpg', width: 730, height: 250, alt: 'Sct. Jørgensgades Kiosk, Sct. Jørgensgade 33, telefon 4371', caption: 'Kolding Vejviser 1963–64, PDF-side 78. Ville man ringe til Sct. Jørgensgades Kiosk, skulle man dreje 4371.' },
           { quote: 'Var det en hanhund, hed den Skot og var det en hunhund, hed den Daisy.', by: 'Lena, barnebarn, om mormor og morfars skotskterriere' },
           { p: 'I 1965 åbnede Føtex i Helligkorsgade i S. W. Bruuns gamle tobaksfabrikkers bygninger. Karen holdt længe fast i den friskmalede kaffe hos købmand Sørensen, men til sidst blev prisforskellen for stor. En bærepose fra Føtex ville hun dog aldrig vise sig med på gaden. Købmanden måtte ikke se, at hun havde været ham utro med kaffen.' },
           { fig: 'story/archive/kolding-fotex-1977.jpg', width: 1280, height: 845, alt: 'Føtex i Helligkorsgade i Kolding ved juletid 1977 med kunder og hvide Føtex-bæreposer på fortovet', caption: 'Føtex i Helligkorsgade ved juletid 1977 — med netop den hvide bærepose, som Karen nødig ville gå forbi købmand Sørensen med. Kolding Stadsarkiv (B15592).' },
           { fig: 'story/table.jpg', width: 1200, height: 730, alt: 'Fem voksne ved et kaffebord med tændte lys foran et stort vindue', caption: 'Kaffebord i familiens bog. Heller ikke her står der navne.' },
           { p: 'I 1985, efter næsten tredive år, lukkede de butikken og gik på pension.' }
         ],
-        certainty: 'Historierne er familiens egne. Bogen er ikke enig med sig selv om åbningen: Et sted står der 6. december 1955, et andet sted 1959, og et tredje omkring 1956–1957. Kiosken står i vejviseren allerede i 1958, så 1959 er for sent. Vi har brugt den præcise dato.',
+        certainty: 'Historierne er familiens egne. Bogen er ikke enig med sig selv om åbningen: Et sted står der 6. december 1955, et andet sted 1959, og et tredje omkring 1956–1957. En adresse i vejviseren for 1958–59 kan ikke i sig selv fastslå åbningsdagen.',
         sources: [
           BOOK,
-          text('Kolding Vejviser 1958–1977: Sct. Jørgensgades Kiosk, Poul Andreas Larsen, nr. 33'),
+          web('Kolding Vejviser 1958–59, PDF-side 167 — kioskejer Poul A Larsen', 'https://slaegtsbibliotek.dk/2023/938231.pdf#page=167'),
+          web('Kolding Vejviser 1963–64, PDF-side 78 — Sct. Jørgensgades Kiosk', 'https://slaegtsbibliotek.dk/2024/941522.pdf#page=78'),
           web('Kolding Stadsarkiv — Sct. Jørgens Gade i 1970’erne (ukendt fotograf)', 'https://koldingstadsarkiv.dk/'),
           web('Kolding Stadsarkiv — Føtex i Helligkorsgade 1977 (B15592)', 'https://arkiv.dk/vis/2214872')
         ]
@@ -287,6 +299,7 @@ window.FAMILY_STORY = (() => {
           { p: 'Karen levede næsten tredive år mere. Hun overlevede de fleste af sine veninder, naboer og kunder og alle sine søskende undtagen Bent, drengen fra trappen. Den 13. juli 2018 døde hun, 99 år gammel og mæt af dage. Familien havde hende mistænkt for selv at have valgt tidspunktet:' },
           { quote: 'Hun ville så absolut ikke have hverken besøg eller håndtryk eller lykønskningskort af borgmesteren i Kolding.', by: 'Familiens bog' },
           { p: 'Lis blev tandtekniker. Hun blev gift med Erik Petersen, og de fik Lena. Lis døde den 13. august 2020. Jytte blev gift med Ole Mathiesen, og deres førstefødte er Jan. Sammen med Pia Hørlyk Brogaard satte Jytte, Ole, Lena og Jan sig ned og fortalte, hvad de huskede. Det blev til bogen, som denne historie bygger på.' },
+          { fig: 'story/wave3/1963_64-265-detail.jpg', full: 'story/wave3/1963_64-265.jpg', width: 700, height: 300, alt: 'Jytte Hørlyck Larsen, kioskejer Poul A Larsen og tandtekniker Lis H Larsen', caption: 'Kolding Vejviser 1963–64, PDF-side 265. Under nr. 33 står begge døtre sammen med Poul. Jytte står som medhjælper og Lis som tandtekniker.' },
           { fig: 'story/woman.jpg', width: 1200, height: 900, alt: 'Kvinde med hånden mod kinden, fotograferet udendørs', caption: 'Fra familiens bog, uden navn.' },
           { p: 'Fra Langmose til Sct. Jørgens Gade er der knap tre hundrede år. De fleste undervejs var bønder, daglejere, tjenestefolk og håndværkere, og de efterlod sig ikke meget mere end nogle linjer i en kirkebog. Poul og Karen efterlod sig også en kiosk, et par skotskterriere og en historie om et kys.' }
         ],
@@ -294,7 +307,7 @@ window.FAMILY_STORY = (() => {
         sources: [
           BOOK,
           web('Mindeside for Lis Hørlyk Petersen', 'https://afdoede.dk/minde/200413/lis-hoerlyk-petersen'),
-          web('Kolding Vejviser 1963–64: Lis som tandtekniker', 'https://slaegtsbibliotek.dk/2024/941522.pdf')
+          web('Kolding Vejviser 1963–64, PDF-side 265 — Lis som tandtekniker', 'https://slaegtsbibliotek.dk/2024/941522.pdf#page=265')
         ]
       }
     ],
