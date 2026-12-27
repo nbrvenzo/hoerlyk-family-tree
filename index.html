@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Jytte &amp; Lis — Family Tree (Primary to 1661 · Monograph to 1400)</title>
+  <title>Jytte &amp; Lis — Family Tree</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23111315'/%3E%3Ccircle cx='11' cy='13' r='2.5' fill='%23345EC9'/%3E%3Ccircle cx='16' cy='10' r='2.5' fill='%232E7D4A'/%3E%3Ccircle cx='21' cy='13' r='2.5' fill='%23A82873'/%3E%3Ccircle cx='16' cy='21' r='2.5' fill='%23CE8418'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -50,10 +50,10 @@
         </div>
         <label class="select-wrap" aria-label="Generation depth">
           <select id="fanDepthSelect" class="minimal-select">
-            <option value="15">All (15)</option>
-            <option value="10">10 gen</option>
-            <option value="7">7 gen</option>
-            <option value="5">5 gen</option>
+            <option value="15">15 generations</option>
+            <option value="10">10 generations</option>
+            <option value="7">7 generations</option>
+            <option value="5">5 generations</option>
           </select>
           <svg class="select-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M4.5 6.5 8 10l3.5-3.5" />
@@ -202,29 +202,29 @@
 
         <div id="legendPopover" class="legend-popover" role="region" aria-label="Visual encoding legend" hidden>
           <div class="legend-section">
-            <h3 class="legend-heading">GPS Evidence Confidence</h3>
+            <h3 class="legend-heading">Source strength</h3>
             <ul class="legend-list">
-              <li><span class="line-sample line-solid"></span><span><strong>A · Direct</strong> — Primary church book or census proof</span></li>
-              <li><span class="line-sample line-dashed"></span><span><strong>B · Probable</strong> — Multi-point primary convergence</span></li>
-              <li><span class="line-sample line-dotted"></span><span><strong>C · Published</strong> — Named regional Danish monograph</span></li>
-              <li><span class="line-sample line-gap"></span><span><strong>D · Open / Gap</strong> — Archival gap or under research</span></li>
+              <li><span class="line-sample line-solid"></span><span><strong>Direct</strong> — Primary church book or census</span></li>
+              <li><span class="line-sample line-dashed"></span><span><strong>Probable</strong> — Multiple primary records align</span></li>
+              <li><span class="line-sample line-dotted"></span><span><strong>Published</strong> — Named regional monograph</span></li>
+              <li><span class="line-sample line-gap"></span><span><strong>Open</strong> — Archival gap or unverified</span></li>
             </ul>
           </div>
           <div class="legend-section">
-            <h3 class="legend-heading">Nodes &amp; Pedigree</h3>
+            <h3 class="legend-heading">Marks</h3>
             <ul class="legend-list">
               <li><span class="shape-sample shape-male"></span><span>Male</span></li>
               <li><span class="shape-sample shape-female"></span><span>Female</span></li>
-              <li><span class="shape-sample shape-hatch"></span><span>Under research / monograph bridge</span></li>
+              <li><span class="shape-sample shape-hatch"></span><span>Published monograph or open gap</span></li>
             </ul>
           </div>
           <div class="legend-section">
-            <h3 class="legend-heading">Four Grandparent Lines</h3>
+            <h3 class="legend-heading">Grandparent lines</h3>
             <ul class="legend-list legend-list-compact">
-              <li><span class="branch-dot" style="background: var(--branch-larsen)"></span><span><strong>Paternal grandfather · Larsen</strong> — Funen &amp; Kräcklinge, Sweden</span></li>
-              <li><span class="branch-dot" style="background: var(--branch-schjonnemann)"></span><span><strong>Paternal grandmother · Schjønnemann</strong> — East Jutland (Dalby, Sdr. Bjert, Hejls)</span></li>
-              <li><span class="branch-dot" style="background: var(--branch-horlyk)"></span><span><strong>Maternal grandfather · Hørlyk</strong> — Sønderjylland (primary to 1661; Slægten Ytzen monograph to 1400 with 1410–1520 gap)</span></li>
-              <li><span class="branch-dot" style="background: var(--branch-jensen)"></span><span><strong>Maternal grandmother · Jensen</strong> — West Jutland &amp; Burkal, Tønder Amt</span></li>
+              <li><span class="branch-dot" style="background: var(--branch-larsen)"></span><span><strong>Larsen</strong> — Funen &amp; Kräcklinge, Sweden</span></li>
+              <li><span class="branch-dot" style="background: var(--branch-schjonnemann)"></span><span><strong>Schjønnemann</strong> — Dalby, Sdr. Bjert &amp; Hejls</span></li>
+              <li><span class="branch-dot" style="background: var(--branch-horlyk)"></span><span><strong>Hørlyk</strong> — Sønderjylland (primary to 1661)</span></li>
+              <li><span class="branch-dot" style="background: var(--branch-jensen)"></span><span><strong>Jensen</strong> — West Jutland &amp; Burkal</span></li>
             </ul>
           </div>
         </div>
@@ -263,23 +263,6 @@
         <button type="button" id="closeSearchBtn" class="esc-badge" aria-label="Close search">Esc</button>
       </div>
       <div id="searchResults" class="search-results" role="listbox" aria-label="Matching people and places"></div>
-    </div>
-  </dialog>
-
-  <!-- Primary Parish Scan Lightbox -->
-  <dialog id="scanDialog" class="scan-dialog" aria-label="Primary parish register scan">
-    <div class="scan-dialog-inner">
-      <div class="scan-dialog-bar">
-        <span id="scanDialogCaption" class="scan-dialog-caption"></span>
-        <button type="button" id="closeScanBtn" class="icon-close-btn" aria-label="Close scan viewer">
-          <svg class="icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
-            <path d="M4.5 4.5l9 9M13.5 4.5l-9 9" />
-          </svg>
-        </button>
-      </div>
-      <div class="scan-dialog-frame">
-        <img id="scanDialogImg" alt="" />
-      </div>
     </div>
   </dialog>
 

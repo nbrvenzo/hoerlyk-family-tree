@@ -408,6 +408,880 @@ window.ARCHIVE_DATA = (() => {
     }
   };
 
+  // Verified passage highlights & archival transcriptions for all remaining 61 primary scans
+  const MAPPED_HIGHLIGHTS = {
+    "scans/halk_1660_p7.jpg": {
+        "highlights": [
+            {
+                "label": "19 Feb 1661 — Simon Knudsen & Ingeborg Hansdatter",
+                "x": 76,
+                "y": 71,
+                "w": 20,
+                "h": 8
+            }
+        ],
+        "original": "d. 13. Decembr. Simon Knudsen i Langmos oc Ingeborg Hansdatter | Anno 1661. d. 19. Febr.",
+        "translation": "Betrothed 13 December 1660: Simon Knudsen of Langmose and Ingeborg Hansdatter; married 19 February 1661 in Halk parish."
+    },
+    "scans/halk_1660_p13.jpg": {
+        "highlights": [
+            {
+                "label": "16 Dec 1680 — Ingeborg Simonsdatter baptism",
+                "x": 56,
+                "y": 65,
+                "w": 20,
+                "h": 6
+            }
+        ],
+        "original": "Die 16. Decembr. Simon Knudsens Ingeborg, Int. mat. Dom. 3 post Epiph.",
+        "translation": "On 16 December 1680, Simon Knudsen’s daughter Ingeborg was baptized in Halk; her mother was churched on the 3rd Sunday after Epiphany."
+    },
+    "scans/sondernissum_1684_p13.jpg": {
+        "highlights": [
+            {
+                "label": "7 May 1690 — Christen Pilgaard’s child (faded)",
+                "x": 55,
+                "y": 80,
+                "w": 19,
+                "h": 5
+            }
+        ],
+        "original": "d. 7. Maji [døbt] Christen Piilgaards barn Ved Nafn, Mar[...]",
+        "translation": "On 7 May 1690, Christen Pilgaard’s child was baptized in Sønder Nissum; the faded given name begins with “Mar…” (likely Maren or Margrete)."
+    },
+    "scans/halk_1660_p37.jpg": {
+        "highlights": [
+            {
+                "label": "2 Aug 1703 — Lauritz Hansen & Ingeborg marriage",
+                "x": 75,
+                "y": 41,
+                "w": 21,
+                "h": 6
+            },
+            {
+                "label": "1703 — Betrothal of Lauritz Hansen & Ingeborg",
+                "x": 56,
+                "y": 27,
+                "w": 20,
+                "h": 4
+            }
+        ],
+        "original": "Trolovede: Lauritz Hansen i [Nørballe] … | Viede: Lauritz Hansen i [Nørballe], og Ingeborg Simons datter i Langmos, d. 2 Aug[usti].",
+        "translation": "In 1703 in Halk parish, Lauritz Hansen of Nørballe married Ingeborg Simonsdatter of Langmose on 2 August 1703 following their earlier betrothal on the facing column."
+    },
+    "scans/sstarup_1700_p13.jpg": {
+        "highlights": [
+            {
+                "label": "21 Jun 1707 — Niels Sørensen & Doret marriage",
+                "x": 20,
+                "y": 51,
+                "w": 36,
+                "h": 4
+            },
+            {
+                "label": "24 Feb 1707 — Betrothal of Niels & Doret",
+                "x": 20,
+                "y": 35,
+                "w": 37,
+                "h": 4
+            }
+        ],
+        "original": "Desponsati: Den 24 Febr: Niels Sørensen Lunding og Doret Jørgensdatter ibdm | Copulati: Den 21 Juni Nils Sørensen aff Lunding og doret Jørgensdatter ibdm",
+        "translation": "Betrothed 24 February 1707 and married 21 June 1707 in Sønder Starup: Niels Sørensen of Lunding and Doret Jørgensdatter of the same village."
+    },
+    "scans/sstarup_1700_p14.jpg": {
+        "highlights": [
+            {
+                "label": "24 Jul 1709 — Friedrich Schøler & Boel marriage",
+                "x": 59,
+                "y": 43,
+                "w": 37,
+                "h": 5
+            },
+            {
+                "label": "7 Feb 1709 — Betrothal of Friedrich & Boel",
+                "x": 59,
+                "y": 27,
+                "w": 37,
+                "h": 5
+            }
+        ],
+        "original": "Desponsati (Anno 1709): Den 7 Febr. Friderich Schøler Smed aff Wandling og boel Nilsdatter [Lunding] | Copulati: Den 24 Julius Friderich Skøller Schmed i Wand: og boel Nilsdatter Lunding",
+        "translation": "Betrothed 7 February 1709 and married 24 July 1709 in Sønder Starup: blacksmith Friedrich Schøler of Vandling and Boel Nielsdatter of Lunding."
+    },
+    "scans/sondernissum_1684_p49.jpg": {
+        "highlights": [
+            {
+                "label": "18 Nov 1714 — Erik Hounisen baptism",
+                "x": 56,
+                "y": 72,
+                "w": 19,
+                "h": 5
+            },
+            {
+                "label": "26 Aug 1714 — Houni Eriksen & Maren Pilgaard marriage",
+                "x": 38,
+                "y": 73,
+                "w": 19,
+                "h": 4
+            }
+        ],
+        "original": "Nupt.: d. 26 [Aug.] copul. Houni Ericksen … og Maren Christensdatter Piilgd. | Fød: d. 18 Nov. døbt Houni [Eriksens] barn ved Nafn Erich",
+        "translation": "On 26 August 1714, Houni Eriksen and Maren Christensdatter Pilgaard married in Sønder Nissum; on 18 November 1714, their son Erik was baptized."
+    },
+    "scans/sstarup_1714F_p20.jpg": {
+        "highlights": [
+            {
+                "label": "Feb 1714 — Lucia Maria Schøler baptism",
+                "x": 60,
+                "y": 21,
+                "w": 36,
+                "h": 9
+            }
+        ],
+        "original": "Den 27 [or 17] Dito Filia Lucia Maria, Friderich Schullers i Wand: Madame Probst holt det …",
+        "translation": "In February 1714 in Sønder Starup, Lucia Maria, daughter of Friedrich Schøler in Vandling, was baptized, with Madame Probst holding her at the font."
+    },
+    "scans/sstarup_1700_p22.jpg": {
+        "highlights": [
+            {
+                "label": "23 Jun 1715 — Søren Nielsen Ravn baptism",
+                "x": 21,
+                "y": 33,
+                "w": 36,
+                "h": 9
+            }
+        ],
+        "original": "Den d. 1 post Trinit: Søren, Niels Sørensens i Lunding. Bodel Madses i Lunding førde det, H. Johansen i Lunding holt det. Ellen Jesses i Lunding fadersk., Nis Jørgensen ibdm fader.",
+        "translation": "On the 1st Sunday after Trinity (23 June) 1715 in Sønder Starup, Søren, son of Niels Sørensen of Lunding, was baptized."
+    },
+    "scans/sstarup_1716D_p24.jpg": {
+        "highlights": [
+            {
+                "label": "19 Feb 1716 — Niels Sørensen burial",
+                "x": 21,
+                "y": 72,
+                "w": 28,
+                "h": 4
+            },
+            {
+                "label": "6 Jan 1717 — Nicolaj Schøler baptism",
+                "x": 59,
+                "y": 55,
+                "w": 37,
+                "h": 12
+            }
+        ],
+        "original": "Sepulti 1716: Den d. 19 Dito. Niels Sørensen af Lunding. | Baptizati 1717: Den d. 6 Januarij Filius Nicolaj, Friderich Schüllers i Wand: …",
+        "translation": "On 19 February 1716, Niels Sørensen of Lunding was buried in Sønder Starup. On 6 January 1717, Nicolaj, son of Friedrich Schøler of Vandling, was baptized."
+    },
+    "scans/sstarup_1717V_p25.jpg": {
+        "highlights": [
+            {
+                "label": "29 Jun 1717 — Widow Doret Nielses remarriage",
+                "x": 59,
+                "y": 66,
+                "w": 36,
+                "h": 5
+            },
+            {
+                "label": "4 May 1717 — Betrothal to Knud Pedersen",
+                "x": 59,
+                "y": 53,
+                "w": 37,
+                "h": 5
+            }
+        ],
+        "original": "Desponsati 1717: Den 4de Maij: Knud Pederßen i Lunding og Doret Nielßes ibid. | Copulati 1717: Den 29 Dito [Junij] Knud Pederßen i Lunding og Doret Nielßes ibid",
+        "translation": "Betrothed 4 May 1717 and married 29 June 1717 in Sønder Starup: Knud Pedersen and widow Doret Nielses of Lunding."
+    },
+    "scans/halk_1660_p46.jpg": {
+        "highlights": [
+            {
+                "label": "Oct 1720 — Berthe Lauritsdatter baptism",
+                "x": 19,
+                "y": 78,
+                "w": 20,
+                "h": 6
+            }
+        ],
+        "original": "Berthe, Lauris Hans. fil: i Nørballe, Dorthe […], Jens Nissen […], Kirsten Jørgensdatter i […] d. 18 8ber",
+        "translation": "Baptism in Halk of Berthe, daughter of Lauritz Hansen in Nørballe (born 18 Oct, baptized Oct 1720), with godparents Dorthe, Jens Nissen, and Kirsten Jørgensdatter."
+    },
+    "scans/osby_1690F_p99.jpg": {
+        "highlights": [
+            {
+                "label": "18 Sep 1720 — Hans Falsen’s son in Råd",
+                "x": 39,
+                "y": 82,
+                "w": 19,
+                "h": 13
+            }
+        ],
+        "original": "d. 18 Septembr blef døbt Hans Falsens Søn i Rade […] bar det […] holt det […] var Faddere.",
+        "translation": "On 18 September 1720 in Øsby, Hans Falsen’s son in Råd was baptized; the infant’s given name is faded on the folio, confirmed as Lauritz by his father’s 1771 obituary."
+    },
+    "scans/ulfborg_1708F_p8.jpg": {
+        "highlights": [
+            {
+                "label": "1722 — Torn corner ([…]ch i Ugelkier daughter)",
+                "x": 77,
+                "y": 61,
+                "w": 19,
+                "h": 5
+            }
+        ],
+        "original": "[…]ch i Ugelkier Datter Døbt / […] bar hende Christen […] Kone",
+        "translation": "Under 1722, a torn corner records the baptism of a daughter of “[…]ch in Ugelkier” (Ulfkær), carried by Christen’s wife; the date and child’s given name are lost where the page tore."
+    },
+    "scans/sbjert_1699_p21.jpg": {
+        "highlights": [
+            {
+                "label": "26 Dec 1744 — Jens Andreassen baptism",
+                "x": 33,
+                "y": 40,
+                "w": 22,
+                "h": 6
+            }
+        ],
+        "original": "d: 26 Decb Anders Jenss: B: Jens af Skartved / Moderen er Mette Jensd: Fadderne er Jens […] og Hans […] af Skartved",
+        "translation": "On 26 December 1744 in Sønder Bjert, Anders Jensen of Skartved and mother Mette Jensdatter had their son Jens baptized."
+    },
+    "scans/osby_1727V_p106.jpg": {
+        "highlights": [
+            {
+                "label": "5 May 1744 — Lauritz Fallsen & Birthe marriage",
+                "x": 17,
+                "y": 41,
+                "w": 35,
+                "h": 3
+            }
+        ],
+        "original": "d: 5 Maij cop. Lauritz Hansen Falsen i Raad og Birthe Laurisdatter af Nørballe.",
+        "translation": "Married on 5 May 1744 in Øsby: Lauritz Hansen Fallsen of Råd and Birthe Lauritzdatter of Nørballe (Halk)."
+    },
+    "scans/sbjert_1699V_p56.jpg": {
+        "highlights": [
+            {
+                "label": "6 Aug 1744 — Anders & Mette marriage (#4)",
+                "x": 57,
+                "y": 29,
+                "w": 25,
+                "h": 5
+            }
+        ],
+        "original": "4. d: 6 Aug: Anders Jenss: og Mette Jensd: af Skartved har Hr. Amtmands Paßen af Dato d: 31 Julij 1744 No 44",
+        "translation": "Entry #4, 6 August 1744: Anders Jensen and Mette Jensdatter of Skartved married in Sønder Bjert under the County Governor’s permit dated 31 July 1744 (No. 44)."
+    },
+    "scans/ulfborg_1708F_p27.jpg": {
+        "highlights": [
+            {
+                "label": "4 Jul 1750 — Mette Kirstine baptism (Ulfkær)",
+                "x": 18,
+                "y": 20,
+                "w": 38,
+                "h": 10
+            }
+        ],
+        "original": "d: 4 Julii hafde Anders Jensen Ugelkier 1 Datter til Daab, kaldet Mette Kirstine. baaren af Mormoderen. Fadder Henrich Uglkier, Mads Smed og Hustru …",
+        "translation": "On 4 July 1750 in Ulfborg, Anders Jensen of Ulfkær had his daughter Mette Kirstine baptized, carried by her unnamed maternal grandmother (“Mormoderen”) with grandfather Henrich Uglkier as godfather."
+    },
+    "scans/sstarup_1700_p64.jpg": {
+        "highlights": [
+            {
+                "label": "9 Oct 1751 — Elder brother Nis baptism (Brorsbøl)",
+                "x": 58,
+                "y": 25,
+                "w": 20,
+                "h": 15
+            }
+        ],
+        "original": "d: 9 Octob: Filius Nis / Patr: Niß Jørgensen i Brorsb: / Matr: Trine Kierstine Nißes / Fad: 1. Peder Hansen i Brorsbøl, 2. Jens Nißen ibidem …",
+        "translation": "On 9 October 1751 in Sønder Starup, a son Nis was baptized to Nis Jørgensen and Trine Kirstine of Brorsbøl — an elder brother who died young before our Nis Nissen’s birth on 8 March 1766."
+    },
+    "scans/torring_1665V_p42.jpg": {
+        "highlights": [
+            {
+                "label": "1 Apr 1751 — Betrothal of Christen & Kirsten",
+                "x": 57,
+                "y": 71,
+                "w": 29,
+                "h": 6
+            },
+            {
+                "label": "27 Mar 1751 — Bondsmen’s guarantee at Tørring rectory",
+                "x": 57,
+                "y": 27,
+                "w": 31,
+                "h": 20
+            }
+        ],
+        "original": "Vi tvende underskrefne er Forløftings Mænd … imellem Christen Pedersen Nørgaard og Kirsten Nielsdatter afgangne Peder Weijes efterleverske … Tørring Præstegaard d: 27 Martii 1751 … | d: 1 April bleve Christen Pedersen Nørgaard og Kirsten Nielsdatter … trolovede",
+        "translation": "On 27 March 1751 at Tørring rectory, bondsmen Jens Pedersen Nørgaard and Frans Jacobsen guaranteed the marriage of Christen Pedersen Nørgaard and Kirsten Nielsdatter, widow of Peder Weije; the couple was betrothed on 1 April 1751."
+    },
+    "scans/torring_1665F_p65.jpg": {
+        "highlights": [
+            {
+                "label": "19 Mar 1752 — Peder Weje baptism",
+                "x": 19,
+                "y": 66,
+                "w": 38,
+                "h": 12
+            }
+        ],
+        "original": "Per Weje | d. 19 Martii blev Christen Pedersen Kallesøes og Chirsten Nielsdatters Søn udi Tørring Kirke døbt og kaldet Peder Weje. Bærmoderen var min egen Hustrue Elisabeth Maria Elling …",
+        "translation": "On 19 March 1752 in Tørring Church, the son of Christen Pedersen Kallesøe and Kirsten Nielsdatter was baptized Peder Weje (named after his mother’s late first husband), carried by the pastor’s wife Elisabeth Maria Elling."
+    },
+    "scans/sbjert_1699_p31.jpg": {
+        "highlights": [
+            {
+                "label": "19 Oct 1755 — Hans Hansen baptism (Skartved)",
+                "x": 32,
+                "y": 78,
+                "w": 25,
+                "h": 7
+            }
+        ],
+        "original": "23. Dom. 21 p. Trin. Hans Pedersens Søn af Schartved, nom: Hans, Moderens Navn Anna Kristophers Datter, Faddere: Thomas Nissen og Hans … ibd.",
+        "translation": "Entry #23, 21st Sunday after Trinity (19 October) 1755 in Sønder Bjert: Hans, son of Hans Pedersen and Anna Kristophersdatter of Skartved."
+    },
+    "scans/fjaltring_1730F_p20.jpg": {
+        "highlights": [
+            {
+                "label": "16 Oct 1757 — Anne Marie Herping baptism",
+                "x": 61,
+                "y": 27,
+                "w": 35,
+                "h": 12
+            }
+        ],
+        "original": "d. 16 Octbr blev Simon Herpings liden Daatter baaret til Daaben i Fialtring-Kirke af Peder Møltrups Hustrue Karen Jensdaatter i Herpinggaard, og blev kaldet Anne Marie. Faddere: Peder Møltrup, Simon Damsgaard, Jens Herping, Anne og Karen Herping.",
+        "translation": "On 16 October 1757 in Fjaltring Church, Simon Herping’s young daughter Anne Marie was carried to the font by Karen Jensdatter of Herpinggård, with Herping and Damsgaard relatives as godparents."
+    },
+    "scans/sstarup_1758D_p72.jpg": {
+        "highlights": [
+            {
+                "label": "18 Apr 1758 — Widow Doret Knuds burial (age 81)",
+                "x": 57,
+                "y": 76,
+                "w": 20,
+                "h": 7
+            }
+        ],
+        "original": "d. 18 April en Enke. 81 Aar / Doret Knuds i Lunding",
+        "translation": "Buried 18 April 1758 in Sønder Starup: widow Doret Knuds of Lunding, aged 81 years (born ca. 1677)."
+    },
+    "scans/hejls_1739_p23.jpg": {
+        "highlights": [
+            {
+                "label": "4 Jun 1759 — Catharina baptism (Claus Hansen & Mette)",
+                "x": 27,
+                "y": 20,
+                "w": 29,
+                "h": 4
+            },
+            {
+                "label": "4 Mar 1759 — Jochum burial (Claus Hartvig’s son)",
+                "x": 57,
+                "y": 26,
+                "w": 19,
+                "h": 5
+            }
+        ],
+        "original": "Baptizati (1759): 4 Jun. Catharina | Claus Hansen og Mette Clauses | Peder Bygger, Hans Hanses Hustrue og Per Hansen. || Defuncti (1759): 4 Mart. Claus Hartvigs ældste Søn, navne Jochum, ætis 2 Aar og 3 Uger.",
+        "translation": "Left page: baptism on 4 June 1759 of Catharina to “Claus Hansen og Mette Clauses”. Right page: burial three months earlier on 4 March 1759 of “Claus Hartvig’s eldest son Jochum”, aged 2 years and 3 weeks."
+    },
+    "scans/fjaltring_1730D_p41.jpg": {
+        "highlights": [
+            {
+                "label": "12 Jun 1761 — Maren Christensdatter Damsgaard burial",
+                "x": 21,
+                "y": 72,
+                "w": 34,
+                "h": 8
+            }
+        ],
+        "original": "d. 12 Junii blev Maren Christensdaatter Damsgaard jordet i Fialtring-Kirkegaard, som døde d. 5 ditto 38 Aar 8 Maaneder 2 Uger og 4 Dage gammel.",
+        "translation": "Buried 12 June 1761 in Fjaltring churchyard: Maren Christensdatter Damsgaard, who died on 5 June aged 38 years, 8 months, 2 weeks, and 4 days."
+    },
+    "scans/fjaltring_1730D_p43.jpg": {
+        "highlights": [
+            {
+                "label": "30 Jun 1767 — Simon Herping burial (d. 23 Jun)",
+                "x": 61,
+                "y": 37,
+                "w": 35,
+                "h": 7
+            },
+            {
+                "label": "17 Jul 1767 — 2nd wife Anna Catharina Poulsdatter burial",
+                "x": 61,
+                "y": 49,
+                "w": 35,
+                "h": 8
+            }
+        ],
+        "original": "d. 30de Junii blev Simon Herping jordet i Fialtring Kirkegaard som døde d. 23 ditto 45 Aar og 7 Maaneder gammel. || d. 17de Julii blev Sl. Simon Herpings Hustrue Anna Catharina Poulsdaatter jordet udi Fialt. Kirkegaard, som døde d. 11te ditto 44 Aar og 6 Maaneder gammel.",
+        "translation": "Simon Herping died 23 June 1767 (buried 30 June) aged 45 years and 7 months. Just eighteen days later his second wife, Anna Catharina Poulsdatter, died on 11 July (buried 17 July) aged 44 years and 6 months."
+    },
+    "scans/osby_1764D_p9.jpg": {
+        "highlights": [
+            {
+                "label": "19 Oct 1771 — Hans Nissen Fallesen burial (age 90)",
+                "x": 58,
+                "y": 24,
+                "w": 36,
+                "h": 8
+            }
+        ],
+        "original": "26. | [October] 19. | 25. | Hans Nissen Fallesen en Aftægts Mand af Raad, efterlader sig … havde alder 90 Aar 1 Maaned, og nogle Uger.",
+        "translation": "Entry #26, died 19 October and buried 25 October 1771 in Øsby: retired farmer Hans Nissen Fallesen of Råd, aged 90 years and 1 month, naming sons Lauritz (on the farm), Nis, and Fall."
+    },
+    "scans/dalby_1762V_p86.jpg": {
+        "highlights": [
+            {
+                "label": "30 Oct 1772 — Jens Andresen & Sophia marriage",
+                "x": 22,
+                "y": 43,
+                "w": 38,
+                "h": 7
+            }
+        ],
+        "original": "Oct. 30. | 2. | Jens Andresen tjenestekarl i Bierte Sogn, Andreas Jensen Huusmands ægte Søn, med Anna Sophia Lauritz … Datter i Tved. vidi P. Fedders.",
+        "translation": "Entry #2, 30 October 1772 in Dalby: farmhand Jens Andresen of Sønder Bjert, legitimate son of smallholder Andreas Jensen, married Sophia Lauritzdatter of Tved."
+    },
+    "scans/dalby_1762F_p11.jpg": {
+        "highlights": [
+            {
+                "label": "17 Jul 1773 — Lauritz Jensen baptism (NB correction)",
+                "x": 59,
+                "y": 36,
+                "w": 31,
+                "h": 8
+            }
+        ],
+        "original": "5. | [Julii.] 17. | 22. | Lauritz Jensen, [Andres struck out, NB. above] Jensen Gaardmand og Sophia Dorothea Lauritz Datters ægte Søn, Fadderne: Jesper Lauritsen, Tulle Erichsen og Catharina Peders.",
+        "translation": "Entry #5, born 17 July and baptized 22 July 1773 in Dalby: Lauritz Jensen, legitimate son of farmer Jens Andreassen (carrying a struck-out “NB” slip) and Sophia Dorothea Lauritzdatter."
+    },
+    "scans/dalby_1762D_p124.jpg": {
+        "highlights": [
+            {
+                "label": "15 Jan 1791 — Lauritz Jespersen death (age 72/73)",
+                "x": 21,
+                "y": 71,
+                "w": 35,
+                "h": 15
+            }
+        ],
+        "original": "2 | Jan. 15 / 20. Lauritz Jespersen Enkemand har været 2de Gange Gift først med Karen Hans Datter … gift med Jens Andreassen Gaardmand i Tved. anden gang med Maren Hans Datter af Wonsild … han døde i sit 73 Aar.",
+        "translation": "Widower Lauritz Jespersen died 15 January 1791 (buried 20 Jan) in his 73rd year, naming first wife Karen Hansdatter and their daughter married to farmer Jens Andreassen in Tved."
+    },
+    "scans/dalby_1762D_p127.jpg": {
+        "highlights": [
+            {
+                "label": "3 Jan 1795 — Sophia Dorothea death (age 49y 9m)",
+                "x": 57,
+                "y": 35,
+                "w": 38,
+                "h": 11
+            }
+        ],
+        "original": "2 | Janr. 3 / 8. Sophia Jenses en Datter af Afdøde Gaardmand Lauritz Jespersen og Karen Hansdatter i Tved. var Gift med … Enkemanden Jens Andreassen og efterlader ham og 6 Børn navnli: Lauritz, Andreas, Maria Catharina, Mette, Karen og Marta. hun blev 49 Aar og 9 Maaneder Gamel.",
+        "translation": "Sophia Dorothea, daughter of the late farmer Lauritz Jespersen and Karen Hansdatter in Tved, died 3 January 1795 aged 49 years and 9 months, survived by widower Jens Andreassen and six children including Lauritz."
+    },
+    "scans/osby_1764D_p36.jpg": {
+        "highlights": [
+            {
+                "label": "2 Apr 1796 — Birthe Lauritzdatter obituary",
+                "x": 22,
+                "y": 34,
+                "w": 35,
+                "h": 21
+            }
+        ],
+        "original": "13. | [Aprilis] 2. / 8. Berthe Lauritzes af Raad efterlader sig 3 Børn Hans, som er gift i Hajstrup med Karen Christens Datter af Aarøe … Lauritz paa Gaarden … Kirsten gift med Christian Nielsen, Hammelef … den afdødes Alder 76 Aar mindre 5 Maaneder og 16 Dage.",
+        "translation": "Birthe Lauritzdatter of Råd died 2 April 1796 (buried 8 Apr) aged 75 years and 6 months, leaving sons Hans and Lauritz and daughter Kirsten married to Christian Nielsen in Hammelev."
+    },
+    "scans/dalby_1762D_p128.jpg": {
+        "highlights": [
+            {
+                "label": "7 May 1797 — Jens Andreassen death (age 52y 5m)",
+                "x": 59,
+                "y": 69,
+                "w": 36,
+                "h": 7
+            }
+        ],
+        "original": "5 | [May] 7 / 12. Jens Andreassen Enkemand i Tved. efterlader 6 Børn, Lauritz, Maria Catharina, Mette Maria, Andreas, Karen og Marta. han blev 52 Aar 5 Maaneder og 18 Dage Gamel.",
+        "translation": "Widower Jens Andreassen of Tved died 7 May 1797 (buried 12 May) aged 52 years, 5 months, and 18 days, survived by his six children led by Lauritz."
+    },
+    "scans/dalby_1762V_p93.jpg": {
+        "highlights": [
+            {
+                "label": "29 May 1802 — Lauritz Jensen & Mette Hartwig marriage",
+                "x": 57,
+                "y": 30,
+                "w": 37,
+                "h": 6
+            }
+        ],
+        "original": "2. | Majus 29 | Lauritz Jensen Enkemand i Tved Dalbye Sogn med Pigen Mette, Hans Hansen Sognefoged og Cathrine Clausdatters Datter ibid.",
+        "translation": "Entry #2, 29 May 1802 in Dalby: widower Lauritz Jensen of Tved married Mette, daughter of parish bailiff (Sognefoged) Hans Hansen and Catharina Clausdatter of Tved."
+    },
+    "scans/osby_1764D_p48.jpg": {
+        "highlights": [
+            {
+                "label": "9 Mar 1806 — Lauritz Hansen Fallsen obituary",
+                "x": 58,
+                "y": 14,
+                "w": 38,
+                "h": 25
+            }
+        ],
+        "original": "7. | [Martius] 9. / 15. Lauritz Hansen Fallsen af Raad Sandemand efterlader 3 Børn … Kirsten gift med Christian Nielsen i Hammelef har 3 Børn Niels, Lauritz og Birthe Marie ugifte, den afdødes Alder 85 Aar og 5 Maaneder.",
+        "translation": "Sandemand Lauritz Hansen Fallsen of Råd died 9 March 1806 aged 85 years and 5 months, naming daughter Kirsten in Hammelev and her three unmarried children including young grandson Lauritz Hørlyk."
+    },
+    "scans/kolstrup_1808F_lars.jpg": {
+        "highlights": [
+            {
+                "label": "20 Nov 1808 — Lars Povelsen baptism (Povel Hansen)",
+                "x": 57,
+                "y": 43,
+                "w": 41,
+                "h": 15
+            }
+        ],
+        "original": "den 20de Novemb dom: 23 p Trin: Døbt Povel Hansens [above struck-out Larsens] og Maria Larsdatters Søn Lars af Kiølstrup. baaren af Frøkken Elseboe paa Ulricksholm.",
+        "translation": "On 20 November 1808 in Kølstrup, Lars, son of Povel Hansen (corrected above struck-out “Larsens”) and Maria Larsdatter, was baptized, carried at the font by Frøkken Elseboe of Ulriksholm manor."
+    },
+    "scans/dalby_1762F_p45.jpg": {
+        "highlights": [
+            {
+                "label": "15 Nov 1811 — Peder Lauritzen Skiønnemand baptism",
+                "x": 20,
+                "y": 24,
+                "w": 37,
+                "h": 10
+            }
+        ],
+        "original": "9. | Nov: 15. / 16. | Peder Lauritzen Skiønnemand, Lauritz Jensen Gaardmand og Mette Hans Datters ægte Søn i Tved.",
+        "translation": "Entry #9, born 15 November and baptized 16 November 1811 in Dalby: Peder Lauritzen Skiønnemand, legitimate son of farmer Lauritz Jensen and Mette Hansdatter in Tved."
+    },
+    "scans/burkal_1826F_p2.jpg": {
+        "highlights": [
+            {
+                "label": "7 May 1826 — Lorenz Peter Petersen baptism (#25)",
+                "x": 59,
+                "y": 78,
+                "w": 36,
+                "h": 12
+            }
+        ],
+        "original": "25. | d. 7t May / eodem | Lorenz Peter Petersen, des Landinsten, Andreas Christian Petersen in Jündewadt, u. s. Fr. Anna Catharina … ehel. Sohn.",
+        "translation": "Entry #25, born and baptized 7 May 1826 in Burkal: Lorenz Peter Petersen, legitimate son of rural cottager Andreas Christian Petersen and wife Anna Catharina in Jyndevad."
+    },
+    "scans/burkal_1826D_p102.jpg": {
+        "highlights": [
+            {
+                "label": "14 Apr 1852 — Andreas Christian Petersen obituary",
+                "x": 57,
+                "y": 30,
+                "w": 38,
+                "h": 11
+            }
+        ],
+        "original": "7. | April 14. / 18. | Indsidder Andreas Christian Petersen, i Jyndevad … gift med efterlevende Ane Cathrine … 5 levende Børn nemlg: 1. Hans Christian 35 Aar, … 3. Caroline 29, 4. Lorents Peter 26, 5. Andreas Peter 21 Aar. Alder 65 Aar 3 M. 14 Dage.",
+        "translation": "Cottager Andreas Christian Petersen of Jyndevad died 14 April 1852 aged 65 years, 3 months, and 14 days, survived by wife Ane Cathrine and five children including 26-year-old Lorents Peter."
+    },
+    "scans/ulfborg_1839V_p9.jpg": {
+        "highlights": [
+            {
+                "label": "25 Oct 1853 — Lorentz Peter & Mariane marriage (#7)",
+                "x": 17,
+                "y": 62,
+                "w": 34,
+                "h": 17
+            }
+        ],
+        "original": "7. Ungkarl Lorentz Peter Pedersen af Burkal Sogn 27 Aar … | Pigen Mariane Christensdatter … 34 Aar … | 25 Octb | I Kirken efter foregaaende Tillysning",
+        "translation": "Marriage entry #7, 25 October 1853 in Ulfborg: bachelor Lorentz Peter Pedersen of Burkal Parish, age 27, married Mariane Christensdatter, age 34."
+    },
+    "scans/vandborg_1856_christen.jpg": {
+        "highlights": [
+            {
+                "label": "15 Dec 1856 — Twins Christen & Niels (#7–8)",
+                "x": 18,
+                "y": 36,
+                "w": 78,
+                "h": 21
+            },
+            {
+                "label": "Margin note on twin Niels — “Død i Novb. 1858.”",
+                "x": 83,
+                "y": 51,
+                "w": 12,
+                "h": 4
+            }
+        ],
+        "original": "Tvillinger | 7. Decembr 15de | Christen Jensen | Hjemmedøbt 15de Decbr, Daaben publiceret i Kirken d. 5te April Palmesøndag 1857 | Gmd Jens Pedersen Nerup og Hustru Ane Marie Simonsdatter i Guldberg | 8. Niels Jensen | Død i Novb. 1858.",
+        "translation": "Twin entries #7–8 (15 Dec 1856) at Guldberg farm in Vandborg: Christen and Niels, sons of farmer Jens Pedersen Nerup and Ane Marie Simonsdatter. The remarks column adds that twin Niels died in November 1858."
+    },
+    "scans/kolstrup_1864F_p6.jpg": {
+        "highlights": [
+            {
+                "label": "4 Jan 1866 — Povl Larsen birth (#1, Ladby)",
+                "x": 20,
+                "y": 40,
+                "w": 70,
+                "h": 8
+            }
+        ],
+        "original": "1866. 1 | d. 4 Jan | Povl Larsen, Ladby | d. 19 Jan i Kirken | Ugift Pige Mette Katrine Larsen 26 Aar, og udlagt Barnefader Jens Nielsen … i Ladby",
+        "translation": "Entry #1 of 1866, born 4 January and baptized 19 January in Kølstrup: Povl Larsen of Ladby, son of unmarried Mette Katrine Larsen (age 26) and alleged father Jens Nielsen."
+    },
+    "scans/burkal_1863D_p15.jpg": {
+        "highlights": [
+            {
+                "label": "3 May 1868 — Anna Catharina Klingenberg obituary (#13)",
+                "x": 16,
+                "y": 57,
+                "w": 38,
+                "h": 10
+            }
+        ],
+        "original": "13. | Mai 3. | 7. | Enken Anna Catharina Petersen, født Klingenberg i Jyndevad … efterlader 4 Børn: 1. Hans Christian i Jyndevad, 2. Cathrine Maria i Stade, 3. Lorenz Peter i Ulborg, 4. Andreas i Jyndevad. Alder 76 Aar.",
+        "translation": "Death entry #13, 3 May 1868 in Burkal: widow Anna Catharina Petersen, née Klingenberg, aged 76, survived by four children including “3. Lorenz Peter i Ulborg” (Ulfborg)."
+    },
+    "scans/aastrup_1871V_p151.jpg": {
+        "highlights": [
+            {
+                "label": "24 Oct 1891 — Paul & Mathilde wedding + Swedish certificate",
+                "x": 57,
+                "y": 51,
+                "w": 39,
+                "h": 41
+            }
+        ],
+        "original": "4. | 24 Octbr 91. | Kudsk Paul Larsen i Ladegaard I … f. den 4 Januar 1866 … med: Mathilde Gustavsdatter i Ladegaard I … i Kräcklinge, f. d. 13 Juni 1863 … | Brudens Daabs- og Konfirmationsattest af Pastor K. T. Lindström i Kräcklinge, Örebro Län i Sverig af 23 Septbr 1891.",
+        "translation": "Marriage #4, 24 October 1891 in Åstrup: coachman Paul Larsen (b. 4 Jan 1866, Ladby) married Mathilde Gustavsdatter (b. 13 Jun 1863, Kräcklinge), with her baptism and confirmation certificate signed by Pastor K. T. Lindström in Örebro län, Sweden, on 23 September 1891."
+    },
+    "scans/kolstrup_1895D_lars.jpg": {
+        "highlights": [
+            {
+                "label": "21 Apr 1895 — Lars Povlsen death (b. 20 Nov 1808)",
+                "x": 17,
+                "y": 73,
+                "w": 72,
+                "h": 10
+            }
+        ],
+        "original": "3 | 1895 d: 21 April i Ladby, Kølstrup S. Bjerge H. | Kølstrup Kirkegaard … 27 April. | Lars Povlsen | Aftægtshusmand i Ladby, f. i Kølstrup 20 Novbr. 1808. | 86 Aar",
+        "translation": "Death entry #3, 21 April 1895 in Ladby, Kølstrup: retired smallholder Lars Povlsen, aged 86, explicitly stated as “born in Kølstrup 20 November 1808”."
+    },
+    "scans/fjaltring_1892D_p131.jpg": {
+        "highlights": [
+            {
+                "label": "6 May 1896 — Lorentz Peter Pedersen death (#5)",
+                "x": 16,
+                "y": 63,
+                "w": 81,
+                "h": 14
+            }
+        ],
+        "original": "5. | 6 Maj 1896, Fjaltring Sogn, Vandfuld Herred. | Fjaltring Kirkegaard … 11 Maj 1896. | Lorentz Peter Pedersen. | Tømrer, Enkemand efter Mariane Ulfkjær Christensen, Fjaltring. | 72 Aar.",
+        "translation": "Death entry #5, 6 May 1896 in Fjaltring: carpenter Lorentz Peter Pedersen, widower of Mariane Ulfkjær Christensen, recorded at age 72."
+    },
+    "scans/ft1911_ose_guldberg.jpg": {
+        "highlights": [
+            {
+                "label": "Household #13 — Mason Kristen Jensen & family in Øse",
+                "x": 16,
+                "y": 72,
+                "w": 56,
+                "h": 18
+            }
+        ],
+        "original": "M 2b | 13 | Kristen Jensen | M | 15/12 1856 | g | Vandborg | Husmand og Murer || Marie K. Jensen | K | 22/11 1856 | Sønder Nissum || Pathre K. Jensen | 13/3 1892 | Fanø || Marie K. Jensen | 3/6 1890 | Dybe || Jens N. Jensen | 8/8 1896 | Esbjerg || Valdemar Jensen | 25/5 1898 | Esbjerg",
+        "translation": "1911 Øse census household #13: mason Kristen Jensen (born 15 Dec 1856 in Vandborg) and wife Marie K. Jensen (22 Nov 1856) with children Petrea (“Pathre”, Fanø), Marie K. (Jensine Marie, Dybe), Jens Nejrup (Esbjerg), and Valdemar (Esbjerg)."
+    },
+    "scans/ft1916_oedis_paul.jpg": {
+        "highlights": [
+            {
+                "label": "Household #40 — Poul & Mathilde Larsen in Ødis",
+                "x": 14,
+                "y": 43,
+                "w": 84,
+                "h": 7
+            }
+        ],
+        "original": "Matr 58 | 40 | Poul Larsen | M | 4/1 1866 | g | Husfader | Landbrug | 950 | 4000 || Mathilde Larsen | K | 13/6 1863 | g | Husmoder",
+        "translation": "1916 Ødis census household #40 (Matr. 58): farmer Poul Larsen (born 4 Jan 1866, income 950 kr, wealth 4,000 kr) and wife Mathilde Larsen (born 13 Jun 1863), with daughter at home."
+    },
+    "scans/sn_1917_aage.jpg": {
+        "highlights": [
+            {
+                "label": "10 Jan 1917 — Aage Hørlyk birth (#6, Aagade 2)",
+                "x": 15,
+                "y": 85,
+                "w": 72,
+                "h": 10
+            }
+        ],
+        "original": "6. | 10 Januar. | Kolding. Aagade 2. | Aage Hørlyk. | Murer Laurits Hørlyk og Hustru Jensine Marie Jensen, 27 Aar. Viede i Øse Kirke 8 Maj 1914. | 1917 25 Februar | Forældrene. Murer Kristian Jensen af Øse.",
+        "translation": "Birth entry #6, 10 January 1917 at Aagade 2, Kolding: Aage Hørlyk, son of mason Laurits Hørlyk and Jensine Marie Jensen (age 27, wed in Øse 8 May 1914), with maternal grandfather “Murer Kristian Jensen af Øse” as godfather."
+    },
+    "scans/sn_1914F_p132.jpg": {
+        "highlights": [
+            {
+                "label": "14 Oct 1917 — Poul Andreas Larsen birth (#151)",
+                "x": 15,
+                "y": 28,
+                "w": 73,
+                "h": 12
+            }
+        ],
+        "original": "151. | 1917, 14 Oktbr. | Kolding Slotssognet, Dyrehavegaardsvej 33. | Poul Andreas Larsen. | Kusk Carl Gustav Larsen og Hustru Anna Johanne Schønnemann. 26 Aar. Viede i Bramdrup 2 Nvbr. 1916. | 1917. 11 Nvbr. | Moderen. Landmand Poul Larsen og Hustru af Ødis. Købmand Kristian Schønnemann af Vonsild.",
+        "translation": "Birth #151, 14 October 1917 at Dyrehavegårdsvej 33, Kolding: Poul Andreas Larsen, son of coachman Carl Gustav Larsen and Anna Johanne Schønnemann (wed in Bramdrup 2 Nov 1916), with Ødis grandparents and merchant Kristian Schønnemann as godparents."
+    },
+    "scans/sn_1914F_girls_p187.jpg": {
+        "highlights": [
+            {
+                "label": "12 May 1919 — Karen Marie Hørlyk birth (#61)",
+                "x": 15,
+                "y": 39,
+                "w": 73,
+                "h": 12
+            }
+        ],
+        "original": "61. | 1919. 12 Maj. | Kolding. Aagade 3. | Karen Marie Hørlyk. | Murersvend Laurids Hørlyk og Hustru Jensine Marie Jensen. 29 Aar. Viede i Øse 8 Maj 1914. | 1919. 29 Juni. | Forældrene; Murer Kristian Jensen af Agtrup.",
+        "translation": "Birth #61, 12 May 1919 at Aagade 3, Kolding: Karen Marie Hørlyk, daughter of journeyman mason Laurids Hørlyk and Jensine Marie Jensen (age 29), baptized 29 June with mason Kristian Jensen of Agtrup as godfather."
+    },
+    "scans/ft1921_langelinie_carl.jpg": {
+        "highlights": [
+            {
+                "label": "Carl Gustav Larsen, son Poul & Anne Marie Fredslund",
+                "x": 16,
+                "y": 43,
+                "w": 82,
+                "h": 8
+            }
+        ],
+        "original": "1 | Carl Larsen | M | 14/9 1891 | E | Aastrup, Slesvig | Arbejdsmand — 2 | Poul Larsen | M | 14/10 1917 | Kolding | Søn — 3 | Anne Marie Fredslund | K | 16/10 1894 | Maltbæk | Husbestyrerinde",
+        "translation": "1921 Kolding census (Langelinie): widower Carl Larsen (b. 14 Sep 1891, Åstrup) with 3-year-old son Poul Larsen and housekeeper Anne Marie Fredslund, seven months before their September 1921 marriage."
+    },
+    "scans/ft1921_oedis_paul.jpg": {
+        "highlights": [
+            {
+                "label": "Family #15 — Poul, Mathilde & Anna Larsen in Ødis",
+                "x": 16,
+                "y": 62,
+                "w": 83,
+                "h": 8
+            }
+        ],
+        "original": "58 | 15 | Poul Larsen | M | 4/1 1866 | G | 1912 | Husfader | Husmand — Mathilde Larsen | K | 13/6 1863 | G | Husmoder — Anna Larsen | K | U | Datter",
+        "translation": "1921 Ødis census (Family #15): smallholder Poul Larsen (b. 4 Jan 1866), wife Mathilde Larsen (b. 13 Jun 1863), and unmarried daughter Anna Larsen (b. 19 Sep 1898)."
+    },
+    "scans/ft1921_aagade3.jpg": {
+        "highlights": [
+            {
+                "label": "2. Sal — Lauritz, Marie, Erna, Aage & Karen Hørlyk",
+                "x": 15,
+                "y": 40,
+                "w": 83,
+                "h": 11
+            },
+            {
+                "label": "Stuen — Aunt Augusta Hørlyk (shopkeeper)",
+                "x": 15,
+                "y": 30,
+                "w": 83,
+                "h": 4
+            }
+        ],
+        "original": "Stuen | Augusta Hørlyk | K | 16 Januar [1888/89] | U | Jernhyt | Detailhandlerske — 2 Sal | Lauritz Hørlyk | M | 13/2 1880 | Hammelev Sogn | 1906 | Murersv.; Marie Hørlyk | 3/6 1889 | Dybe; Erna (1914); Aage (1917); Karen Hørlyk | 12/5 1919 | Kolding",
+        "translation": "1921 Kolding census for Ågade 3: Aunt Augusta Hørlyk runs a shop on the ground floor while Lauritz, Marie, Erna, Aage, and little Karen live upstairs on the second floor."
+    },
+    "scans/sn_1923_laurits.jpg": {
+        "highlights": [
+            {
+                "label": "30 May 1923 — Laurits Larsen birth (#84, Langelinie 12)",
+                "x": 15,
+                "y": 28,
+                "w": 73,
+                "h": 12
+            }
+        ],
+        "original": "84. | 1923. 30 Maj. | Kolding. Langelinie 12. | Laurits Larsen. | Arbejdsmand Carl Gustav Larsen og Hustru Anne Marie Junker Fredslund, 28 Aar. Viede i Søndervang Kirkesal 9 Sptbr. 1921.",
+        "translation": "Birth #84, 30 May 1923 at Langelinie 12, Kolding: Laurits Larsen, naming parents Carl Gustav Larsen and Anne Marie Junker Fredslund (aged 28, confirming 15 May 1895) and their 9 September 1921 wedding at Søndervang Kirkesal."
+    },
+    "scans/kk_1931_bent.jpg": {
+        "highlights": [
+            {
+                "label": "27 Aug 1931 — Bent Hørlyk birth (#85, Aagade 3)",
+                "x": 18,
+                "y": 61,
+                "w": 68,
+                "h": 12
+            }
+        ],
+        "original": "85 | 1931, 27. August | Kolding Kristkirkes Sogn, Aagade 3 st. | Bent Hørlyk | Murer Laurids Hørlyk, f. 13/2 1880, og Hstr. Jensine Marie Jensen, f. 3/6 1889. Viet i Øse 8/5 1914. | Ugift Husassistent Erna Guldberg Hørlyk; Ugift Aage Hørlyk; Forældrene.",
+        "translation": "Birth #85, 27 August 1931 at Aagade 3 st., Kolding: Bent Hørlyk, baptized 1 November 1931 in Kristkirken with eldest sister Erna Guldberg Hørlyk, brother Aage, and parents as godparents."
+    },
+    "scans/ft1940_borgergade_p80.jpg": {
+        "highlights": [
+            {
+                "label": "Paul Larsen (74, old-age pensioner, Borgergade 10)",
+                "x": 14,
+                "y": 43,
+                "w": 86,
+                "h": 6
+            }
+        ],
+        "original": "Larsen | Paul | 4/1 66 | Ladby, Odense Amt | dansk | Aldersrente",
+        "translation": "1940 Kolding census for Borgergade 10: 74-year-old retired pensioner Paul Larsen (born 4 January 1866 in Ladby, Funen), living in the same building as his son Carl Gustav and grandson Poul."
+    },
+    "scans/ft1940_aagade_p6.jpg": {
+        "highlights": [
+            {
+                "label": "Lauritz & Marie Hørlyck household (Karen, chocolate shop)",
+                "x": 13,
+                "y": 43,
+                "w": 87,
+                "h": 19
+            }
+        ],
+        "original": "Hørlyck, Lauritz | 13/2 1880 | Hammelev | Murer og Detailist — Marie Jensine | 3/6 1889 | Dybe — Erna Guldberg (1914) — Karen Marie | 12/5 1919 | Kolding | Ekspeditrice — Elna (1923); Ejgil Kristian (1921); Bent (27/8 1931)",
+        "translation": "1940 Kolding census for Ågade 3: Lauritz and Marie Hørlyck with five children at home, listing 21-year-old Karen Marie as a shop clerk (Ekspeditrice) and brother Ejgil as apprentice mason."
+    },
+    "scans/ft1940_borgergade_p78.jpg": {
+        "highlights": [
+            {
+                "label": "Carl Gustav Larsen & barber Poul Andreas (Borgergade 10)",
+                "x": 14,
+                "y": 43,
+                "w": 86,
+                "h": 17
+            }
+        ],
+        "original": "Larsen, Carl Gustav | 14/9 91 | Aastrup | Arbejdsmand — Anne Marie | Maltbæk — Poul Andreas | 14/10 1917 | Kolding | Barber — Laurits (30/5 23, Bud); Helga (1926); Lydia (1929)",
+        "translation": "1940 Kolding census for Borgergade 10: Carl Gustav and Anne Marie Larsen with children Poul Andreas (aged 23, barber), Laurits, Helga, and Lydia."
+    },
+    "scans/kk_1940F_girls_p43.jpg": {
+        "highlights": [
+            {
+                "label": "21 Apr 1942 — Lis Hørlyk Larsen birth (#49, Kærmindevej 21)",
+                "x": 16,
+                "y": 55,
+                "w": 66,
+                "h": 13
+            }
+        ],
+        "original": "49 | 1942, 21. April | Kolding Kristkirkes Sogn, Kærmindevej 21 | Lis Hørlyk Larsen. | Barbermester Poul Andreas Larsen, f. 14/10 1917, og Hstr. Karen Marie Hørlyk, f. 12/5 1919. Viet i Kolding Immanuelskirke 14/12 1941.",
+        "translation": "Birth #49, 21 April 1942 at Kærmindevej 21, Kolding: Lis Hørlyk Larsen, daughter of master barber Poul Andreas Larsen and Karen Marie Hørlyk (married 14 December 1941 at Kolding Immanuelskirke), baptized 25 May 1942."
+    }
+};
+
   // Archival photographs from the family book about Poul and Karen (story/*.jpg)
   const FAMILY_PHOTOS = [
     {
@@ -556,6 +1430,7 @@ window.ARCHIVE_DATA = (() => {
     const artifacts = [];
     for (const [file, info] of scanMap.entries()) {
       const curated = CURATED_SCANS[file] || {};
+      const mappedEntry = MAPPED_HIGHLIGHTS[file] || {};
       const lead = info.people[0];
       const kind = curated.kind || inferKind(file, info.labels[0]);
       const year = curated.year || inferYear(file, info.labels[0], info.people);
@@ -588,7 +1463,7 @@ window.ARCHIVE_DATA = (() => {
 
       // Build concise archival summary & notes from curated text or linked person records
       const summary = curated.summary || (lead?.notes || info.labels[0]);
-      const parsedText = curated.parsedText || (() => {
+      const parsedText = curated.parsedText || (mappedEntry.original ? { original: mappedEntry.original, translation: mappedEntry.translation } : null) || (() => {
         const notes = info.people
           .map(p => p.notes ? `${p.name}: ${p.notes}` : null)
           .filter(Boolean);
@@ -614,7 +1489,7 @@ window.ARCHIVE_DATA = (() => {
         peopleIds: info.people.map(p => p.id),
         summary,
         parsedText,
-        highlights: curated.highlights || [],
+        highlights: (curated.highlights && curated.highlights.length) ? curated.highlights : (mappedEntry.highlights || []),
         archiveUrl,
         citation: `${curated.dateDisplay || year} · ${parish} · ${file.split('/').pop()}`
       });

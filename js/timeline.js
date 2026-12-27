@@ -11,6 +11,7 @@ window.TIMELINE_VIEW = (() => {
   let mode = 'stories'; // 'stories' | 'all'
   let branchFilter = null;
   let eventTypeFilter = 'all'; // 'all' | 'birth' | 'death' | 'deed'
+  let eventsExpanded = false;
   let allEventsCache = null;
 
   const ERA_TICKS = [1400, 1600, 1700, 1750, 1800, 1850, 1900, 1950, 2000];
@@ -89,7 +90,7 @@ window.TIMELINE_VIEW = (() => {
           grade: p.grade,
           title: `${p.name} died`,
           place: placeName,
-          detail: p.role ? `${p.role}${p.birthYear ? ` · b. ${p.birthDisplay || p.birthYear}` : ''}` : (p.birthYear ? `Born ${p.birthDisplay || p.birthYear}` : ''),
+          detail: p.role || (p.birthYear ? `Born ${p.birthDisplay || p.birthYear}` : ''),
           peopleIds: [p.id],
           artifactFile: deathScan
         });
@@ -154,14 +155,18 @@ window.TIMELINE_VIEW = (() => {
   }
 
   function renderAllEvents() {
-    const events = buildAllEvents().filter(ev => {
+    const allMatching = buildAllEvents().filter(ev => {
       if (branchFilter && ev.branch !== branchFilter && ev.branch !== 'root') return false;
       if (eventTypeFilter !== 'all' && ev.type !== eventTypeFilter) return false;
       return true;
     });
-    if (!events.length) {
+    if (!allMatching.length) {
       return '<div class="archive-empty">No events match the current filter.</div>';
     }
+
+    const INITIAL_CAP = 80;
+    const events = eventsExpanded ? allMatching : allMatching.slice(0, INITIAL_CAP);
+    const remaining = allMatching.length - events.length;
 
     // Group events by year
     const byYear = [];
@@ -193,8 +198,8 @@ window.TIMELINE_VIEW = (() => {
                           <span class="branch-dot" style="background:${b.color}"></span>
                           <span class="tl-event-type">${escapeHtml(ev.typeLabel)}</span>
                           <span class="tl-event-date">${escapeHtml(ev.dateLabel)}</span>
-                          ${ev.place ? `<span class="tl-event-place">· ${escapeHtml(ev.place)}</span>` : ''}
-                          <span class="gps-badge gps-${ev.grade}">${ev.grade}</span>
+                          ${ev.place ? `<span class="tl-event-place">${escapeHtml(ev.place)}</span>` : ''}
+                          ${ev.grade !== 'A' ? `<span class="gps-badge gps-${ev.grade}">${ev.grade}</span>` : ''}
                         </div>
                         <div class="tl-event-title">
                           <button type="button" class="tl-event-person-btn" data-tl-person="${ev.peopleIds[0]}">${escapeHtml(ev.title)}</button>
@@ -214,6 +219,11 @@ window.TIMELINE_VIEW = (() => {
           `;
         }).join('')}
       </div>
+      ${remaining > 0 ? `
+        <div class="tl-show-more-wrap">
+          <button type="button" class="tl-show-more-btn" id="tlShowMoreBtn">Show all ${allMatching.length} events</button>
+        </div>
+      ` : ''}
     `;
   }
 
@@ -243,6 +253,10 @@ window.TIMELINE_VIEW = (() => {
 
   function jumpToEra(eraYear) {
     if (!root) return;
+    if (mode === 'all' && !eventsExpanded) {
+      eventsExpanded = true;
+      render();
+    }
     const rows = Array.from(root.querySelectorAll('.tl-row[data-year]'));
     const target = rows.find(r => Number(r.dataset.year) >= eraYear) || rows[rows.length - 1];
     if (target) {
@@ -261,7 +275,7 @@ window.TIMELINE_VIEW = (() => {
       <div class="tl-shell">
         <div class="tl-toolbar">
           <div class="archive-branch-row" role="group" aria-label="Filter timeline by grandparent line">
-            <button type="button" class="archive-chip${!branchFilter ? ' is-active' : ''}" data-tl-branch="" aria-pressed="${!branchFilter}">All lines</button>
+            <button type="button" class="archive-chip${!branchFilter ? ' is-active' : ''}" data-tl-branch="" aria-pressed="${!branchFilter}">All</button>
             ${branches.map(b => {
               const info = app.data.branches[b];
               const active = branchFilter === b;
@@ -328,6 +342,11 @@ window.TIMELINE_VIEW = (() => {
 
     root.querySelectorAll('[data-era-tick]').forEach(btn => {
       btn.addEventListener('click', () => jumpToEra(Number(btn.dataset.eraTick)));
+    });
+
+    root.querySelector('#tlShowMoreBtn')?.addEventListener('click', () => {
+      eventsExpanded = true;
+      render();
     });
 
     updateActiveEra();

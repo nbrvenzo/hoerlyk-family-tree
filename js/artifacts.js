@@ -21,6 +21,7 @@ window.ARTIFACTS_VIEW = (() => {
   let activeArtifact = null;
   let activeIndex = -1;
   let inspectorOpen = true;
+  let showHighlights = true;
   let showParsedText = false;
   let activeHighlightIdx = -1;
   let zoom = 1;
@@ -64,18 +65,11 @@ window.ARTIFACTS_VIEW = (() => {
   function renderMain() {
     if (!root) return;
     const items = getFiltered();
-    const counts = {
-      all: catalog.length,
-      parish: catalog.filter(a => a.kind === 'parish').length,
-      census: catalog.filter(a => a.kind === 'census').length,
-      photo: catalog.filter(a => a.kind === 'photo').length
-    };
-
     const kinds = [
-      { id: 'all', label: `All (${counts.all})` },
-      { id: 'parish', label: `Parish registers (${counts.parish})` },
-      { id: 'census', label: `Censuses (${counts.census})` },
-      { id: 'photo', label: `Family photos (${counts.photo})` }
+      { id: 'all', label: 'All' },
+      { id: 'parish', label: 'Parish registers' },
+      { id: 'census', label: 'Censuses' },
+      { id: 'photo', label: 'Photos' }
     ];
 
     const branches = ['larsen', 'schjonnemann', 'horlyk', 'jensen'];
@@ -107,6 +101,7 @@ window.ARTIFACTS_VIEW = (() => {
               <span class="sr-only">Filter artifacts</span>
               <input type="search" id="artifactFilterInput" class="archive-search-input" placeholder="Filter records…" value="${escapeHtml(query)}" autocomplete="off" />
             </label>
+            <span class="tl-count-readout">${items.length}</span>
           </div>
         </div>
 
@@ -118,7 +113,6 @@ window.ARTIFACTS_VIEW = (() => {
               <button type="button" class="artifact-tile" data-artifact-id="${escapeHtml(a.id)}" aria-label="${escapeHtml(a.title)}, ${escapeHtml(a.dateDisplay)}, ${escapeHtml(a.parish)}">
                 <span class="artifact-paper">
                   <img src="${escapeHtml(a.thumb)}" alt="${escapeHtml(a.title)}" loading="lazy" />
-                  ${a.highlights.length ? '<span class="artifact-callout-dot" title="Includes zoomed transcription callouts" aria-hidden="true"></span>' : ''}
                 </span>
                 <span class="artifact-tile-caption">
                   <span class="artifact-tile-year">${escapeHtml(a.dateDisplay)}</span>
@@ -135,10 +129,9 @@ window.ARTIFACTS_VIEW = (() => {
                   <th scope="col" class="col-thumb"><span class="sr-only">Preview</span></th>
                   <th scope="col"><button type="button" class="index-sort-btn${sortCol === 'year' ? ' is-sorted' : ''}" data-sort="year">Year ${sortCol === 'year' ? (sortDir > 0 ? '↑' : '↓') : ''}</button></th>
                   <th scope="col"><button type="button" class="index-sort-btn${sortCol === 'title' ? ' is-sorted' : ''}" data-sort="title">Document ${sortCol === 'title' ? (sortDir > 0 ? '↑' : '↓') : ''}</button></th>
-                  <th scope="col"><button type="button" class="index-sort-btn${sortCol === 'parish' ? ' is-sorted' : ''}" data-sort="parish">Parish / Place ${sortCol === 'parish' ? (sortDir > 0 ? '↑' : '↓') : ''}</button></th>
+                  <th scope="col"><button type="button" class="index-sort-btn${sortCol === 'parish' ? ' is-sorted' : ''}" data-sort="parish">Place ${sortCol === 'parish' ? (sortDir > 0 ? '↑' : '↓') : ''}</button></th>
                   <th scope="col"><button type="button" class="index-sort-btn${sortCol === 'kind' ? ' is-sorted' : ''}" data-sort="kind">Type ${sortCol === 'kind' ? (sortDir > 0 ? '↑' : '↓') : ''}</button></th>
                   <th scope="col">People</th>
-                  <th scope="col">Grade</th>
                 </tr>
               </thead>
               <tbody>
@@ -149,16 +142,15 @@ window.ARTIFACTS_VIEW = (() => {
                       <td class="col-thumb"><img class="index-thumb" src="${escapeHtml(a.thumb)}" alt="" loading="lazy" /></td>
                       <td class="col-year">${escapeHtml(a.dateDisplay)}</td>
                       <td class="col-title">
-                        <div class="index-doc-title">${escapeHtml(a.title)}</div>
+                        <div class="index-doc-title">${escapeHtml(a.title)} ${a.grade !== 'A' ? `<span class="gps-badge gps-${a.grade}">${a.grade}</span>` : ''}</div>
                         <div class="index-doc-sub">${escapeHtml(a.summary)}</div>
                       </td>
                       <td class="col-parish">${escapeHtml(a.parish)}</td>
-                      <td class="col-kind"><span class="meta-pill">${escapeHtml(a.kindLabel)}</span></td>
+                      <td class="col-kind">${escapeHtml(a.kindLabel)}</td>
                       <td class="col-people">
                         ${people.slice(0, 3).map(p => `<span class="index-person-pill"><span class="branch-dot" style="background:${branchColor(p.branch)}"></span>${escapeHtml(p.shortName)}</span>`).join('')}
                         ${people.length > 3 ? `<span class="index-more">+${people.length - 3}</span>` : ''}
                       </td>
-                      <td class="col-grade"><span class="gps-badge gps-${a.grade}">${a.grade}</span></td>
                     </tr>
                   `;
                 }).join('')}
@@ -258,6 +250,11 @@ window.ARTIFACTS_VIEW = (() => {
         e.preventDefault();
         inspectorOpen = !inspectorOpen;
         renderInspector();
+      } else if (e.key.toLowerCase() === 'h' && !e.metaKey && !e.ctrlKey) {
+        e.preventDefault();
+        showHighlights = !showHighlights;
+        if (!showHighlights) resetInspectorZoom();
+        renderInspector();
       }
     });
 
@@ -296,12 +293,15 @@ window.ARTIFACTS_VIEW = (() => {
       resetInspectorZoom();
       return;
     }
+    if (!showHighlights) {
+      showHighlights = true;
+      renderInspector();
+    }
     activeHighlightIdx = idx;
     const h = activeArtifact.highlights[idx];
-    const stageEl = dialog?.querySelector('#inspectorCanvas');
     const imgEl = dialog?.querySelector('#inspectorImg');
-    if (stageEl && imgEl && imgEl.clientWidth > 0 && imgEl.clientHeight > 0) {
-      const targetScale = Math.max(1.8, Math.min(4.2, Math.min(68 / Math.max(12, h.w), 62 / Math.max(10, h.h))));
+    if (imgEl && imgEl.clientWidth > 0 && imgEl.clientHeight > 0) {
+      const targetScale = Math.max(1.6, Math.min(4.2, Math.min(72 / Math.max(12, h.w), 64 / Math.max(10, h.h))));
       const cxPct = (h.x + h.w / 2) / 100;
       const cyPct = (h.y + h.h / 2) / 100;
       zoom = targetScale;
@@ -314,19 +314,13 @@ window.ARTIFACTS_VIEW = (() => {
 
   function updateHighlightUI() {
     if (!dialog) return;
-    const box = dialog.querySelector('#inspectorHighlightBox');
-    if (box) {
-      const h = activeArtifact?.highlights?.[activeHighlightIdx];
-      if (h) {
-        box.hidden = false;
-        box.style.left = `${h.x}%`;
-        box.style.top = `${h.y}%`;
-        box.style.width = `${h.w}%`;
-        box.style.height = `${h.h}%`;
-      } else {
-        box.hidden = true;
-      }
-    }
+    dialog.querySelectorAll('.inspector-highlight-pin').forEach(box => {
+      const idx = Number(box.dataset.pinIdx);
+      const hasFocus = activeHighlightIdx >= 0;
+      const isFocused = idx === activeHighlightIdx;
+      box.hidden = !showHighlights || (hasFocus && !isFocused);
+      box.classList.toggle('is-focused', isFocused);
+    });
     dialog.querySelectorAll('[data-callout-idx]').forEach(btn => {
       const on = Number(btn.dataset.calloutIdx) === activeHighlightIdx;
       btn.classList.toggle('is-active', on);
@@ -347,7 +341,7 @@ window.ARTIFACTS_VIEW = (() => {
     const a = activeArtifact;
     const list = filteredList.length ? filteredList : catalog;
     const pos = Math.max(1, list.findIndex(x => x.id === a.id) + 1);
-    const counter = `${String(pos).padStart(3, '0')} / ${String(list.length).padStart(3, '0')}`;
+    const counter = `${pos} / ${list.length}`;
     const people = a.peopleIds.map(id => byId.get(id)).filter(Boolean);
 
     dialog.innerHTML = `
@@ -355,6 +349,14 @@ window.ARTIFACTS_VIEW = (() => {
         <div class="inspector-topbar">
           <div class="inspector-counter">${counter}</div>
           <div class="inspector-top-actions">
+            ${a.highlights.length ? `
+              <button type="button" class="inspector-icon-btn${showHighlights ? ' is-active' : ''}" id="inspectorHighlightToggle" aria-pressed="${showHighlights}" aria-label="Toggle text highlights" title="Highlights (H)">
+                <svg class="icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4.5" width="12" height="9" rx="1.5" />
+                  <path d="M6 8h6M6 10.5h4" />
+                </svg>
+              </button>
+            ` : ''}
             ${a.archiveUrl ? `
               <a class="inspector-icon-btn" href="${escapeHtml(a.archiveUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Open original scan at Rigsarkivet (opens in a new tab)" title="Open at Rigsarkivet">
                 <svg class="icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -389,13 +391,18 @@ window.ARTIFACTS_VIEW = (() => {
 
             <div class="inspector-media-wrap" id="inspectorMediaWrap">
               <img id="inspectorImg" class="inspector-img" src="${escapeHtml(a.src)}" alt="${escapeHtml(a.title)}" draggable="false" />
-              <div id="inspectorHighlightBox" class="inspector-highlight-box" hidden></div>
+              ${a.highlights.map((h, idx) => `
+                <button type="button" class="inspector-highlight-pin" data-pin-idx="${idx}" style="left:${h.x}%;top:${h.y}%;width:${h.w}%;height:${h.h}%" aria-label="Zoom to passage: ${escapeHtml(h.label)}" title="${escapeHtml(h.label)}"></button>
+              `).join('')}
             </div>
 
             <div class="inspector-footer">
               <div class="inspector-caption">
                 <div class="inspector-caption-title">${escapeHtml(a.title)}</div>
-                <div class="inspector-caption-meta">${escapeHtml(a.citation)}</div>
+                <div class="inspector-caption-meta">
+                  ${a.dateDisplay ? `<span>${escapeHtml(a.dateDisplay)}</span>` : ''}
+                  ${a.parish ? `<span>${escapeHtml(a.parish)}</span>` : ''}
+                </div>
               </div>
               <div class="inspector-zoom-pill" role="group" aria-label="Document zoom">
                 <button type="button" class="inspector-zoom-btn" id="inspZoomOut" aria-label="Zoom out">−</button>
@@ -408,35 +415,45 @@ window.ARTIFACTS_VIEW = (() => {
           ${inspectorOpen ? `
             <aside class="inspector-panel" aria-label="Document information">
               ${showParsedText && a.parsedText ? `
-                <button type="button" class="inspector-back-btn" id="inspectorBackBtn">‹ Back to artifact</button>
+                <button type="button" class="inspector-back-btn" id="inspectorBackBtn">
+                  <svg class="icon" style="width:14px;height:14px" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4.5 6.5 9l4.5 4.5"/></svg>
+                  <span>Back</span>
+                </button>
                 <div class="inspector-parsed-head">
-                  <h2 class="inspector-panel-title">Parsed text</h2>
+                  <h2 class="inspector-panel-title">Transcription</h2>
                   <span class="inspector-lang-pill">Original &amp; English</span>
                 </div>
                 ${a.parsedText.original ? `
                   <div class="inspector-parsed-block">
-                    <div class="inspector-parsed-label">Archival transcription / citation</div>
+                    <div class="inspector-parsed-label">Original text</div>
                     <p class="inspector-parsed-verbatim">${escapeHtml(a.parsedText.original)}</p>
                   </div>
                 ` : ''}
                 ${a.parsedText.translation ? `
                   <div class="inspector-parsed-block">
-                    <div class="inspector-parsed-label">Plain-English reading</div>
+                    <div class="inspector-parsed-label">English reading</div>
                     <p class="inspector-parsed-prose">${escapeHtml(a.parsedText.translation).replace(/\n\n/g, '</p><p class="inspector-parsed-prose">')}</p>
                   </div>
                 ` : ''}
               ` : `
-                <div class="inspector-eyebrow">${escapeHtml(a.kindLabel)} · ${escapeHtml(a.dateDisplay)}</div>
                 <h2 class="inspector-panel-title">${escapeHtml(a.title)}</h2>
+                <div class="inspector-meta-line">
+                  <span>${escapeHtml(a.dateDisplay)}</span>
+                  <span>${escapeHtml(a.parish)}</span>
+                  <span>${escapeHtml(a.kindLabel)}</span>
+                </div>
                 <p class="inspector-summary">${escapeHtml(a.summary)}</p>
 
                 ${a.highlights.length ? `
                   <div class="inspector-section">
-                    <div class="inspector-section-label">Inspect passages</div>
+                    <div class="inspector-section-label">Highlight passages</div>
                     <div class="inspector-callouts">
                       ${a.highlights.map((h, idx) => `
                         <button type="button" class="inspector-callout-btn${activeHighlightIdx === idx ? ' is-active' : ''}" data-callout-idx="${idx}" aria-pressed="${activeHighlightIdx === idx}">
-                          <span class="callout-diamond" aria-hidden="true">◇</span>
+                          <svg class="callout-icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="8" cy="8" r="4.75" />
+                            <path d="M11.75 11.75 15 15" />
+                          </svg>
                           <span>${escapeHtml(h.label)}</span>
                         </button>
                       `).join('')}
@@ -461,7 +478,7 @@ window.ARTIFACTS_VIEW = (() => {
                 ${a.parsedText ? `
                   <button type="button" class="inspector-parsed-preview" id="openParsedTextBtn">
                     <span class="inspector-parsed-preview-head">
-                      <span>Parsed text</span>
+                      <span>Read transcription</span>
                       <span class="inspector-parsed-arrow" aria-hidden="true">›</span>
                     </span>
                     <span class="inspector-parsed-excerpt">${escapeHtml(a.parsedText.translation || a.parsedText.original)}</span>
@@ -469,7 +486,7 @@ window.ARTIFACTS_VIEW = (() => {
                 ` : ''}
 
                 ${a.archiveUrl ? `
-                  <a class="inspector-archive-link" href="${escapeHtml(a.archiveUrl)}" target="_blank" rel="noopener noreferrer">Open original at Rigsarkivet ↗</a>
+                  <a class="inspector-archive-link" href="${escapeHtml(a.archiveUrl)}" target="_blank" rel="noopener noreferrer">Open original at Rigsarkivet</a>
                 ` : ''}
               `}
             </aside>
@@ -480,6 +497,12 @@ window.ARTIFACTS_VIEW = (() => {
 
     // Wire inspector events
     dialog.querySelector('#inspectorCloseBtn')?.addEventListener('click', () => dialog.close());
+    dialog.querySelector('#inspectorHighlightToggle')?.addEventListener('click', () => {
+      showHighlights = !showHighlights;
+      if (!showHighlights) activeHighlightIdx = -1;
+      if (!showHighlights && zoom > 1.02) resetInspectorZoom();
+      renderInspector();
+    });
     dialog.querySelector('#inspectorInfoToggle')?.addEventListener('click', () => {
       inspectorOpen = !inspectorOpen;
       renderInspector();
@@ -494,6 +517,13 @@ window.ARTIFACTS_VIEW = (() => {
 
     dialog.querySelectorAll('[data-callout-idx]').forEach(btn => {
       btn.addEventListener('click', () => zoomToHighlight(Number(btn.dataset.calloutIdx)));
+    });
+
+    dialog.querySelectorAll('[data-pin-idx]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        zoomToHighlight(Number(btn.dataset.pinIdx));
+      });
     });
 
     dialog.querySelectorAll('[data-insp-person]').forEach(btn => {

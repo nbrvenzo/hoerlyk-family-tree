@@ -70,11 +70,6 @@
   const searchResults = document.getElementById('searchResults');
   const closeSearchBtn = document.getElementById('closeSearchBtn');
 
-  const scanDialog = document.getElementById('scanDialog');
-  const scanDialogImg = document.getElementById('scanDialogImg');
-  const scanDialogCaption = document.getElementById('scanDialogCaption');
-  const closeScanBtn = document.getElementById('closeScanBtn');
-
   // Application State
   const state = {
     view: 'fan', // 'family' | 'tree' | 'places' | 'fan'
@@ -186,10 +181,10 @@
   }
 
   function gradeLabel(g) {
-    if (g === 'A') return 'A · Direct primary proof';
-    if (g === 'B') return 'B · Probable convergence';
-    if (g === 'C') return 'C · Published monograph';
-    return 'D · Open / Archival gap';
+    if (g === 'A') return 'Direct primary source';
+    if (g === 'B') return 'Probable';
+    if (g === 'C') return 'Published monograph';
+    return 'Open archival gap';
   }
 
   function escapeHtml(str) {
@@ -268,10 +263,14 @@
     const dates = [p.birthDisplay, p.deathDisplay].filter(Boolean).join(' – ');
     tooltip.innerHTML = `
       <div class="tooltip-title">${escapeHtml(p.name)}</div>
-      <div class="tooltip-sub">${escapeHtml(dates || 'Dates unknown')}${pl ? ' · ' + escapeHtml(pl.name) : ''}</div>
+      <div class="tooltip-meta-row">
+        <span>${escapeHtml(dates || 'Dates unknown')}</span>
+        ${pl ? `<span class="tooltip-place">${escapeHtml(pl.name)}</span>` : ''}
+      </div>
       <div class="tooltip-badge-row">
-        <span class="gps-badge gps-${p.grade}">${escapeHtml(p.grade)}</span>
-        <span class="meta-pill">Gen ${p.gen} · ${escapeHtml(relationToRoot(p))}</span>
+        ${p.grade !== 'A' ? `<span class="gps-badge gps-${p.grade}">${escapeHtml(gradeLabel(p.grade))}</span>` : ''}
+        <span class="tooltip-place">Gen ${p.gen}</span>
+        <span class="tooltip-place">${escapeHtml(relationToRoot(p))}</span>
       </div>
     `;
     tooltip.hidden = false;
@@ -297,7 +296,10 @@
     const span = years.length ? `${Math.min(...years)} – ${Math.max(...years)}` : '';
     tooltip.innerHTML = `
       <div class="tooltip-title">${escapeHtml(cluster.primaryName)}</div>
-      <div class="tooltip-sub">${cluster.people.length} recorded ${cluster.people.length === 1 ? 'person' : 'people'}${span ? ' · ' + span : ''}</div>
+      <div class="tooltip-meta-row">
+        <span>${cluster.people.length} ${cluster.people.length === 1 ? 'person' : 'people'}</span>
+        ${span ? `<span class="tooltip-place">${span}</span>` : ''}
+      </div>
       ${cluster.places.length > 1 ? `<div class="tooltip-sub" style="margin-top:4px;font-size:0.75rem">${escapeHtml(placeNames + more)}</div>` : ''}
     `;
     tooltip.hidden = false;
@@ -328,7 +330,8 @@
 
     drawerEyebrow.innerHTML = `
       <span class="branch-dot" style="background:${branch.color}"></span>
-      <span>${p.gen > 0 ? `Gen ${p.gen} · ` : ''}${escapeHtml(relationToRoot(p))}</span>
+      <span>${escapeHtml(relationToRoot(p))}</span>
+      ${p.gen > 0 ? `<span class="drawer-meta-muted">Gen ${p.gen}</span>` : ''}
     `;
 
     const canCenterFan = Boolean(p.ancestor && (p.fatherId || p.motherId));
@@ -336,14 +339,14 @@
     let html = `
       <h2 class="drawer-title">${escapeHtml(p.name)}</h2>
       ${p.role ? `<p class="drawer-subtitle">${escapeHtml(p.role)}</p>` : ''}
-      <div class="badge-row">
-        <span class="gps-badge gps-${p.grade}">${escapeHtml(gradeLabel(p.grade))}</span>
-        <span class="meta-pill">${escapeHtml(branch.label)}</span>
-        ${p.fromOurResearch ? '<span class="meta-pill">Consensus addition</span>' : ''}
-      </div>
+      ${p.grade !== 'A' ? `
+        <div class="badge-row">
+          <span class="gps-badge gps-${p.grade}">${escapeHtml(gradeLabel(p.grade))}</span>
+        </div>
+      ` : ''}
       ${canCenterFan && !isCurrentFanRoot ? `
         <div class="drawer-focus-bar">
-          <button type="button" class="action-btn drawer-focus-btn" id="centerFanBtn">Center fan on ${escapeHtml(p.shortName)}</button>
+          <button type="button" class="action-btn action-btn-primary drawer-focus-btn" id="centerFanBtn">Center fan on ${escapeHtml(p.shortName)}</button>
         </div>
       ` : isCurrentFanRoot && p.id !== data.rootId ? `
         <div class="drawer-focus-bar">
@@ -549,7 +552,7 @@
     state.selectedId = null;
     tooltip.hidden = true;
 
-    drawerEyebrow.innerHTML = `<span>${escapeHtml(cluster.primaryRegion)} · ${cluster.places.length} ${cluster.places.length === 1 ? 'parish' : 'parishes'}</span>`;
+    drawerEyebrow.innerHTML = `<span>${escapeHtml(cluster.primaryRegion)}</span><span class="drawer-meta-muted">${cluster.places.length} ${cluster.places.length === 1 ? 'parish' : 'parishes'}</span>`;
 
     const sortedPeople = [...cluster.people].sort((a, b) => (a.birthYear || 9999) - (b.birthYear || 9999));
     const years = sortedPeople.filter(p => !p.birthYearEstimated).map(p => p.birthYear).filter(Boolean);
@@ -557,7 +560,7 @@
 
     let html = `
       <h2 class="drawer-title">${escapeHtml(cluster.primaryName)}</h2>
-      <p class="drawer-subtitle">${cluster.people.length} recorded ${cluster.people.length === 1 ? 'person' : 'people'}${span ? ` · ${span}` : ''}</p>
+      <p class="drawer-subtitle">${cluster.people.length} ${cluster.people.length === 1 ? 'person' : 'people'}${span ? `, ${span}` : ''}</p>
     `;
 
     if (cluster.places.length > 1) {
@@ -617,12 +620,7 @@
   function openScanLightbox(src, caption) {
     if (window.ARTIFACTS_VIEW && artifactDialog) {
       window.ARTIFACTS_VIEW.openByFile(src, caption);
-      return;
     }
-    scanDialogImg.src = src;
-    scanDialogImg.alt = caption;
-    scanDialogCaption.textContent = caption;
-    scanDialog.showModal();
   }
 
   // =========================================================================
@@ -736,17 +734,20 @@
     updateFanBreadcrumb();
 
     if (isFan) {
-      rightHint.innerHTML = '<span class="hatch-chip" aria-hidden="true"></span><span>In research · Double-click any wedge to focus</span>';
-    } else if (state.view === 'places') {
-      rightHint.textContent = 'Recorded places · Natural Earth';
-    } else if (!state.ancestorsOnly) {
-      rightHint.textContent = 'Includes spouses, children & siblings · Click any point';
+      rightHint.hidden = false;
+      rightHint.innerHTML = '<span class="hatch-chip" aria-hidden="true"></span><span>Published or open gap</span>';
     } else {
-      rightHint.textContent = 'Hover or click a point to open profile';
+      rightHint.hidden = true;
     }
   }
 
-  function switchView(nextView) {
+  function syncUrlHash() {
+    if (state.view === 'story') return; // STORY_VIEW manages #historie/<chapter>
+    const hash = state.view === 'fan' ? '' : `#${state.view}`;
+    history.replaceState(null, '', hash || location.pathname + location.search);
+  }
+
+  function switchView(nextView, { skipHash = false } = {}) {
     if (state.view === nextView) return;
     if (['story', 'artifacts', 'timeline'].includes(nextView)) stopPlayback();
     state.view = nextView;
@@ -762,6 +763,7 @@
     updateContextChrome();
     updateTabIndicator();
     window.STORY_VIEW.setActive(nextView === 'story');
+    if (!skipHash) syncUrlHash();
     if (nextView === 'timeline') {
       requestAnimationFrame(() => window.TIMELINE_VIEW.refresh());
     }
@@ -904,17 +906,20 @@
     searchResults.innerHTML = matches.map((p, idx) => {
       const col = (data.branches[p.branch] || data.branches.root).color;
       const pl = p.placeId ? data.places[p.placeId] : null;
-      const meta = [p.birthDisplay, pl ? pl.name : null, p.role].filter(Boolean).join(' · ');
+      const meta = [p.birthDisplay, pl ? pl.name : null].filter(Boolean).join(', ');
       return `
         <button type="button" class="search-result-btn${idx === 0 ? ' is-active' : ''}" role="option" aria-selected="${idx === 0}" data-person-id="${p.id}">
           <span class="search-result-left">
             <span class="branch-dot" style="background:${col}"></span>
             <span style="min-width:0">
               <div class="search-result-name">${escapeHtml(p.name)}</div>
-              <div class="search-result-meta">${escapeHtml(meta)}</div>
+              <div class="search-result-meta">${escapeHtml(meta || p.role || '')}</div>
             </span>
           </span>
-          <span class="gps-badge gps-${p.grade}">${p.grade} · G${p.gen}</span>
+          <span style="display:inline-flex;align-items:center;gap:8px;flex-shrink:0">
+            ${p.grade !== 'A' ? `<span class="gps-badge gps-${p.grade}">${p.grade}</span>` : ''}
+            <span class="relation-tag">Gen ${p.gen}</span>
+          </span>
         </button>
       `;
     }).join('');
@@ -1060,13 +1065,9 @@
   closeDrawerBtn.addEventListener('click', closeDrawer);
   searchBtn.addEventListener('click', openSearch);
   closeSearchBtn.addEventListener('click', () => searchDialog.close());
-  closeScanBtn.addEventListener('click', () => scanDialog.close());
 
   searchDialog.addEventListener('click', (e) => {
     if (e.target === searchDialog) searchDialog.close();
-  });
-  scanDialog.addEventListener('click', (e) => {
-    if (e.target === scanDialog) scanDialog.close();
   });
 
   searchInput.addEventListener('input', () => renderSearchList(searchInput.value));
@@ -1105,12 +1106,12 @@
       if (!legendPopover.hidden) {
         legendPopover.hidden = true;
         legendBtn.setAttribute('aria-expanded', 'false');
-      } else if (!detailDrawer.hidden && !scanDialog.open && !searchDialog.open && !artifactDialog?.open) {
+      } else if (!detailDrawer.hidden && !searchDialog.open && !artifactDialog?.open) {
         closeDrawer();
       }
       return;
     }
-    if (inField || searchDialog.open || scanDialog.open || artifactDialog?.open) return;
+    if (inField || searchDialog.open || artifactDialog?.open) return;
     if (e.key === '/') {
       e.preventDefault();
       openSearch();
@@ -1154,8 +1155,10 @@
     show: () => switchView('story')
   });
 
-  if (location.hash === '#artifacts') switchView('artifacts');
-  else if (location.hash === '#timeline') switchView('timeline');
+  const initialHash = location.hash.replace(/^#/, '');
+  if (['family', 'tree', 'places', 'fan', 'artifacts', 'timeline'].includes(initialHash)) {
+    switchView(initialHash, { skipHash: true });
+  }
 
   // Initial boot
   updateContextChrome();

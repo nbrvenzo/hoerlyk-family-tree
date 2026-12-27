@@ -358,7 +358,7 @@ a:focus-visible,
   padding: 8px 2px;
   min-height: 36px;
   font-size: 0.9375rem;
-  font-weight: 400;
+  font-weight: 500;
   color: var(--ink-muted);
   cursor: pointer;
   white-space: nowrap;
@@ -367,7 +367,6 @@ a:focus-visible,
 
 .view-tab.is-active {
   color: var(--ink-primary);
-  font-weight: 500;
 }
 
 @media (hover: hover) {
@@ -934,7 +933,7 @@ a:focus-visible,
 .branch-pill.is-selected {
   background: var(--surface-subtle);
   border-color: var(--border-control);
-  font-weight: 500;
+  color: var(--ink-primary);
 }
 
 .branch-pill.is-unselected {
@@ -1022,11 +1021,9 @@ a:focus-visible,
 
 .legend-heading {
   margin: 0 0 8px;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--ink-muted);
+  color: var(--ink-primary);
 }
 
 .legend-list {
@@ -1165,12 +1162,15 @@ a:focus-visible,
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--ink-muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
   min-width: 0;
+}
+
+.drawer-meta-muted {
+  color: var(--ink-muted);
+  font-weight: 400;
 }
 
 .icon-close-btn {
@@ -1203,6 +1203,8 @@ a:focus-visible,
   flex: 1 1 auto;
   overflow-y: auto;
   overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(17, 19, 21, 0.16) transparent;
   padding: 20px 22px 28px;
 }
 
@@ -1294,7 +1296,6 @@ a:focus-visible,
   padding: 12px 14px;
   border-radius: var(--radius-md);
   background: var(--surface-subtle);
-  border-left: 3px solid var(--ink-primary);
   margin-bottom: 18px;
   font-size: 0.875rem;
   line-height: 1.5;
@@ -1302,25 +1303,21 @@ a:focus-visible,
 }
 
 .deed-callout-title {
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--ink-secondary);
+  color: var(--ink-primary);
   margin-bottom: 4px;
 }
 
 .drawer-section {
-  margin-top: 18px;
+  margin-top: 20px;
 }
 
 .drawer-section-title {
   margin: 0 0 8px;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--ink-muted);
+  color: var(--ink-primary);
 }
 
 .drawer-prose {
@@ -1345,8 +1342,10 @@ a:focus-visible,
 }
 
 .finding-list .is-differing {
-  padding-left: 10px;
-  border-left: 2px solid var(--branch-jensen);
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: rgba(206, 132, 24, 0.08);
+  color: var(--ink-primary);
 }
 
 .finding-list strong {
@@ -1392,11 +1391,11 @@ a:focus-visible,
   gap: 10px;
   padding: 8px 10px;
   border-radius: var(--radius-sm);
-  border: 1px solid var(--border-hairline);
-  background: #ffffff;
+  border: 0;
+  background: var(--surface-subtle);
   text-align: start;
   cursor: pointer;
-  transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out), transform 150ms var(--ease-out);
+  transition: background-color 150ms var(--ease-out), transform 150ms var(--ease-out);
 }
 
 .relation-btn:not(:disabled):active {
@@ -1405,8 +1404,7 @@ a:focus-visible,
 
 @media (hover: hover) {
   .relation-btn:hover {
-    background: var(--surface-subtle);
-    border-color: var(--border-control);
+    background: #ebedf0;
   }
 }
 
@@ -1445,13 +1443,13 @@ a:focus-visible,
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding: 6px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-hairline);
-  background: #ffffff;
+  padding: 0;
+  border-radius: var(--radius-sm);
+  border: 0;
+  background: transparent;
   text-align: start;
   cursor: pointer;
-  transition: border-color 150ms var(--ease-out), background-color 150ms var(--ease-out), transform 150ms var(--ease-out);
+  transition: opacity 150ms var(--ease-out), transform 150ms var(--ease-out);
 }
 
 .scan-card:not(:disabled):active {
@@ -1460,8 +1458,7 @@ a:focus-visible,
 
 @media (hover: hover) {
   .scan-card:hover {
-    border-color: var(--border-control);
-    background: var(--surface-subtle);
+    opacity: 0.86;
   }
 }
 
@@ -1515,12 +1512,36 @@ a:focus-visible,
   }
 }
 
+.action-btn-primary {
+  background: var(--ink-primary);
+  border-color: var(--ink-primary);
+  color: #ffffff;
+}
+
+@media (hover: hover) {
+  .action-btn-primary:hover {
+    background: #272b30;
+  }
+}
+
+.tooltip-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  font-size: 0.8125rem;
+  color: var(--ink-secondary);
+}
+
+.tooltip-place {
+  color: var(--ink-muted);
+}
+
 /* ==========================================================================
-   Search Command Dialog & Scan Lightbox
+   Search Command Dialog
    ========================================================================== */
 
-.search-dialog,
-.scan-dialog {
+.search-dialog {
   padding: 0;
   border: 1px solid transparent;
   background: transparent;
@@ -1528,8 +1549,7 @@ a:focus-visible,
   max-height: none;
 }
 
-.search-dialog::backdrop,
-.scan-dialog::backdrop {
+.search-dialog::backdrop {
   background: rgba(17, 19, 21, 0.32);
   backdrop-filter: blur(3px);
 }
@@ -1643,51 +1663,6 @@ a:focus-visible,
   text-align: center;
   font-size: 0.875rem;
   color: var(--ink-muted);
-}
-
-/* Scan Lightbox */
-.scan-dialog-inner {
-  width: min(1040px, calc(100vw - 32px));
-  max-height: calc(100dvh - 32px);
-  background: #ffffff;
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-popover);
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-
-.scan-dialog-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 12px 16px;
-  border-bottom: 1px solid var(--border-hairline);
-}
-
-.scan-dialog-caption {
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--ink-primary);
-}
-
-.scan-dialog-frame {
-  padding: 12px;
-  background: #f3f4f6;
-  overflow: auto;
-  overscroll-behavior: contain;
-  display: flex;
-  justify-content: center;
-}
-
-.scan-dialog-frame img {
-  max-width: 100%;
-  max-height: calc(100dvh - 120px);
-  height: auto;
-  border-radius: 4px;
-  outline: 1px solid oklch(0 0 0 / 0.1);
-  outline-offset: -1px;
 }
 
 /* ==========================================================================
