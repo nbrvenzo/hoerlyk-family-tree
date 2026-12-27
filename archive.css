@@ -912,7 +912,7 @@ body.is-archive-paper .topbar {
 
 .tl-row {
   display: grid;
-  grid-template-columns: 128px 180px minmax(0, 1fr);
+  grid-template-columns: 180px 180px minmax(0, 1fr);
   column-gap: 28px;
   align-items: start;
   padding: 28px 0;
@@ -920,7 +920,7 @@ body.is-archive-paper .topbar {
 }
 
 .tl-year-group {
-  grid-template-columns: 128px 24px minmax(0, 1fr);
+  grid-template-columns: 180px 24px minmax(0, 1fr);
   padding: 20px 0;
 }
 
@@ -936,6 +936,7 @@ body.is-archive-paper .topbar {
   line-height: 1.15;
   letter-spacing: -0.015em;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
   color: #6b6860;
 }
 
@@ -1114,7 +1115,7 @@ body.is-archive-paper .topbar {
 }
 
 .tl-show-more-wrap {
-  padding: 24px 0 0 180px;
+  padding: 24px 0 0 232px;
 }
 
 .tl-show-more-btn {
