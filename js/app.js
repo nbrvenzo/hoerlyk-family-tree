@@ -30,6 +30,8 @@
   const visibleCountEl = document.getElementById('visibleCount');
   const fanControls = document.getElementById('fanControls');
   const fanDepthSelect = document.getElementById('fanDepthSelect');
+  const fanLayoutBtns = Array.from(document.querySelectorAll('[data-fan-layout]'));
+  const fanBreadcrumb = document.getElementById('fanBreadcrumb');
 
   const playBtn = document.getElementById('playBtn');
   const playLabel = document.getElementById('playLabel');
@@ -71,6 +73,8 @@
     view: 'fan', // 'family' | 'tree' | 'places' | 'fan'
     ancestorsOnly: true,
     fanDepth: 15,
+    fanLayout: 'compact', // 'compact' | 'strict'
+    fanRootId: data.rootId,
     year: data.yearMax,
     playing: false,
     branchFilter: null,
@@ -211,7 +215,8 @@
         onHoverCluster: handleHoverCluster,
         onMoveTooltip: positionTooltip,
         onSelectPerson: openPersonDrawer,
-        onSelectCluster: openClusterDrawer
+        onSelectCluster: openClusterDrawer,
+        onFocusFanRoot: (pid) => focusFanRoot(pid)
       }
     };
 
@@ -319,6 +324,8 @@
       <span>${p.gen > 0 ? `Gen ${p.gen} · ` : ''}${escapeHtml(relationToRoot(p))}</span>
     `;
 
+    const canCenterFan = Boolean(p.ancestor && (p.fatherId || p.motherId));
+    const isCurrentFanRoot = state.fanRootId === p.id;
     let html = `
       <h2 class="drawer-title">${escapeHtml(p.name)}</h2>
       ${p.role ? `<p class="drawer-subtitle">${escapeHtml(p.role)}</p>` : ''}
@@ -327,6 +334,15 @@
         <span class="meta-pill">${escapeHtml(branch.label)}</span>
         ${p.fromOurResearch ? '<span class="meta-pill">Consensus addition</span>' : ''}
       </div>
+      ${canCenterFan && !isCurrentFanRoot ? `
+        <div class="drawer-focus-bar">
+          <button type="button" class="action-btn drawer-focus-btn" id="centerFanBtn">Center fan on ${escapeHtml(p.shortName)}</button>
+        </div>
+      ` : isCurrentFanRoot && p.id !== data.rootId ? `
+        <div class="drawer-focus-bar">
+          <button type="button" class="action-btn drawer-focus-btn" id="resetFanRootBtn">Reset fan to Jytte &amp; Lis</button>
+        </div>
+      ` : ''}
 
       <div class="fact-grid">
         <div>
@@ -480,6 +496,20 @@
       btn.addEventListener('click', () => openScanLightbox(scan.file, `${p.name} — ${scan.label}`));
     });
 
+    const centerFanBtn = document.getElementById('centerFanBtn');
+    if (centerFanBtn) {
+      centerFanBtn.addEventListener('click', () => {
+        focusFanRoot(p.id, { switchToFan: true });
+        openPersonDrawer(p.id);
+      });
+    }
+    const resetFanRootBtn = document.getElementById('resetFanRootBtn');
+    if (resetFanRootBtn) {
+      resetFanRootBtn.addEventListener('click', () => {
+        focusFanRoot(data.rootId, { switchToFan: true });
+        openPersonDrawer(p.id);
+      });
+    }
     const jumpPlaceBtn = document.getElementById('jumpPlaceBtn');
     if (jumpPlaceBtn) {
       jumpPlaceBtn.addEventListener('click', () => switchView('places'));
@@ -585,6 +615,85 @@
   }
 
   // =========================================================================
+  // FAN FOCUS DRILL-DOWN & BREADCRUMB TRAIL
+  // =========================================================================
+  function findAncestorPath(targetId) {
+    if (targetId === data.rootId) return [byId.get(data.rootId)].filter(Boolean);
+    const queue = [[data.rootId]];
+    const seen = new Set([data.rootId]);
+    while (queue.length) {
+      const path = queue.shift();
+      const cur = byId.get(path[path.length - 1]);
+      if (!cur) continue;
+      for (const nextId of [cur.fatherId, cur.motherId]) {
+        if (!nextId || seen.has(nextId) || !byId.has(nextId)) continue;
+        const nextPath = [...path, nextId];
+        if (nextId === targetId) return nextPath.map(id => byId.get(id)).filter(Boolean);
+        seen.add(nextId);
+        queue.push(nextPath);
+      }
+    }
+    return [byId.get(data.rootId), byId.get(targetId)].filter(Boolean);
+  }
+
+  function updateFanBreadcrumb() {
+    const show = state.view === 'fan' && state.fanRootId !== data.rootId;
+    fanBreadcrumb.hidden = !show;
+    if (!show) return;
+
+    const path = findAncestorPath(state.fanRootId);
+    const current = path[path.length - 1];
+    const currentBranchColor = (data.branches[current.branch] || data.branches.root).color;
+
+    // Show concise trail when deep: Root › … › Parent › Current
+    const items = path.length <= 4
+      ? path
+      : [path[0], { ellipsis: true, skipped: path.slice(1, -2) }, path[path.length - 2], current];
+
+    let html = items.map((item, idx) => {
+      const sep = idx > 0 ? '<span class="fan-crumb-sep" aria-hidden="true">›</span>' : '';
+      if (item.ellipsis) {
+        const titles = item.skipped.map(p => p.shortName).join(' › ');
+        return `${sep}<span class="fan-crumb-sep" title="${escapeHtml(titles)}">…</span>`;
+      }
+      if (idx === items.length - 1) {
+        return `${sep}<span class="fan-crumb-current" aria-current="location"><span class="branch-dot" style="background:${currentBranchColor}"></span><span>${escapeHtml(item.shortName)}</span></span>`;
+      }
+      const label = item.id === data.rootId ? 'Jytte & Lis' : item.shortName;
+      return `${sep}<button type="button" class="fan-crumb-btn" data-fan-crumb="${item.id}">${escapeHtml(label)}</button>`;
+    }).join('');
+
+    html += `<button type="button" class="fan-crumb-reset" data-fan-crumb="${data.rootId}" aria-label="Reset fan to Jytte and Lis">Reset</button>`;
+    fanBreadcrumb.innerHTML = html;
+
+    fanBreadcrumb.querySelectorAll('[data-fan-crumb]').forEach(btn => {
+      btn.addEventListener('click', () => focusFanRoot(btn.dataset.fanCrumb));
+    });
+  }
+
+  function focusFanRoot(personId, { switchToFan = false } = {}) {
+    const p = byId.get(personId);
+    if (!p) return;
+    if (personId !== data.rootId && !p.fatherId && !p.motherId) {
+      liveStatus.textContent = `${p.name} has no earlier documented parents to expand.`;
+      return;
+    }
+    state.fanRootId = personId;
+    state.hoveredId = null;
+    tooltip.hidden = true;
+    state.transforms.fan = { x: 0, y: 0, k: 1 };
+    if (switchToFan && state.view !== 'fan') {
+      switchView('fan');
+    } else {
+      updateFanBreadcrumb();
+      render();
+    }
+    liveStatus.textContent = personId === data.rootId
+      ? 'Reset fan chart to Jytte and Lis'
+      : `Fan chart centered on ${p.name}`;
+  }
+
+  // =========================================================================
   // VIEW SWITCHING & SLIDING TAB INDICATOR
   // =========================================================================
   function updateTabIndicator() {
@@ -601,9 +710,10 @@
     storyView.hidden = !isStory;
     ancestorsControl.hidden = isFan || isStory;
     fanControls.hidden = !isFan;
+    updateFanBreadcrumb();
 
     if (isFan) {
-      rightHint.innerHTML = '<span class="hatch-chip" aria-hidden="true"></span><span>In research / monograph</span>';
+      rightHint.innerHTML = '<span class="hatch-chip" aria-hidden="true"></span><span>In research · Double-click any wedge to focus</span>';
     } else if (state.view === 'places') {
       rightHint.textContent = 'Recorded places · Natural Earth';
     } else if (!state.ancestorsOnly) {
@@ -820,6 +930,23 @@
   fanDepthSelect.addEventListener('change', () => {
     state.fanDepth = Number(fanDepthSelect.value);
     render();
+  });
+
+  fanLayoutBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const mode = btn.dataset.fanLayout;
+      if (state.fanLayout === mode) return;
+      state.fanLayout = mode;
+      fanLayoutBtns.forEach(b => {
+        const active = b.dataset.fanLayout === mode;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      liveStatus.textContent = mode === 'compact'
+        ? 'Fan layout set to Compact (leaf-weighted)'
+        : 'Fan layout set to Strict binary pedigree';
+      render();
+    });
   });
 
   playBtn.addEventListener('click', togglePlayback);

@@ -42,7 +42,11 @@
       </div>
 
       <!-- Fan-specific controls (Fan view only) -->
-      <div id="fanControls" class="context-control" hidden>
+      <div id="fanControls" class="context-control fan-controls" hidden>
+        <div class="segmented-control" role="group" aria-label="Fan wedge spacing">
+          <button type="button" class="segmented-btn is-active" data-fan-layout="compact" aria-pressed="true" title="Scale wedges proportionally to known ancestors so outer generations stay wide and clickable">Compact</button>
+          <button type="button" class="segmented-btn" data-fan-layout="strict" aria-pressed="false" title="Classic binary pedigree halving (each generation halves its parent’s angle)">Strict</button>
+        </div>
         <label class="select-wrap" aria-label="Generation depth">
           <select id="fanDepthSelect" class="minimal-select">
             <option value="15">All (15)</option>
@@ -71,6 +75,9 @@
   <!-- Main Visualization Stage -->
   <main id="stage" class="stage" tabindex="-1">
     <svg id="vizSvg" class="viz-svg" role="img" aria-label="Interactive ancestor visualization starting from Jytte and Lis (née Larsen)"></svg>
+
+    <!-- Fan Focus Breadcrumb Bar (shown when drilled down on an ancestor) -->
+    <nav id="fanBreadcrumb" class="fan-breadcrumb" aria-label="Fan focus trail" hidden></nav>
 
     <!-- Floating Zoom Toolbar -->
     <div class="zoom-toolbar" role="group" aria-label="Zoom and view controls">

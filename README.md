@@ -1,6 +1,6 @@
 # Jytte & Lis — Family Tree (Primary to 1661 · Monograph to 1400)
 
-Interactive five-view genealogy visualizer starting from the two sisters **Jytte Mathiesen (née Larsen)** and **Lis Hørlyk Petersen (née Larsen)**, tracing all four grandparent lineages across **15 generations (195 direct ancestors · 227 documented relatives · 48 plotted parishes · 67 archived primary parish & census scans)** across Denmark, Schleswig, and Sweden. All links before Simon Knudsen’s 1661 Halk marriage rest on named regional monographs (*Slægten Ytzen*, including its documented 1410–1520 gap `[D]`).
+Interactive five-view genealogy visualizer starting from the two sisters **Jytte Mathiesen (née Larsen)** and **Lis Hørlyk Petersen (née Larsen)**, tracing all four grandparent lineages across **15 generations (195 direct ancestors · 226 documented relatives · 48 plotted parishes · 67 archived primary parish & census scans)** across Denmark, Schleswig, and Sweden. All links before Simon Knudsen’s 1661 Halk marriage rest on named regional monographs (*Slægten Ytzen*, including its documented 1410–1520 gap `[D]`).
 
 ## Four Grandparent Branches
 
@@ -19,7 +19,7 @@ Every disagreement between Gemini’s original tree and Claude’s 34-point arch
 
 ## Views & Controls
 
-- **Fan (`4`):** 180° semicircular pedigree fan chart with generation depth selector (`5 / 7 / 10 / All 15`) and diagonal hatching (`///`) on monograph/open bridges.
+- **Fan (`4`):** 180° semicircular pedigree fan chart with **Compact (leaf-weighted)** & **Strict pedigree** spacing modes, double-click / drawer **Center fan here** drill-down with breadcrumb trail, generation depth selector (`5 / 7 / 10 / All 15`), curved vector selection/focus highlights, and diagonal hatching (`///`) on monograph/open bridges.
 - **Tree (`2`):** Botanical upward-growing ancestor tree with Male (`■`) / Female (`●`) shapes, GPS confidence line styles (`A` solid, `B` dashed, `C` dotted, `D` archival gap), and pedigree-collapse paths.
 - **Family (`1`):** Concentric radial constellation across 15 generations (`1st`–`14th` ancestor rings), with an `Ancestors only` toggle to reveal both sisters’ husbands, children, aunts, uncles, and cousins.
 - **Places (`3`):** Offline **Natural Earth 50m** Nordic vector map with zoom-aware parish clustering, multi-branch donut rings, and lineage migration arcs.

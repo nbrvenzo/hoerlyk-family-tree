@@ -151,31 +151,50 @@ window.VIZ_ENGINES = (() => {
     });
     svg.appendChild(gViewport);
 
-    const rootId = data.rootId;
-    const rootPerson = byId.get(rootId);
-    const maxDepth = Math.min(state.fanDepth || 15, 14);
+    const focusRootId = state.fanRootId && byId.has(state.fanRootId) ? state.fanRootId : data.rootId;
+    const rootPerson = byId.get(focusRootId);
+    const isDrilledDown = focusRootId !== data.rootId;
+    const isCompact = (state.fanLayout || 'compact') === 'compact';
+    const maxDepthLimit = Math.max(1, Math.min((state.fanDepth || 15) - 1, 14));
+
+    // Measure actual reachable depth under focusRootId so drilling down fills the entire 180° semicircle
+    function getMaxRing(personId, ring) {
+      const p = byId.get(personId);
+      if (!p || ring >= maxDepthLimit) return ring;
+      let best = ring;
+      if (p.fatherId && byId.has(p.fatherId)) best = Math.max(best, getMaxRing(p.fatherId, ring + 1));
+      if (p.motherId && byId.has(p.motherId)) best = Math.max(best, getMaxRing(p.motherId, ring + 1));
+      return best;
+    }
+    const maxReachable = Math.max(
+      1,
+      rootPerson.fatherId && byId.has(rootPerson.fatherId) ? getMaxRing(rootPerson.fatherId, 1) : 0,
+      rootPerson.motherId && byId.has(rootPerson.motherId) ? getMaxRing(rootPerson.motherId, 1) : 0
+    );
+    const maxDepth = Math.min(maxDepthLimit, maxReachable);
 
     const marginBottom = 104;
-    const marginTop = 22;
-    const maxR = Math.min((width - 64) / 2, height - marginBottom - marginTop);
+    const marginTop = isDrilledDown ? 54 : 22;
+    const maxR = Math.max(120, Math.min((width - 64) / 2, height - marginBottom - marginTop));
     const cx = width / 2;
     const cy = Math.min(height - marginBottom, marginTop + maxR + 8);
-    const hubR = Math.max(24, Math.min(32, maxR * 0.082));
+    const hubR = Math.max(28, Math.min(isDrilledDown ? 42 : 34, maxR * 0.095));
 
-    // Soft pale 180° semicircular architectural backdrop (exact signature of Tiago's Fan view)
+    // Soft pale 180° semicircular architectural backdrop
     gViewport.appendChild(el('path', {
       d: annularSectorPath(cx, cy, hubR, maxR, Math.PI, Math.PI * 2),
       fill: '#f6f7f8',
       stroke: 'none'
     }));
 
-    // Compute tapered ring radii: generous core rings 1–9, sleek spire rings 10–15
+    // Compute tapered ring radii: balanced rings for shallow/focused fans, spacious outer rings in Compact mode
     const weights = [];
     for (let ring = 1; ring <= maxDepth; ring++) {
-      if (ring <= 2) weights.push(1.48);
-      else if (ring <= 5) weights.push(1.32);
-      else if (ring <= 9) weights.push(1.12);
-      else weights.push(0.68);
+      if (maxDepth <= 6) weights.push(1.15);
+      else if (ring <= 2) weights.push(1.42);
+      else if (ring <= 5) weights.push(1.26);
+      else if (ring <= 9) weights.push(1.08);
+      else weights.push(isCompact ? 0.88 : 0.68);
     }
     const totalW = weights.reduce((a, b) => a + b, 0);
     const ringBounds = [hubR];
@@ -185,7 +204,25 @@ window.VIZ_ENGINES = (() => {
       ringBounds.push(acc);
     }
 
-    // Build recursive pedigree slots: slot = { person, ring, a0, a1, inheritedBranch }
+    // Memoized leaf weights for Compact (leaf-weighted) layout (structure-based so timeline stays steady)
+    const weightMemo = new Map();
+    function weightOf(personId, ring) {
+      const key = `${personId}:${ring}`;
+      if (weightMemo.has(key)) return weightMemo.get(key);
+      const p = byId.get(personId);
+      if (!p) return 0;
+      if (ring >= maxDepth) {
+        weightMemo.set(key, 1);
+        return 1;
+      }
+      const fW = p.fatherId && byId.has(p.fatherId) ? weightOf(p.fatherId, ring + 1) : 0;
+      const mW = p.motherId && byId.has(p.motherId) ? weightOf(p.motherId, ring + 1) : 0;
+      const res = Math.max(1, fW + mW);
+      weightMemo.set(key, res);
+      return res;
+    }
+
+    // Build recursive pedigree slots: slot = { person, ring, a0, a1, branch }
     const slots = [];
     const activeLineage = state.hoveredId
       ? getLineageSet(state.hoveredId, byId, childrenMap)
@@ -202,58 +239,137 @@ window.VIZ_ENGINES = (() => {
         slots.push({ person: p, ring, a0, a1, branch: br });
       }
       if (ring < maxDepth) {
-        const mid = (a0 + a1) / 2;
-        if (p.fatherId) {
-          visit(p.fatherId, ring + 1, a0, mid, br);
-        }
-        if (p.motherId) {
-          visit(p.motherId, ring + 1, mid, a1, br);
+        const hasF = Boolean(p.fatherId && byId.has(p.fatherId));
+        const hasM = Boolean(p.motherId && byId.has(p.motherId));
+        if (isCompact) {
+          const fW = hasF ? weightOf(p.fatherId, ring + 1) : 0;
+          const mW = hasM ? weightOf(p.motherId, ring + 1) : 0;
+          if (fW > 0 && mW > 0) {
+            const split = a0 + ((a1 - a0) * fW) / (fW + mW);
+            visit(p.fatherId, ring + 1, a0, split, br);
+            visit(p.motherId, ring + 1, split, a1, br);
+          } else if (fW > 0) {
+            visit(p.fatherId, ring + 1, a0, a1, br);
+          } else if (mW > 0) {
+            visit(p.motherId, ring + 1, a0, a1, br);
+          }
+        } else {
+          const mid = (a0 + a1) / 2;
+          if (hasF) visit(p.fatherId, ring + 1, a0, mid, br);
+          if (hasM) visit(p.motherId, ring + 1, mid, a1, br);
         }
       }
     }
 
-    // Root sits in center hub; father (Poul) takes left 90°, mother (Karen) takes right 90°
-    if (rootPerson.fatherId) visit(rootPerson.fatherId, 1, Math.PI, Math.PI * 1.5, 'larsen');
-    if (rootPerson.motherId) visit(rootPerson.motherId, 1, Math.PI * 1.5, Math.PI * 2, 'horlyk');
+    // Root sits in center hub; allocate 180° across father & mother
+    const rootHasF = Boolean(rootPerson.fatherId && byId.has(rootPerson.fatherId));
+    const rootHasM = Boolean(rootPerson.motherId && byId.has(rootPerson.motherId));
+    const fatherFallback = rootPerson.branch === 'root' ? 'larsen' : rootPerson.branch;
+    const motherFallback = rootPerson.branch === 'root' ? 'horlyk' : rootPerson.branch;
+    if (isCompact) {
+      const fW = rootHasF ? weightOf(rootPerson.fatherId, 1) : 0;
+      const mW = rootHasM ? weightOf(rootPerson.motherId, 1) : 0;
+      if (fW > 0 && mW > 0) {
+        const split = Math.PI + (Math.PI * fW) / (fW + mW);
+        visit(rootPerson.fatherId, 1, Math.PI, split, fatherFallback);
+        visit(rootPerson.motherId, 1, split, Math.PI * 2, motherFallback);
+      } else if (fW > 0) {
+        visit(rootPerson.fatherId, 1, Math.PI, Math.PI * 2, fatherFallback);
+      } else if (mW > 0) {
+        visit(rootPerson.motherId, 1, Math.PI, Math.PI * 2, motherFallback);
+      }
+    } else {
+      if (rootHasF) visit(rootPerson.fatherId, 1, Math.PI, Math.PI * 1.5, fatherFallback);
+      if (rootHasM) visit(rootPerson.motherId, 1, Math.PI * 1.5, Math.PI * 2, motherFallback);
+    }
 
-    // Draw concentric wedges
+    // Compute non-overlapping expanded hit-target bounds per ring for ultra-narrow Strict-mode wedges
+    const slotsByRing = new Map();
     for (const s of slots) {
-      const r0 = ringBounds[s.ring - 1];
-      const r1 = ringBounds[s.ring];
-      const pathD = annularSectorPath(cx, cy, r0, r1, s.a0, s.a1);
-      const p = s.person;
+      if (!slotsByRing.has(s.ring)) slotsByRing.set(s.ring, []);
+      slotsByRing.get(s.ring).push(s);
+    }
+    for (const ringSlots of slotsByRing.values()) {
+      ringSlots.sort((a, b) => a.a0 - b.a0);
+      for (let i = 0; i < ringSlots.length; i++) {
+        const s = ringSlots[i];
+        const r0 = ringBounds[s.ring - 1];
+        const r1 = ringBounds[s.ring];
+        const midR = (r0 + r1) / 2;
+        const screenArc = midR * (s.a1 - s.a0) * transform.k;
+        if (screenArc < 16) {
+          const wantPadRad = ((16 - screenArc) / 2) / (midR * transform.k);
+          const prevEnd = i > 0 ? ringSlots[i - 1].a1 : Math.PI;
+          const nextStart = i < ringSlots.length - 1 ? ringSlots[i + 1].a0 : Math.PI * 2;
+          const leftPad = Math.min(wantPadRad, Math.max(0, (s.a0 - prevEnd) * 0.46));
+          const rightPad = Math.min(wantPadRad, Math.max(0, (nextStart - s.a1) * 0.46));
+          if (leftPad > 0.0005 || rightPad > 0.0005) {
+            s.hitA0 = s.a0 - leftPad;
+            s.hitA1 = s.a1 + rightPad;
+          }
+        }
+      }
+    }
 
-      const isSelected = state.selectedId === p.id;
-      const dimmedByBranch = state.branchFilter && !matchesBranchFilter(p, state);
-      const dimmedByHover = activeLineage && !activeLineage.has(p.id);
-      const isDimmed = dimmedByBranch || dimmedByHover;
+    const invK = 1 / Math.max(0.6, Math.pow(transform.k, 0.72));
+    const gWedges = el('g', { class: 'fan-wedges-layer' });
+    const gSelectionOverlay = el('g', { class: 'fan-selection-layer', 'pointer-events': 'none' });
+    const gFocusOverlay = el('g', { class: 'fan-focus-layer', 'pointer-events': 'none' });
+    gViewport.appendChild(gWedges);
+    gViewport.appendChild(gSelectionOverlay);
+    gViewport.appendChild(gFocusOverlay);
 
-      const gWedge = el('g', {
-        class: `viz-wedge${isDimmed ? ' is-dimmed' : ''}`,
-        tabindex: 0,
-        role: 'button',
-        'aria-label': `${p.name}, generation ${p.gen}, ${p.birthDisplay || ''}`
-      });
+    function renderArcHighlight(container, pathD, fill, p, s, r0, r1, strokeColor) {
+      const midR = (r0 + r1) / 2;
+      const midA = (s.a0 + s.a1) / 2;
+      const screenArc = midR * (s.a1 - s.a0) * transform.k;
+      const haloW = Math.min(5.2, Math.max(3.2, 4.6 * invK));
+      const ringW = Math.min(3.0, Math.max(1.8, 2.6 * invK));
 
-      const fill = p.branch === 'root' ? '#e7eaee' : wedgeFillColor(s.branch, s.ring, data);
-      gWedge.appendChild(el('path', {
+      // Outer white knockout halo + dark outer ring, then crisp fill on top so thin wedges are NEVER swallowed!
+      container.appendChild(el('path', {
         d: pathD,
-        fill,
-        stroke: isSelected ? '#111315' : '#ffffff',
-        'stroke-width': isSelected ? 1.8 : 0.9
+        fill: 'none',
+        stroke: '#ffffff',
+        'stroke-width': haloW.toFixed(2),
+        'stroke-linejoin': 'round'
       }));
-
-      // Overlay subtle diagonal hatch for [C] or [D] leads (matching "Em investigação")
-      if (p.grade === 'D' || p.grade === 'C') {
-        gWedge.appendChild(el('path', {
+      container.appendChild(el('path', {
+        d: pathD,
+        fill: 'none',
+        stroke: strokeColor,
+        'stroke-width': ringW.toFixed(2),
+        'stroke-linejoin': 'round'
+      }));
+      if (fill) {
+        container.appendChild(el('path', {
           d: pathD,
-          fill: 'url(#hatchPattern)',
-          opacity: p.grade === 'D' ? 0.95 : 0.42,
-          'pointer-events': 'none'
+          fill,
+          stroke: 'none'
+        }));
+        if (p.grade === 'D' || p.grade === 'C') {
+          container.appendChild(el('path', {
+            d: pathD,
+            fill: 'url(#hatchPattern)',
+            opacity: p.grade === 'D' ? 0.95 : 0.42
+          }));
+        }
+      }
+      // In Strict mode, add a tiny aligned outer dot beacon when the needle is narrower than 3.5px
+      if (screenArc < 3.5) {
+        const [bx, by] = polar(cx, cy, r1 + 5.5 * invK, midA);
+        container.appendChild(el('circle', {
+          cx: bx.toFixed(2),
+          cy: by.toFixed(2),
+          r: (3.2 * invK).toFixed(2),
+          fill: strokeColor,
+          stroke: '#ffffff',
+          'stroke-width': (1.4 * invK).toFixed(2)
         }));
       }
+    }
 
-      // Compute smart wedge label (tangential for wide inner wedges, radial for deeper wedges)
+    function appendWedgeLabel(container, p, s, r0, r1) {
       const midA = (s.a0 + s.a1) / 2;
       const midR = (r0 + r1) / 2;
       const arcLen = midR * (s.a1 - s.a0);
@@ -261,7 +377,7 @@ window.VIZ_ENGINES = (() => {
       const [lx, ly] = polar(cx, cy, midR, midA);
 
       const useTangential = arcLen > radThick * 1.15 && arcLen >= 34;
-      const useRadial = !useTangential && arcLen >= 9.5 && radThick >= 22;
+      const useRadial = !useTangential && arcLen >= 8.5 && radThick >= 20;
 
       if (useTangential) {
         let deg = (midA * 180) / Math.PI + 90;
@@ -295,17 +411,17 @@ window.VIZ_ENGINES = (() => {
           const dy = shown.length === 1 ? 0 : idx === 0 ? -fontSize * 0.56 : fontSize * 1.12;
           textEl.appendChild(el('tspan', { x: lx.toFixed(1), dy: dy.toFixed(1) }, line));
         });
-        gWedge.appendChild(textEl);
+        container.appendChild(textEl);
       } else if (useRadial) {
         // Flip left-side radial labels 180° so text is always right-side-up
         let deg = (midA * 180) / Math.PI;
         if (deg > 90 && deg < 270) deg += 180;
-        const fontSize = Math.min(9.2, Math.max(6.2, arcLen * 0.62));
+        const fontSize = Math.min(9.2, Math.max(6.2, arcLen * 0.58));
         const maxChars = Math.max(4, Math.floor((radThick - 6) / (fontSize * 0.55)));
         const labelText = p.shortName.length > maxChars
           ? p.shortName.slice(0, Math.max(3, maxChars - 1)) + '…'
           : p.shortName;
-        gWedge.appendChild(el('text', {
+        container.appendChild(el('text', {
           x: lx.toFixed(1),
           y: ly.toFixed(1),
           class: 'svg-fan-label',
@@ -315,6 +431,83 @@ window.VIZ_ENGINES = (() => {
           transform: `rotate(${deg.toFixed(1)} ${lx.toFixed(1)} ${ly.toFixed(1)})`
         }, labelText));
       }
+    }
+
+    // Draw concentric wedges
+    for (const s of slots) {
+      const r0 = ringBounds[s.ring - 1];
+      const r1 = ringBounds[s.ring];
+      const pathD = annularSectorPath(cx, cy, r0, r1, s.a0, s.a1);
+      const p = s.person;
+
+      const isSelected = state.selectedId === p.id;
+      const dimmedByBranch = state.branchFilter && !matchesBranchFilter(p, state);
+      const dimmedByHover = activeLineage && !activeLineage.has(p.id);
+      const isDimmed = dimmedByBranch || dimmedByHover;
+      const canFocus = Boolean(p.fatherId || p.motherId);
+
+      const gWedge = el('g', {
+        class: `viz-wedge${isDimmed ? ' is-dimmed' : ''}`,
+        tabindex: 0,
+        role: 'button',
+        'aria-label': `${p.name}, generation ${p.gen}${p.birthDisplay ? `, ${p.birthDisplay}` : ''}${canFocus ? '. Double-click or press Shift+Enter to center fan here' : ''}`
+      });
+
+      // Invisible non-overlapping expanded hit target for narrow Strict-mode needles
+      if (s.hitA0 !== undefined && s.hitA1 !== undefined) {
+        gWedge.appendChild(el('path', {
+          d: annularSectorPath(cx, cy, r0, r1, s.hitA0, s.hitA1),
+          fill: 'transparent',
+          stroke: 'none'
+        }));
+      }
+
+      const midR = (r0 + r1) / 2;
+      const arcLen = midR * (s.a1 - s.a0);
+      const sepStrokeW = Math.min(0.95 * invK, Math.max(0.2 * invK, arcLen * 0.22));
+      const fill = p.branch === 'root' ? '#e7eaee' : wedgeFillColor(s.branch, s.ring, data);
+
+      gWedge.appendChild(el('path', {
+        d: pathD,
+        fill,
+        stroke: '#ffffff',
+        'stroke-width': sepStrokeW.toFixed(2)
+      }));
+
+      // Overlay subtle diagonal hatch for [C] or [D] leads
+      if (p.grade === 'D' || p.grade === 'C') {
+        gWedge.appendChild(el('path', {
+          d: pathD,
+          fill: 'url(#hatchPattern)',
+          opacity: p.grade === 'D' ? 0.95 : 0.42,
+          'pointer-events': 'none'
+        }));
+      }
+
+      // Inline vector focus ring fallback (follows exact curved wedge arc on :focus-visible)
+      gWedge.appendChild(el('path', {
+        d: pathD,
+        class: 'wedge-focus-halo',
+        fill: 'none',
+        stroke: '#ffffff',
+        'stroke-width': (3.8 * invK).toFixed(2),
+        'stroke-linejoin': 'round'
+      }));
+      gWedge.appendChild(el('path', {
+        d: pathD,
+        class: 'wedge-focus-ring',
+        fill: 'none',
+        stroke: '#111315',
+        'stroke-width': (1.9 * invK).toFixed(2),
+        'stroke-linejoin': 'round'
+      }));
+
+      appendWedgeLabel(gWedge, p, s, r0, r1);
+
+      if (isSelected) {
+        renderArcHighlight(gSelectionOverlay, pathD, fill, p, s, r0, r1, '#111315');
+        appendWedgeLabel(gSelectionOverlay, p, s, r0, r1);
+      }
 
       gWedge.addEventListener('pointerenter', (e) => callbacks.onHoverPerson(p.id, e));
       gWedge.addEventListener('pointermove', (e) => callbacks.onMoveTooltip(e));
@@ -323,43 +516,87 @@ window.VIZ_ENGINES = (() => {
         e.stopPropagation();
         callbacks.onSelectPerson(p.id);
       });
+      gWedge.addEventListener('dblclick', (e) => {
+        e.stopPropagation();
+        if (canFocus && callbacks.onFocusFanRoot) {
+          callbacks.onFocusFanRoot(p.id);
+        }
+      });
+      gWedge.addEventListener('focus', () => {
+        gFocusOverlay.innerHTML = '';
+        if (gWedge.matches(':focus-visible')) {
+          renderArcHighlight(gFocusOverlay, pathD, fill, p, s, r0, r1, '#111315');
+          appendWedgeLabel(gFocusOverlay, p, s, r0, r1);
+        }
+      });
+      gWedge.addEventListener('blur', () => {
+        gFocusOverlay.innerHTML = '';
+      });
       gWedge.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
+        if (e.key === 'Enter' && e.shiftKey && canFocus && callbacks.onFocusFanRoot) {
+          e.preventDefault();
+          callbacks.onFocusFanRoot(p.id);
+        } else if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
           callbacks.onSelectPerson(p.id);
         }
       });
 
-      gViewport.appendChild(gWedge);
+      gWedges.appendChild(gWedge);
     }
 
-    // Center solid dark Root Hub for Jytte & Lis
+    // Center dark Hub (Jytte & Lis by default, or focused ancestor when drilled down)
+    const hubBranchColor = (data.branches[rootPerson.branch] || data.branches.root).color;
     const gHub = el('g', {
       class: 'viz-node',
       tabindex: 0,
       role: 'button',
-      'aria-label': `${rootPerson.name} (Root)`
+      'aria-label': isDrilledDown
+        ? `${rootPerson.name} (Fan center — double-click to reset to Jytte and Lis)`
+        : `${rootPerson.name} (Root)`
     });
+    gHub.appendChild(el('circle', {
+      cx: cx.toFixed(1),
+      cy: cy.toFixed(1),
+      r: (hubR + 3.5).toFixed(1),
+      class: 'hub-focus-ring',
+      fill: 'none',
+      stroke: '#111315',
+      'stroke-width': '2'
+    }));
     gHub.appendChild(el('circle', {
       cx: cx.toFixed(1),
       cy: cy.toFixed(1),
       r: hubR.toFixed(1),
       fill: '#111315',
-      stroke: '#ffffff',
-      'stroke-width': 2
+      stroke: isDrilledDown ? hubBranchColor : '#ffffff',
+      'stroke-width': isDrilledDown ? 2.8 : 2
     }));
     const hubText = el('text', {
       x: cx.toFixed(1),
       y: cy.toFixed(1),
       fill: '#ffffff',
-      'font-size': '10.5px',
+      'font-size': isDrilledDown ? '9.5px' : '10.5px',
       'font-weight': '600',
       'text-anchor': 'middle',
       'dominant-baseline': 'central',
       'pointer-events': 'none'
     });
-    hubText.appendChild(el('tspan', { x: cx.toFixed(1), dy: '-5.5' }, 'Jytte'));
-    hubText.appendChild(el('tspan', { x: cx.toFixed(1), dy: '12' }, '& Lis'));
+    if (!isDrilledDown) {
+      hubText.appendChild(el('tspan', { x: cx.toFixed(1), dy: '-5.5' }, 'Jytte'));
+      hubText.appendChild(el('tspan', { x: cx.toFixed(1), dy: '12' }, '& Lis'));
+    } else {
+      const words = rootPerson.shortName.split(' ');
+      const line1 = words[0].slice(0, 11);
+      const rest = words.slice(1).join(' ');
+      const line2 = rest ? (rest.length > 11 ? rest.slice(0, 10) + '…' : rest) : '';
+      if (line2) {
+        hubText.appendChild(el('tspan', { x: cx.toFixed(1), dy: '-5.5' }, line1));
+        hubText.appendChild(el('tspan', { x: cx.toFixed(1), dy: '11.5' }, line2));
+      } else {
+        hubText.appendChild(el('tspan', { x: cx.toFixed(1), dy: '0' }, line1));
+      }
+    }
     gHub.appendChild(hubText);
 
     gHub.addEventListener('pointerenter', (e) => callbacks.onHoverPerson(rootPerson.id, e));
@@ -368,6 +605,18 @@ window.VIZ_ENGINES = (() => {
     gHub.addEventListener('click', (e) => {
       e.stopPropagation();
       callbacks.onSelectPerson(rootPerson.id);
+    });
+    gHub.addEventListener('dblclick', (e) => {
+      e.stopPropagation();
+      if (isDrilledDown && callbacks.onFocusFanRoot) {
+        callbacks.onFocusFanRoot(data.rootId);
+      }
+    });
+    gHub.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        callbacks.onSelectPerson(rootPerson.id);
+      }
     });
     gViewport.appendChild(gHub);
   }

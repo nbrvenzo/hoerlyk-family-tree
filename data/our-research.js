@@ -353,7 +353,6 @@
     dorthe_sophie_christensdatter: { links: [DEATH_CATHRINE_1816] },
 
     // Jensen (West Jutland & Burkal)
-    marie_guldberg_1890: { findings: [{ differs: true, text: 'This is probably Jensine Marie herself, not a sister. In the 1911 scan the birth date reads 3 Jun 1890, not 17 Jun, and the birthplace is Dybe. Jensine Marie was born in Dybe on 3 Jun 1889, and the 1901 census lists only one daughter called Marie. Kept pending user approval to merge.' }], links: [CENSUS_1911_OSE, CENSUS_1901_VINDING] },
     kathrine_guldberg_1882: { findings: [{ text: 'Consensus (Claude): Re-reading the 1911 Øse scan confirmed “Pathre (Petrea) K. Jensen, 13 Mar 1892, Fanø” (matching 1901 Vinding census “Petrea, 1892, Fanø”), correcting earlier misread “Kathrine, 1882, Trans”.' }], links: [CENSUS_1911_OSE, CENSUS_1901_VINDING] },
     jens_nejrup_guldberg_1894: { findings: [{ text: 'Born 8 Aug in Esbjerg. The 4 Oct 1908 Øse confirmation (Link-Lives 14-4641088) gives 1894 (age 14), the 1901 Vinding census gives 1895, and the 1911 Øse scan reads 8/8 1896. His Esbjerg birth entry will settle the exact year.' }], links: [CENSUS_1911_OSE, CENSUS_1901_VINDING] },
     valdemar_guldberg_1897: { findings: [{ text: 'Consensus (Claude): Re-reading the 1911 Øse scan confirmed “25/5 1898, Esbjerg” (matching 1901 Vinding census “1898, Esbjerg”), correcting earlier misread 28 May 1897, Dybe.' }], links: [CENSUS_1911_OSE, CENSUS_1901_VINDING] },
