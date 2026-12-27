@@ -1,7 +1,7 @@
 /**
  * Archival Artifacts & Curated Timeline Stories
- * Combines all 67 archived primary parish & census scans with 39 family-book and
- * archival photographs, verified transcriptions, interactive zoom callouts, and 38
+ * Combines all 67 archived primary parish & census scans with 66 family-book and
+ * archival photographs, verified transcriptions, interactive zoom callouts, and 45
  * chronological timeline stories (1400–2020) grounded strictly in verified sources.
  */
 window.ARCHIVE_DATA = (() => {
@@ -2093,6 +2093,589 @@ window.ARCHIVE_DATA = (() => {
       },
       archiveUrl: 'https://arkiv.dk/vis/2218822',
       citation: '1978 · Kolding Stadsarkiv (B31257)'
+    },
+
+    // Wave 2 — Kolding life, milk wagon, barbershop, Gesten aerial & every ancestral parish
+    {
+      id: 'archive_sstarup_kirke',
+      src: 'story/archive/sstarup-kirke-haderslev.jpg',
+      thumb: 'story/archive/sstarup-kirke-haderslev.jpg',
+      title: 'Sønder Starup Kirke by Haderslev Fjord',
+      dateDisplay: '1910–1915',
+      year: 1709,
+      kind: 'photo',
+      kindLabel: 'Archival postcard',
+      parish: 'Sønder Starup Sogn, Haderslev Amt',
+      branch: 'horlyk',
+      grade: 'A',
+      peopleIds: ['dorothea_jorgensdatter', 'niels_sorensen_lunding', 'lucia_maria_scholer', 'soren_nielsen_ravn', 'nis_nissen_brorsbol'],
+      summary: 'Postcard postmarked 1915 (“Westerriis mit Starup Kirche”) showing Sønder Starup’s white medieval church on Haderslev Fjord — where five archived folios trace Dorothea Jørgensdatter (1707–1758), Lucia Maria Schøler’s 1714 baptism, Søren Nielsen Ravn’s 1715 baptism, and Nis Nissen’s Brorsbøl roots.',
+      parsedText: {
+        original: 'Starup Kirke ved Haderslev fjord, 1910–1915 (poststempel 1915): ”Westerriis mit Starup Kirche”. Forlag L. Johannsen, Haderslev. (B32887, Historie Haderslev)',
+        translation: '1915 fjord-side postcard looking across Haderslev Fjord to Sønder Starup Kirke (Historie Haderslev B32887) — the parish church anchoring the Lunding, Vandling, and Brorsbøl maternal ancestors.'
+      },
+      highlights: [
+        { label: 'Sønder Starup Kirke standing on the shore of Haderslev Fjord', x: 62, y: 12, w: 18, h: 19 }
+      ],
+      archiveUrl: 'https://arkiv.dk/vis/4388493',
+      citation: '1910–1915 · Historie Haderslev (B32887)'
+    },
+    {
+      id: 'archive_osby_kirke',
+      src: 'story/archive/osby-kirke-1912.jpg',
+      thumb: 'story/archive/osby-kirke-1912.jpg',
+      title: 'Øsby Kirke & rectory',
+      dateDisplay: '1910–1914',
+      year: 1720,
+      kind: 'photo',
+      kindLabel: 'Archival postcard',
+      parish: 'Øsby Sogn, Haderslev Amt',
+      branch: 'horlyk',
+      grade: 'A',
+      peopleIds: ['hans_nissen_fallesen', 'lauritz_hansen_fallsen', 'birthe_lauritzdatter', 'kirsten_laudsdatter'],
+      summary: '1914 postcard of Øsby Kirke and the parish rectory (photo: Wilhelm Schützsack) — the church of 90-year-old farmer Hans Nissen Fallesen (d. 1771) and his son Sandemand Lauritz Hansen Fallsen of Råd (1720–1806).',
+      parsedText: {
+        original: 'Øsby kirke (Øsby Kirkevej 11) og Øsby præstegård (Øsby Nedergade 20), postkort dateret 1914. Fotograf: Wilhelm Schützsack. (B9559, Historie Haderslev)',
+        translation: 'Pre-WWI postcard of Øsby Kirke and rectory (Wilhelm Schützsack, 1914, Historie Haderslev B9559), the parish church of the Fallesen family in Råd.'
+      },
+      archiveUrl: 'https://arkiv.dk/vis/1026225',
+      citation: '1910–1914 · Wilhelm Schützsack · Historie Haderslev (B9559)'
+    },
+    {
+      id: 'archive_snissum_kirke',
+      src: 'story/archive/snissum-kirke.jpg',
+      thumb: 'story/archive/snissum-kirke.jpg',
+      title: 'Sønder Nissum Kirke & West Jutland coast',
+      dateDisplay: 'Sønder Nissum',
+      year: 1714,
+      kind: 'photo',
+      kindLabel: 'Archival postcard',
+      parish: 'Sønder Nissum Sogn, Ringkøbing Amt',
+      branch: 'jensen',
+      grade: 'A',
+      peopleIds: ['maren_christensdatter_pilgaard', 'christen_christensen_pilgaard', 'marie_kirstine_pedersen'],
+      summary: 'Postcard featuring Sønder Nissum Kirke beside the coastal dunes of Husby, Fjand, and Thorsminde — the North Sea parish of Pilgård (1690–1714) and Marie Kirstine Pedersen’s 1856 birthplace Nørreklit.',
+      parsedText: {
+        original: 'Parti fra Husby, Sdr. Nissum kirke, Fjand og Thorsminde. (B2319, Ulfborg-Vemb Lokalhistoriske Arkiv)',
+        translation: 'Coastal postcard showing Sønder Nissum Kirke and its neighboring North Sea dune settlements (Ulfborg-Vemb Lokalarkiv B2319).'
+      },
+      archiveUrl: 'https://arkiv.dk/vis/2625610',
+      citation: 'Ulfborg-Vemb Lokalhistoriske Arkiv (B2319)'
+    },
+    {
+      id: 'archive_ulfborg_kirke',
+      src: 'story/archive/ulfborg-kirke-1905.jpg',
+      thumb: 'story/archive/ulfborg-kirke-1905.jpg',
+      title: 'Ulfborg Kirke in West Jutland',
+      dateDisplay: '1900–1910',
+      year: 1750,
+      kind: 'photo',
+      kindLabel: 'Archival photograph',
+      parish: 'Ulfborg Sogn, Ringkøbing Amt',
+      branch: 'jensen',
+      grade: 'A',
+      peopleIds: ['mette_kirstine_andersdatter', 'henrich_poulsen_ulfkaer', 'lorentz_peter_pedersen', 'mariane_ulfkjaer'],
+      summary: 'Ulfborg Kirke around 1900–1910 — the parish of Ulfkjær (1750 three-generation baptism) and the northern home where borderland carpenter Lorentz Peter Pedersen settled (“3. Lorenz Peter i Ulborg”).',
+      parsedText: {
+        original: 'Ulfborg Kirke, 6990 Ulfborg, ca. 1900–1910. (B3094, Ulfborg-Vemb Lokalhistoriske Arkiv)',
+        translation: 'Early 1900s photograph of Ulfborg Kirke (Ulfborg-Vemb Lokalarkiv B3094), parish church of the Ulfkjær and Pedersen lines.'
+      },
+      archiveUrl: 'https://arkiv.dk/vis/4773122',
+      citation: '1900–1910 · Ulfborg-Vemb Lokalhistoriske Arkiv (B3094)'
+    },
+    {
+      id: 'archive_hejls_kirke',
+      src: 'story/archive/hejls-kirke-1903.jpg',
+      thumb: 'story/archive/hejls-kirke-1903.jpg',
+      title: 'Hejls Kirke',
+      dateDisplay: '1900–1906',
+      year: 1759,
+      kind: 'photo',
+      kindLabel: 'Archival photograph',
+      parish: 'Hejls Sogn, Vejle Amt',
+      branch: 'schjonnemann',
+      grade: 'A',
+      peopleIds: ['catharina_hartvig_1759', 'claus_hartvig', 'mette_hansdatter_hejls'],
+      summary: 'Hejls Kirke south of Kolding — the parish where smallholder Claus Hansen Hartvig buried eldest son Jochum and baptized daughter Catharina on facing folios in 1759.',
+      parsedText: {
+        original: 'Hejls Kirke, Kolding Stadsarkiv (B42710).',
+        translation: 'Archival view of Hejls Kirke (Kolding Stadsarkiv B42710), birthplace parish of Catharina Clausdatter Hartvig in 1759.'
+      },
+      archiveUrl: 'https://arkiv.dk/vis/2214848',
+      citation: 'Kolding Stadsarkiv (B42710)'
+    },
+    {
+      id: 'archive_dalby_kirke',
+      src: 'story/archive/dalby-kirke-1950.jpg',
+      thumb: 'story/archive/dalby-kirke-1950.jpg',
+      title: 'Dalby Kirke south of Kolding',
+      dateDisplay: 'ca. 1950',
+      year: 1811,
+      kind: 'photo',
+      kindLabel: 'Archival photograph',
+      parish: 'Dalby Sogn, Vejle Amt',
+      branch: 'schjonnemann',
+      grade: 'A',
+      peopleIds: ['peder_lauritzen_skionnemand', 'lauritz_jensen_skionnemand', 'mette_hansdatter_hartwig'],
+      summary: 'Dalby Kirke just south of Kolding — where Lauritz Jensen Skjønnemand married Mette Hansdatter Hartwig in 1802 and baptized son Peder in 1811 under the underlined family surname.',
+      parsedText: {
+        original: 'Dalby Kirke, ca. 1950. (B13226, Kolding Stadsarkiv)',
+        translation: 'Dalby Kirke near Tved south of Kolding (ca. 1950, Kolding Stadsarkiv B13226), ancestral parish of the Schjønnemann line.'
+      },
+      archiveUrl: 'https://arkiv.dk/vis/2438024',
+      citation: 'ca. 1950 · Kolding Stadsarkiv (B13226)'
+    },
+    {
+      id: 'archive_dalby_tvedgaard',
+      src: 'story/archive/dalby-tvedgaard-1947.jpg',
+      thumb: 'story/archive/dalby-tvedgaard-1947.jpg',
+      title: 'Tvedgård in Tved, Dalby Sogn',
+      dateDisplay: '1947',
+      year: 1802,
+      kind: 'photo',
+      kindLabel: 'Archival photograph',
+      parish: 'Tved, Dalby Sogn, Vejle Amt',
+      branch: 'schjonnemann',
+      grade: 'A',
+      peopleIds: ['lauritz_jensen_skionnemand', 'mette_hansdatter_hartwig', 'peder_lauritzen_skionnemand'],
+      summary: '1947 Royal Library photograph of Tvedgård in Tved, Dalby parish — the rural village where parish bailiff Hans Hansen and farmer Lauritz Jensen Skjønnemand lived.',
+      parsedText: {
+        original: 'Kolding, Tvedgaard, Tved, Dalby sogn matr. nr. 3a i Tved, 1947. Billedet er fra Det Kgl. Bibliotek. (B50555, Kolding Stadsarkiv)',
+        translation: 'Tvedgård in the village of Tved, Dalby parish, 1947 (Kolding Stadsarkiv / Royal Library B50555) — home village of the early Schjønnemann farmers.'
+      },
+      archiveUrl: 'https://arkiv.dk/vis/2205169',
+      citation: '1947 · Det Kgl. Bibliotek / Kolding Stadsarkiv (B50555)'
+    },
+    {
+      id: 'archive_burkal_kirke',
+      src: 'story/archive/burkal-kirke-1900.jpg',
+      thumb: 'story/archive/burkal-kirke-1900.jpg',
+      title: 'Burkal Kirke near the southern border',
+      dateDisplay: 'ca. 1900',
+      year: 1868,
+      kind: 'photo',
+      kindLabel: 'Archival photograph',
+      parish: 'Burkal Sogn, Tønder Amt',
+      branch: 'jensen',
+      grade: 'A',
+      peopleIds: ['anna_catharina_klingenberg', 'lorentz_peter_pedersen'],
+      summary: 'Two views of Burkal Kirke before the 1906 inn fire — the southern borderland parish of Jyndevad where Anna Catharina Klingenberg’s 1868 obituary named surviving son “3. Lorenz Peter i Ulborg”.',
+      parsedText: {
+        original: 'Burkal Kirke, Burkal Kirkevej 2, omkring 1900 (før kroen brændte i 1906): set sydfra og nordfra. (B8, Burkal Sogns Lokalarkiv)',
+        translation: 'Turn-of-the-century views of Burkal Kirke in Tønder Amt (ca. 1900, Burkal Lokalarkiv B8), home parish of Lorentz Peter Pedersen and his mother Anna Catharina Klingenberg.'
+      },
+      archiveUrl: 'https://arkiv.dk/vis/6405940',
+      citation: 'ca. 1900 · Burkal Sogns Lokalarkiv (B8)'
+    },
+    {
+      id: 'archive_fjaltring_kirke',
+      src: 'story/archive/fjaltring-kirke-1940.jpg',
+      thumb: 'story/archive/fjaltring-kirke-1940.jpg',
+      title: 'Fjaltring Kirke on the North Sea',
+      dateDisplay: '1930–1960',
+      year: 1885,
+      kind: 'photo',
+      kindLabel: 'Archival photograph',
+      parish: 'Fjaltring Sogn, Ringkøbing Amt',
+      branch: 'jensen',
+      grade: 'A',
+      peopleIds: ['christen_guldberg_jensen', 'marie_kirstine_pedersen'],
+      summary: 'Fjaltring Kirke near the cliffs of Bovbjerg — where mason Christen Guldberg Jensen and Marie Kirstine Pedersen married on 30 October 1885.',
+      parsedText: {
+        original: 'Fjaltring kirke, 1930–1960. (B377, Fjaltring-Trans Lokalarkiv)',
+        translation: 'Coastal parish church of Fjaltring in West Jutland (Fjaltring-Trans Lokalarkiv B377), where Christen Guldberg Jensen wed Marie Kirstine Pedersen in 1885.'
+      },
+      archiveUrl: 'https://arkiv.dk/vis/2511053',
+      citation: '1930–1960 · Fjaltring-Trans Lokalarkiv (B377)'
+    },
+    {
+      id: 'archive_egtved_kirke',
+      src: 'story/archive/egtved-kirke-1920.jpg',
+      thumb: 'story/archive/egtved-kirke-1920.jpg',
+      title: 'Egtved Kirke & old rectory',
+      dateDisplay: 'ca. 1920',
+      year: 1890,
+      kind: 'photo',
+      kindLabel: 'Archival photograph',
+      parish: 'Egtved Sogn, Vejle Amt',
+      branch: 'schjonnemann',
+      grade: 'A',
+      peopleIds: ['anna_johanne_schjonnemann', 'maren_jensen_1864', 'johanne_jensdatter_1829', 'jens_pedersen_1826'],
+      summary: 'Egtved Kirke and the old rectory (demolished 1929) around 1920 — where Maren Jensen (1864) and Anna Johanne Schjønnemann (1890) were baptized, and where Johanne (“Hanne”) Jensdatter was buried on 13 June 1901.',
+      parsedText: {
+        original: 'Egtved Kirke set fra syd og Egtved Præstegård set fra haven (nedrevet 1929), ca. 1920. (B142, Egtved Lokalhistoriske Arkiv)',
+        translation: 'Egtved Kirke and its demolished 19th-century rectory around 1920 (Egtved Lokalarkiv B142) — the parish church of the Schjønnemann and Stagelund ancestors.'
+      },
+      archiveUrl: 'https://arkiv.dk/vis/4948411',
+      citation: 'ca. 1920 · Egtved Lokalhistoriske Arkiv (B142)'
+    },
+    {
+      id: 'archive_horlyk_domaenegaard_1899',
+      src: 'story/archive/horlyk-domaenegaard-1899.jpg',
+      thumb: 'story/archive/horlyk-domaenegaard-1899.jpg',
+      title: 'Domænegården Hørlyk (1899 postcard)',
+      dateDisplay: '18 Mar 1899',
+      year: 1899,
+      kind: 'photo',
+      kindLabel: 'Archival postcard',
+      parish: 'Hørlyk / Skrydstrup near Hammelev',
+      branch: 'horlyk',
+      grade: 'A',
+      peopleIds: ['laurids_horlyk_1880', 'laurits_horlyk_1853', 'cathrine_marie_christensdatter'],
+      summary: 'Four-panel Prussian-era postcard postmarked 18 March 1899 titled “Königl. Domäne Horlyk b. Woyens” (photo: Andreas Andersen Juul) — the historic estate beside Hammelev and Vojens that gave the Hørlyk family its surname.',
+      parsedText: {
+        original: 'Skrydstrup, Hørlyk: Postkort med motiver fra domænegården Hørlyk ved Skrydstrup (”Königl. Domäne Horlyk b. Woyens”). Poststemplet 18. marts 1899. Fotograf: Andreas Andersen Juul. (B78345, Museum Sønderjyllands Mediearkiv)',
+        translation: 'Four-panel postcard of the royal domain estate Hørlyk near Vojens and Hammelev, postmarked 18 March 1899 (Andreas Andersen Juul, Museum Sønderjylland B78345), documenting the namesake place of the Hørlyk lineage during Prussian rule.'
+      },
+      highlights: [
+        { label: '1899 title banner — “Königl. Domäne Horlyk b. Woyens.”', x: 10, y: 47, w: 46, h: 7 }
+      ],
+      archiveUrl: 'https://arkiv.dk/vis/5556432',
+      citation: '18 Mar 1899 · Andreas Andersen Juul · Museum Sønderjylland (B78345)'
+    },
+    {
+      id: 'archive_ladby_gade_1930',
+      src: 'story/archive/ladby-gade-1930.jpg',
+      thumb: 'story/archive/ladby-gade-1930.jpg',
+      title: 'Village road through Ladby on Funen',
+      dateDisplay: 'ca. 1930',
+      year: 1895,
+      kind: 'photo',
+      kindLabel: 'Archival photograph',
+      parish: 'Ladby, Kølstrup Sogn, Odense Amt',
+      branch: 'larsen',
+      grade: 'A',
+      peopleIds: ['lars_povelsen_1807', 'kirstine_hansdatter_1808', 'mette_cathrine_larsen', 'paul_larsen_1866'],
+      summary: 'The village road through Ladby on Funen (Kerteminde–Odense highway) ca. 1925–1935 — the Funen village where tailor Lars Povlsen lived for 86 years (1808–1895) and where grandson Poul Larsen was born in 1866.',
+      parsedText: {
+        original: 'Gadeparti fra Ladby (Landevejen Kerteminde–Odense), ca. 1925–1935. (B266, Kølstrup Sogns Lokalhistoriske Arkiv)',
+        translation: 'Street scene in Ladby, Kølstrup parish on Funen, ca. 1930 (Kølstrup Lokalarkiv B266) — ancestral home of the Larsen paternal line.'
+      },
+      archiveUrl: 'https://arkiv.dk/vis/856866',
+      citation: 'ca. 1930 · Kølstrup Sogns Lokalhistoriske Arkiv (B266)'
+    },
+    {
+      id: 'archive_ose_kirke_1900',
+      src: 'story/archive/ose-kirke-1900.jpg',
+      thumb: 'story/archive/ose-kirke-1900.jpg',
+      title: 'Øse Kirke, old school & inn',
+      dateDisplay: '1890–1910',
+      year: 1914,
+      kind: 'photo',
+      kindLabel: 'Archival photograph',
+      parish: 'Øse Sogn, Ribe Amt',
+      branch: 'jensen',
+      grade: 'A',
+      peopleIds: ['laurids_horlyk_1880', 'jensine_marie_jensen', 'christen_guldberg_jensen', 'marie_kirstine_pedersen'],
+      summary: 'Øse Kirke with the old parish school and Øse inn on the right, photographed 1890–1910 — right before mason Christen Guldberg Jensen’s family settled in Øse (1911 census) and Jensine Marie married Laurids Hørlyk in this church on 8 May 1914.',
+      parsedText: {
+        original: 'Øse kirke og den gamle skole, 1890–1910. Degnen drev ved siden af lærergerningen landbrug. Til højre ses Øse kro med kørestald. (B3215, Øse Sognearkiv)',
+        translation: 'Øse Kirke, schoolhouse, and village inn around 1900 (Øse Sognearkiv B3215) — where Laurids Hørlyk of Kolding married Jensine Marie Jensen on 8 May 1914.'
+      },
+      archiveUrl: 'https://arkiv.dk/vis/7143014',
+      citation: '1890–1910 · Øse Sognearkiv (B3215)'
+    },
+    {
+      id: 'archive_vonsild_sydbaner_1911',
+      src: 'story/archive/vonsild-sydbaner-1911.jpg',
+      thumb: 'story/archive/vonsild-sydbaner-1911.jpg',
+      title: 'Opening of Kolding Sydbaner at Vonsild Station',
+      dateDisplay: '1911–1912',
+      year: 1912,
+      kind: 'photo',
+      kindLabel: 'Archival photograph',
+      parish: 'Vonsild Sogn, Vejle Amt',
+      branch: 'schjonnemann',
+      grade: 'A',
+      peopleIds: ['anna_johanne_schjonnemann', 'poul_larsen', 'laurids_horlyk_1880'],
+      summary: 'Garland-draped steam locomotives KS 3 and KS 4 opening the Kolding Sydbaner line at Vonsild Station in 1911–1912 — the very railway line that ran straight past Ågade 3 in Kolding, and the village of Poul’s 1917 godfather, grocer Kristian Schønnemann.',
+      parsedText: {
+        original: 'Vonsild St. Banens Aabning, 1911–1912: Damplokomotiverne KS 3 og KS 4 i forspand ved åbningen af Kolding Sydbaners linie mod Vamdrup. Fotograf: Købmand Rasmussen, Vonsild. (B83005, Kolding Stadsarkiv)',
+        translation: 'Double-headed steam locomotives opening Kolding Sydbaner at Vonsild Station in 1911–1912 (Kolding Stadsarkiv B83005). This line linked Vonsild (home of godfather uncle Kristian Schønnemann) directly into Ågade in Kolding.'
+      },
+      archiveUrl: 'https://arkiv.dk/vis/2207691',
+      citation: '1911–1912 · Købmand Rasmussen · Kolding Stadsarkiv (B83005)'
+    },
+    {
+      id: 'archive_bramdrup_kirke_1914',
+      src: 'story/archive/bramdrup-kirke-1914.jpg',
+      thumb: 'story/archive/bramdrup-kirke-1914.jpg',
+      title: 'Bramdrup Kirke (exterior & interior)',
+      dateDisplay: '1914',
+      year: 1916,
+      kind: 'photo',
+      kindLabel: 'Archival postcard',
+      parish: 'Nørre Bramdrup Sogn, Vejle Amt',
+      branch: 'larsen',
+      grade: 'A',
+      peopleIds: ['carl_gustav_larsen', 'anna_johanne_schjonnemann', 'poul_larsen'],
+      summary: '1914 postcard of Nørre Bramdrup Kirke showing both exterior and interior (photo: Øyvind Hede) — just two years before Carl Gustav Larsen and Anna Johanne Schjønnemann walked down this aisle on 2 November 1916.',
+      parsedText: {
+        original: 'Nørre Bramdrup sogn. Postkort af Bramdrup Kirke 1914 — kirken indefra og udefra med den gamle del af kirkegården. Fotograf: Øyvind Hede, Bramdrupdam. (B36180, Kolding Stadsarkiv)',
+        translation: 'Two-panel 1914 postcard of Bramdrup Kirke (Øyvind Hede, Kolding Stadsarkiv B36180), where coachman Carl Gustav Larsen and Anna Johanne Schjønnemann wed on 2 November 1916 while both worked at Hvidsminde.'
+      },
+      archiveUrl: 'https://arkiv.dk/vis/2202922',
+      citation: '1914 · Øyvind Hede · Kolding Stadsarkiv (B36180)'
+    },
+    {
+      id: 'archive_bramdrup_hvidsminde',
+      src: 'story/archive/bramdrup-hvidsminde.jpg',
+      thumb: 'story/archive/bramdrup-hvidsminde.jpg',
+      title: 'Hvidsminde manor in Bramdrup',
+      dateDisplay: 'Bramdrupskovvej 20',
+      year: 1916,
+      kind: 'photo',
+      kindLabel: 'Archival photograph',
+      parish: 'Nørre Bramdrup, Kolding',
+      branch: 'larsen',
+      grade: 'A',
+      peopleIds: ['carl_gustav_larsen', 'anna_johanne_schjonnemann'],
+      summary: 'The classical manor Hvidsminde (Bramdrupskovvej 20, built 1804–05, attributed to architect C. F. Hansen) — the estate where Carl Gustav Larsen and Anna Johanne Schjønnemann both worked when they married in Bramdrup on 2 November 1916.',
+      parsedText: {
+        original: 'Hviidsminde, Bramdrupskovvej 20, Kolding (1992, fotograf Åge Lund Jensen). Hvidsminde er opført i 1804–1805 og er formentlig tegnet af C. F. Hansen. (B51049, Kolding Stadsarkiv)',
+        translation: 'Hvidsminde estate on Bramdrupskovvej 20 in Nørre Bramdrup (Kolding Stadsarkiv B51049), where Carl Gustav Larsen and Anna Johanne Schjønnemann were employed at the time of their 1916 marriage.'
+      },
+      archiveUrl: 'https://arkiv.dk/vis/2221910',
+      citation: 'Bramdrupskovvej 20 · Åge Lund Jensen · Kolding Stadsarkiv (B51049)'
+    },
+    {
+      id: 'archive_kolding_sct_nicolai_1915',
+      src: 'story/archive/kolding-sct-nicolai-1915.jpg',
+      thumb: 'story/archive/kolding-sct-nicolai-1915.jpg',
+      title: 'Kolding Sct. Nicolai Kirke',
+      dateDisplay: '1915',
+      year: 1917,
+      kind: 'photo',
+      kindLabel: 'Archival photograph',
+      parish: 'Kolding Skt. Nikolaj Sogn',
+      branch: 'root',
+      grade: 'A',
+      peopleIds: ['poul_larsen', 'karen_horlyk', 'erna_horlyk', 'aage_horlyk', 'laurits_larsen_1923'],
+      summary: 'Sct. Nicolai Kirke in central Kolding in 1915 — the church where Poul Andreas Larsen (1917), Karen Marie Hørlyk (1919), Erna (1914), Aage (1917), and Laurits (1923) were all baptized.',
+      parsedText: {
+        original: 'Kolding. Sct. Nicolai Kirke, 1915. (B17433, Kolding Stadsarkiv)',
+        translation: 'Sct. Nicolai Kirke in Kolding photographed in 1915 (Kolding Stadsarkiv B17433) — the baptismal church of both Poul Larsen and Karen Hørlyk.'
+      },
+      archiveUrl: 'https://arkiv.dk/vis/2645899',
+      citation: '1915 · Kolding Stadsarkiv (B17433)'
+    },
+    {
+      id: 'archive_odis_kirke_1920',
+      src: 'story/archive/odis-kirke-1920.jpg',
+      thumb: 'story/archive/odis-kirke-1920.jpg',
+      title: 'Ødis Kirke south of Kolding',
+      dateDisplay: 'ca. 1920',
+      year: 1918,
+      kind: 'photo',
+      kindLabel: 'Archival photograph',
+      parish: 'Ødis Sogn, Vejle Amt',
+      branch: 'larsen',
+      grade: 'A',
+      peopleIds: ['paul_larsen_1866', 'mathilde_gustavsdatter', 'carl_gustav_larsen'],
+      summary: 'Ødis Kirke seen from the south around 1920 — the parish south of Kolding where grandfather Poul Larsen and Swedish-born Mathilde farmed when they rode into Kolding to stand godparents at baby Poul’s 1917 baptism.',
+      parsedText: {
+        original: 'Ødis Kirke set fra syd, ca. 1920. (B30688, Lokalhistorisk Arkiv i Vamdrup)',
+        translation: 'Ødis Kirke around 1920 (Vamdrup Lokalarkiv B30688), home parish of farmer Poul Larsen and Mathilde Gustavsdotter.'
+      },
+      archiveUrl: 'https://arkiv.dk/vis/2479335',
+      citation: 'ca. 1920 · Lokalhistorisk Arkiv i Vamdrup (B30688)'
+    },
+    {
+      id: 'archive_kolding_akseltorv_1922',
+      src: 'story/archive/kolding-akseltorv-1922.jpg',
+      thumb: 'story/archive/kolding-akseltorv-1922.jpg',
+      title: 'Kolding Akseltorv market square',
+      dateDisplay: 'ca. 1920–1925',
+      year: 1922,
+      kind: 'photo',
+      kindLabel: 'Archival photograph',
+      parish: 'Akseltorv, Kolding',
+      branch: 'root',
+      grade: 'A',
+      peopleIds: ['carl_gustav_larsen', 'laurids_horlyk_1880', 'poul_larsen', 'karen_horlyk'],
+      summary: 'Bustling Akseltorv in the heart of Kolding around 1920–1925 — the growing market town that drew all four ancestral lines together from Funen, Sweden, South Jutland, and the North Sea coast.',
+      parsedText: {
+        original: 'Kolding. Akseltorv, ca. 1920–1925. (B21284, Kolding Stadsarkiv)',
+        translation: 'Akseltorv market square in central Kolding around 1920 (Kolding Stadsarkiv B21284), as Poul and Karen grew up in the town.'
+      },
+      archiveUrl: 'https://arkiv.dk/vis/2212030',
+      citation: 'ca. 1920–1925 · Kolding Stadsarkiv (B21284)'
+    },
+    {
+      id: 'archive_kolding_banegaard_1928',
+      src: 'story/archive/kolding-banegaard-1928.jpg',
+      thumb: 'story/archive/kolding-banegaard-1928.jpg',
+      title: 'Kolding Banegård & station square',
+      dateDisplay: '1928',
+      year: 1928,
+      kind: 'photo',
+      kindLabel: 'Archival postcard',
+      parish: 'Banegårdspladsen, Kolding',
+      branch: 'root',
+      grade: 'A',
+      peopleIds: ['carl_gustav_larsen', 'laurids_horlyk_1880', 'poul_larsen', 'karen_horlyk'],
+      summary: '1928 postcard illustration by Christian Tom Petersen of Kolding’s main railway station and station square — gateway for craftsmen, coachmen, and families converging on Kolding.',
+      parsedText: {
+        original: 'Kolding. Postkort med tegning af Kolding Banegård med Banegårdspladsen, datostemplet 1928. Tegning af Christian Tom Petersen. (B15210, Kolding Stadsarkiv)',
+        translation: 'Illustrated 1928 postcard of Kolding railway station by Christian Tom Petersen (Kolding Stadsarkiv B15210).'
+      },
+      archiveUrl: 'https://arkiv.dk/vis/2208957',
+      citation: '1928 · Christian Tom Petersen · Kolding Stadsarkiv (B15210)'
+    },
+    {
+      id: 'archive_kolding_barbersalon_1935',
+      src: 'story/archive/kolding-barbersalon-1935.jpg',
+      thumb: 'story/archive/kolding-barbersalon-1935.jpg',
+      title: 'A 1930s Kolding barbershop interior',
+      dateDisplay: 'ca. 1935',
+      year: 1935,
+      kind: 'photo',
+      kindLabel: 'Archival photograph',
+      parish: 'Østergade 5, Kolding',
+      branch: 'larsen',
+      grade: 'A',
+      peopleIds: ['poul_larsen', 'karen_horlyk'],
+      summary: 'Panoramic ca. 1935 interior of Schønnebecks Eftf. Barber & Frisørsalon at Østergade 5 in Kolding — right around the corner from Munkegade, showing the exact world of mirrors, reclining barber chairs, and tall stoves where young barber Poul Larsen worked before opening his own salon in Gesten.',
+      parsedText: {
+        original: 'Kolding. Interiør fra Barber og frisør Salonen, Schønnebecks Eftf., Østergade 5, ca. 1935. (B978, Kolding Stadsarkiv)',
+        translation: '1930s Kolding barbershop interior at Østergade 5 (Kolding Stadsarkiv B978), just steps from Munkegade where young barber Poul Larsen met Karen Marie Hørlyk.'
+      },
+      archiveUrl: 'https://arkiv.dk/vis/2437318',
+      citation: 'ca. 1935 · Kolding Stadsarkiv (B978)'
+    },
+    {
+      id: 'archive_kolding_langelinie_1937',
+      src: 'story/archive/kolding-langelinie-1937.jpg',
+      thumb: 'story/archive/kolding-langelinie-1937.jpg',
+      title: 'Houses on Langelinie, Kolding',
+      dateDisplay: 'Dec 1937',
+      year: 1937,
+      kind: 'photo',
+      kindLabel: 'Archival photograph',
+      parish: 'Langelinie & Borgergade, Kolding',
+      branch: 'larsen',
+      grade: 'A',
+      peopleIds: ['carl_gustav_larsen', 'poul_larsen', 'anne_marie_fredslund', 'laurits_larsen_1923'],
+      summary: 'Winter 1937 view of Langelinie and adjacent Borgergade 15–19 — the exact neighborhood where widowed Carl Gustav Larsen lived with 3-year-old Poul in 1921, where half-brother Laurits was born at Langelinie 12 in 1923, and just steps from Borgergade 10.',
+      parsedText: {
+        original: 'Kolding. Vesterhus, Borgergade 15–17–19, Katrinegade 2 — Husene på Langelinie, julen 1937. Fotograf: Knudsen & Jochumsen? (B15254, Kolding Stadsarkiv)',
+        translation: 'Christmas 1937 photograph of the houses on Langelinie and Borgergade in Kolding (Kolding Stadsarkiv B15254) — Carl Gustav Larsen’s neighborhood from 1921 onward.'
+      },
+      archiveUrl: 'https://arkiv.dk/vis/2214604',
+      citation: 'Dec 1937 · Kolding Stadsarkiv (B15254)'
+    },
+    {
+      id: 'archive_anna_horlyk_1943',
+      src: 'story/archive/hammelev-anna-horlyk-1943.jpg',
+      thumb: 'story/archive/hammelev-anna-horlyk-1943.jpg',
+      title: 'Wedding of Anna Hørlyk of Hammelev',
+      dateDisplay: '3 Oct 1943',
+      year: 1943,
+      kind: 'photo',
+      kindLabel: 'Archival portrait',
+      parish: 'Hammelev, Haderslev Amt',
+      branch: 'horlyk',
+      grade: 'B',
+      peopleIds: ['laurids_horlyk_1880', 'laurits_horlyk_1853'],
+      summary: 'Wedding portrait of Anna Hørlyk of Hammelev and Jens Christian Johansen Erbs on 3 October 1943 (Ellens Foto, Haderslev) — documenting the extended Hammelev Hørlyk branch that remained in the ancestral parish.',
+      parsedText: {
+        original: 'Brudeparret Anna Hørlyk, Hammelev og Jens Christian Johansen Erbs, 3. oktober 1943. Fotograf: Ellens Foto, Haderslev. (B20761, Lokalhistorisk Arkiv for Vojens-området)',
+        translation: 'Wedding portrait from 3 October 1943 of Anna Hørlyk of Hammelev (Vojens Lokalarkiv B20761), from the Hammelev Hørlyk family branch.'
+      },
+      archiveUrl: 'https://arkiv.dk/vis/5750741',
+      citation: '3 Oct 1943 · Ellens Foto · Vojens Lokalarkiv (B20761)'
+    },
+    {
+      id: 'archive_kolding_horfabrik_1955',
+      src: 'story/archive/kolding-horfabrik-schonemann-1955.jpg',
+      thumb: 'story/archive/kolding-horfabrik-schonemann-1955.jpg',
+      title: 'Kolding Hørfabrik staff (with Schønnemann)',
+      dateDisplay: 'ca. 1955',
+      year: 1955,
+      kind: 'photo',
+      kindLabel: 'Archival photograph',
+      parish: 'Mosevej, Kolding',
+      branch: 'schjonnemann',
+      grade: 'B',
+      peopleIds: ['anna_johanne_schjonnemann', 'andreas_peter_schonemann'],
+      summary: 'Staff group portrait at Kolding Hørfabrik on Mosevej ca. 1955, naming a “Schønnemann” (10th from left) among Kolding’s industrial workers — from the distinctive Kolding/Dalby Schjønnemann family.',
+      parsedText: {
+        original: 'Kolding Hørfabrik, Mosevej, ca. 1955. Personer fra venstre: Hans Jørgen Bergh, Erling Christensen, Svend Staub, Leo Nielsen, Niels Dam, Nis, Ukendt, F. Damberg, Jacobsen, Schønnemann, Påske, Birthe, Johannes Jensen, Johannes Nissen, Arne Jensen, Ole Hansen. (B6479, Kolding Stadsarkiv)',
+        translation: 'Staff photograph at Kolding Hørfabrik on Mosevej ca. 1955 (Kolding Stadsarkiv B6479), listing a Schønnemann among the workers.'
+      },
+      archiveUrl: 'https://arkiv.dk/vis/2645777',
+      citation: 'ca. 1955 · Kolding Stadsarkiv (B6479)'
+    },
+    {
+      id: 'archive_gesten_soes_aerial_1960',
+      src: 'story/archive/gesten-soes-butik-1960.jpg',
+      thumb: 'story/archive/gesten-soes-butik-1960.jpg',
+      title: 'Aerial view of Otto Søes’s Købmandsgård, Gesten',
+      dateDisplay: 'ca. 1959–1965',
+      year: 1959,
+      kind: 'photo',
+      kindLabel: 'Archival aerial photograph',
+      parish: 'Tværgade 19, Gesten',
+      branch: 'root',
+      grade: 'A',
+      peopleIds: ['poul_larsen', 'karen_horlyk', 'sisters_lis_jytte'],
+      summary: 'Crystal-clear aerial photograph of grocer Otto Søes’s large red-brick Købmandsgård right beside Gesten Station. Shows the exact 1st-floor apartment windows directly above the ground-floor grocery shop where Poul, Karen, Lis, and Jytte lived during their Gesten years.',
+      parsedText: {
+        original: 'Otto Søes’ købmandsbutik (Købmandsgården, Tværgade 19) ved Gesten Station, ca. 1959–1970. (F137, Gesten Sognearkiv)',
+        translation: 'Aerial view of Otto Søes’s Købmandsgård and adjacent Gesten Station (Gesten Sognearkiv F137). The large brick building at center housed the grocery shop downstairs and Poul and Karen’s family apartment upstairs on the first floor.'
+      },
+      highlights: [
+        { label: 'Købmandsgården (Tværgade 19) — Otto Søes’s shop downstairs & Poul and Karen’s 1st-floor apartment above', x: 28, y: 50, w: 26, h: 21 },
+        { label: 'Gesten Station right across the square', x: 52, y: 65, w: 36, h: 30 }
+      ],
+      archiveUrl: 'https://arkiv.dk/vis/7352582',
+      citation: 'ca. 1959–1970 · Gesten Sognearkiv (F137)'
+    },
+    {
+      id: 'archive_kolding_helligkorsgade_1960',
+      src: 'story/archive/kolding-helligkorsgade-1960.jpg',
+      thumb: 'story/archive/kolding-helligkorsgade-1960.jpg',
+      title: 'Helligkorsgade at Christmas (before Føtex)',
+      dateDisplay: 'Dec 1960',
+      year: 1960,
+      kind: 'photo',
+      kindLabel: 'Archival photograph',
+      parish: 'Helligkorsgade, Kolding',
+      branch: 'root',
+      grade: 'A',
+      peopleIds: ['poul_larsen', 'karen_horlyk'],
+      summary: 'Kolding Folkeblad Christmas photograph of Helligkorsgade in December 1960 — five years before Føtex opened on this street and reshaped central Kolding’s small grocers and kiosks.',
+      parsedText: {
+        original: 'Helligkorsgade, Kolding. Juleudsmykning 1960. Til højre Østergades udmunding. Fotograf: Kolding Folkeblad. (B15339, Kolding Stadsarkiv)',
+        translation: 'Christmas lights along Helligkorsgade in December 1960 (Kolding Folkeblad, Kolding Stadsarkiv B15339), showing Kolding’s main shopping street just before Føtex arrived in 1965.'
+      },
+      archiveUrl: 'https://arkiv.dk/vis/2214862',
+      citation: 'Dec 1960 · Kolding Folkeblad · Kolding Stadsarkiv (B15339)'
+    },
+    {
+      id: 'archive_kolding_maelkemand_1968',
+      src: 'story/archive/kolding-maelkemand-1968.jpg',
+      thumb: 'story/archive/kolding-maelkemand-1968.jpg',
+      title: 'Horse-drawn milk wagon in Kolding',
+      dateDisplay: '1968',
+      year: 1968,
+      kind: 'photo',
+      kindLabel: 'Archival photograph',
+      parish: 'Kolding (Dreyersvej / Borthigsgade)',
+      branch: 'root',
+      grade: 'A',
+      peopleIds: ['poul_larsen', 'karen_horlyk', 'sisters_lis_jytte'],
+      summary: 'Kolding milkman with his horse-drawn wagon stacked with milk bottle crates in 1968 — bringing to life Lena’s cherished family-book memory of running outside Poul and Karen’s kiosk to feed the milk-wagon horse a piece of old white bread.',
+      parsedText: {
+        original: 'Kolding. Mælkemand med hestevogn, 1968 (Dreyersvej / Borthigsgade). (B35711, Kolding Stadsarkiv)',
+        translation: 'A Kolding milkman standing beside his horse-drawn delivery wagon in 1968 (Kolding Stadsarkiv B35711) — matching the daily morning milk deliveries outside Sct. Jørgens Gade 33 remembered by granddaughter Lena.'
+      },
+      highlights: [
+        { label: 'The milk-wagon horse — fed old white bread on morning rounds', x: 18, y: 17, w: 37, h: 68 },
+        { label: 'Milk crates & Kolding milkman on morning delivery', x: 48, y: 11, w: 35, h: 60 }
+      ],
+      archiveUrl: 'https://arkiv.dk/vis/2228217',
+      citation: '1968 · Kolding Stadsarkiv (B35711)'
     }
   ];
 
@@ -2287,6 +2870,17 @@ window.ARCHIVE_DATA = (() => {
       artifactFile: 'scans/sondernissum_1684_p13.jpg'
     },
     {
+      id: 'story_1709_starup',
+      year: 1707,
+      yearDisplay: '1707–1758',
+      branch: 'horlyk',
+      grade: 'A',
+      title: 'Sønder Starup Kirke by Haderslev Fjord',
+      body: 'Sitting directly on the shore of Haderslev Fjord, Sønder Starup Kirke anchors five archived folios proving Dorothea Jørgensdatter’s life in Lunding (1707–1758), Lucia Maria Schøler’s 1714 baptism in Vandling, and Nis Nissen’s Brorsbøl parents.',
+      peopleIds: ['dorothea_jorgensdatter', 'niels_sorensen_lunding', 'lucia_maria_scholer'],
+      artifactFile: 'story/archive/sstarup-kirke-haderslev.jpg'
+    },
+    {
       id: 'story_1709',
       year: 1709,
       yearDisplay: '1707–1709',
@@ -2477,6 +3071,17 @@ window.ARCHIVE_DATA = (() => {
       thumb: 'story/vielse-1891.jpg'
     },
     {
+      id: 'story_1899_horlyk',
+      year: 1899,
+      yearDisplay: '1899',
+      branch: 'horlyk',
+      grade: 'A',
+      title: '“Königl. Domäne Horlyk” near Hammelev',
+      body: 'An 1899 postcard postmarked during Prussian rule captures the royal domain estate Hørlyk right beside Hammelev and Vojens — the historic place that gave the Hørlyk family its distinctive surname.',
+      peopleIds: ['laurids_horlyk_1880', 'laurits_horlyk_1853', 'cathrine_marie_christensdatter'],
+      artifactFile: 'story/archive/horlyk-domaenegaard-1899.jpg'
+    },
+    {
       id: 'story_1900_jernhyt',
       year: 1900,
       yearDisplay: '1880–1906',
@@ -2508,6 +3113,28 @@ window.ARCHIVE_DATA = (() => {
       body: 'Following work from Lemvig to Dybe, Fanø, Esbjerg, and Vinding, Christen Guldberg Jensen and Marie Kirstine settled in Øse. The 1911 census lists his exact 15 Dec 1856 Vandborg birth alongside Jensine Marie, Petrea, Jens, and Valdemar.',
       peopleIds: ['christen_guldberg_jensen', 'marie_kirstine_pedersen', 'jensine_marie_jensen'],
       artifactFile: 'scans/ft1911_ose_guldberg.jpg'
+    },
+    {
+      id: 'story_1912_sydbaner',
+      year: 1912,
+      yearDisplay: '1911–1912',
+      branch: 'schjonnemann',
+      grade: 'A',
+      title: 'Kolding Sydbaner opens through Vonsild',
+      body: 'Garland-draped steam locomotives inaugurated the Kolding Sydbaner railway at Vonsild Station — connecting uncle Kristian Schønnemann’s village directly to the tracks running right outside Ågade 3 in Kolding.',
+      peopleIds: ['anna_johanne_schjonnemann', 'poul_larsen', 'laurids_horlyk_1880'],
+      artifactFile: 'story/archive/vonsild-sydbaner-1911.jpg'
+    },
+    {
+      id: 'story_1916_bramdrup',
+      year: 1916,
+      yearDisplay: '2 Nov 1916',
+      branch: 'larsen',
+      grade: 'A',
+      title: 'Wedding at Bramdrup Kirke & Hvidsminde',
+      body: 'Working together at the classical manor Hvidsminde in Nørre Bramdrup, coachman Carl Gustav Larsen and Anna Johanne Schjønnemann married at Bramdrup Kirke on 2 November 1916 before moving into Kolding.',
+      peopleIds: ['carl_gustav_larsen', 'anna_johanne_schjonnemann', 'poul_larsen'],
+      artifactFile: 'story/archive/bramdrup-kirke-1914.jpg'
     },
     {
       id: 'story_1916_dyrehave',
@@ -2554,6 +3181,28 @@ window.ARCHIVE_DATA = (() => {
       peopleIds: ['laurids_horlyk_1880', 'jensine_marie_jensen', 'augusta_horlyk', 'karen_horlyk'],
       artifactFile: 'scans/ft1921_aagade3.jpg',
       thumb: 'story/aagade-1921.jpg'
+    },
+    {
+      id: 'story_1923_langelinie',
+      year: 1923,
+      yearDisplay: '1921–1929',
+      branch: 'larsen',
+      grade: 'A',
+      title: 'Langelinie & Borgergade in Kolding',
+      body: 'After Anna Johanne’s early death, widowed Carl Gustav lived on Langelinie with three-year-old Poul, married housekeeper Anne Marie Fredslund in September 1921, welcomed son Laurits at Langelinie 12 in 1923, and moved just around the corner to Borgergade 10.',
+      peopleIds: ['carl_gustav_larsen', 'anne_marie_fredslund', 'poul_larsen', 'laurits_larsen_1923'],
+      artifactFile: 'story/archive/kolding-langelinie-1937.jpg'
+    },
+    {
+      id: 'story_1935_barber',
+      year: 1935,
+      yearDisplay: 'ca. 1935–1940',
+      branch: 'larsen',
+      grade: 'A',
+      title: 'Young barber Poul in central Kolding',
+      body: 'While Karen stood behind the counter of a small chocolate shop on Munkegade, Poul trained and cut hair in Kolding’s traditional men’s barbershops — rooms of carved walnut mirrors, reclining leather chairs, and hot towels.',
+      peopleIds: ['poul_larsen', 'karen_horlyk'],
+      artifactFile: 'story/archive/kolding-barbersalon-1935.jpg'
     },
     {
       id: 'story_1940',
@@ -2620,6 +3269,17 @@ window.ARCHIVE_DATA = (() => {
       body: 'When Føtex opened in Helligkorsgade in 1965 inside Bruun’s former tobacco factory, Karen held out for Købmand Sørensen’s freshly ground coffee as long as she could — and even after prices won her over, she refused to walk past Sørensen carrying a white Føtex bag.',
       peopleIds: ['karen_horlyk', 'poul_larsen'],
       artifactFile: 'story/archive/kolding-fotex-1977.jpg'
+    },
+    {
+      id: 'story_1968_milk',
+      year: 1968,
+      yearDisplay: '1955–1968',
+      branch: 'root',
+      grade: 'A',
+      title: 'Bread for the milk-wagon horse',
+      body: 'Milk still arrived by horse-drawn wagon along Kolding’s streets into the late 1960s. Whenever granddaughter Lena stayed overnight behind the kiosk at Sct. Jørgens Gade 33, she ran out in the morning to feed the milkman’s horse a piece of old white bread.',
+      peopleIds: ['poul_larsen', 'karen_horlyk', 'sisters_lis_jytte'],
+      artifactFile: 'story/archive/kolding-maelkemand-1968.jpg'
     },
     {
       id: 'story_1970s',
