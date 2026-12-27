@@ -22,8 +22,10 @@ window.ARTIFACTS_VIEW = (() => {
   let activeIndex = -1;
   let inspectorOpen = true;
   let showHighlights = true;
+  let showWordTrace = true;
   let showParsedText = false;
   let activeHighlightIdx = -1;
+  let hoveredWordIdx = -1;
   let zoom = 1;
   let panX = 0;
   let panY = 0;
@@ -254,6 +256,11 @@ window.ARTIFACTS_VIEW = (() => {
         showHighlights = !showHighlights;
         if (!showHighlights) resetInspectorZoom();
         renderInspector();
+      } else if (e.key.toLowerCase() === 't' && !e.metaKey && !e.ctrlKey) {
+        e.preventDefault();
+        showWordTrace = !showWordTrace;
+        if (showWordTrace && !showHighlights) showHighlights = true;
+        renderInspector();
       }
     });
 
@@ -264,6 +271,7 @@ window.ARTIFACTS_VIEW = (() => {
     const wrap = dialog?.querySelector('#inspectorMediaWrap');
     const readout = dialog?.querySelector('#inspectorZoomReadout');
     if (wrap) {
+      wrap.style.setProperty('--insp-zoom', zoom.toFixed(3));
       wrap.style.transform = `translate(${panX.toFixed(1)}px, ${panY.toFixed(1)}px) scale(${zoom.toFixed(3)})`;
     }
     if (readout) {
@@ -276,14 +284,359 @@ window.ARTIFACTS_VIEW = (() => {
     panX = 0;
     panY = 0;
     activeHighlightIdx = -1;
+    hoveredWordIdx = -1;
     updateHighlightUI();
     applyStageTransform();
+    renderAllWordTraces();
   }
 
   function setInspectorZoom(nextZoom) {
     zoom = Math.max(0.6, Math.min(8, nextZoom));
     if (zoom <= 1.02) { panX = 0; panY = 0; }
     applyStageTransform();
+  }
+
+  // =========================================================================
+  // REAL-TIME INK STROKE & WORD TRACER (Adaptive local threshold on scan pixels)
+  // =========================================================================
+  function clearWordTrace() {
+    const host = dialog?.querySelector('#inspectorTraceHost');
+    if (host) host.innerHTML = '';
+    const bar = dialog?.querySelector('#inspectorTraceBar');
+    if (bar) {
+      bar.innerHTML = '';
+      bar.hidden = true;
+    }
+  }
+
+  function extractTokens(text) {
+    if (!text) return [];
+    return String(text)
+      .replace(/\|\|/g, ' ')
+      .replace(/\|/g, ' ')
+      .split(/\s+/)
+      .map(t => t.trim())
+      .filter(Boolean);
+  }
+
+  function syncTracedWordHover(idx) {
+    hoveredWordIdx = idx;
+    if (!dialog) return;
+    dialog.querySelectorAll('.trace-word-box').forEach(el => {
+      el.classList.toggle('is-active', Number(el.dataset.wordIdx) === idx);
+    });
+    dialog.querySelectorAll('.trace-token').forEach(el => {
+      el.classList.toggle('is-active', Number(el.dataset.wordIdx) === idx);
+    });
+  }
+
+  function buildTraceOverlayForBox(imgEl, h, interactive, tokens) {
+    const natW = imgEl.naturalWidth;
+    const natH = imgEl.naturalHeight;
+    const sx = Math.max(0, Math.round((h.x / 100) * natW));
+    const sy = Math.max(0, Math.round((h.y / 100) * natH));
+    const sw = Math.max(8, Math.min(natW - sx, Math.round((h.w / 100) * natW)));
+    const sh = Math.max(8, Math.min(natH - sy, Math.round((h.h / 100) * natH)));
+
+    // Upsample small crops (e.g., 1661 Halk) up to 2x with bicubic smoothing so contours are silky, never blocky
+    const targetScale = interactive
+      ? (Math.max(sw, sh) < 620 ? Math.min(2.0, 960 / Math.max(sw, sh)) : Math.min(1.0, 1080 / Math.max(sw, sh)))
+      : Math.min(1.0, 640 / Math.max(sw, sh));
+    const cw = Math.max(24, Math.round(sw * targetScale));
+    const ch = Math.max(24, Math.round(sh * targetScale));
+
+    const off = document.createElement('canvas');
+    off.width = cw;
+    off.height = ch;
+    const octx = off.getContext('2d', { willReadFrequently: true });
+    octx.imageSmoothingEnabled = true;
+    octx.imageSmoothingQuality = 'high';
+    let imgData;
+    try {
+      octx.drawImage(imgEl, sx, sy, sw, sh, 0, 0, cw, ch);
+      imgData = octx.getImageData(0, 0, cw, ch);
+    } catch {
+      return null;
+    }
+
+    const d = imgData.data;
+    const n = cw * ch;
+    const lum = new Uint8Array(n);
+    for (let i = 0, p = 0; i < n; i++, p += 4) {
+      lum[i] = (d[p] * 77 + d[p + 1] * 150 + d[p + 2] * 29) >> 8;
+    }
+
+    // Integral image for O(1) local mean background illumination
+    const stride = cw + 1;
+    const sat = new Int32Array(stride * (ch + 1));
+    for (let y = 0; y < ch; y++) {
+      let rowSum = 0;
+      const yOff = y * cw;
+      const sRow = (y + 1) * stride;
+      const pRow = y * stride;
+      for (let x = 0; x < cw; x++) {
+        rowSum += lum[yOff + x];
+        sat[sRow + x + 1] = sat[pRow + x + 1] + rowSum;
+      }
+    }
+
+    const rad = Math.max(12, Math.min(30, Math.round(Math.min(cw, ch) * 0.08)));
+    const diff = new Float32Array(n);
+    let posSum = 0, posCount = 0;
+    for (let y = 0; y < ch; y++) {
+      const y0 = Math.max(0, y - rad);
+      const y1 = Math.min(ch, y + rad + 1);
+      const yOff = y * cw;
+      for (let x = 0; x < cw; x++) {
+        const x0 = Math.max(0, x - rad);
+        const x1 = Math.min(cw, x + rad + 1);
+        const area = (x1 - x0) * (y1 - y0);
+        const sum = sat[y1 * stride + x1] - sat[y0 * stride + x1] - sat[y1 * stride + x0] + sat[y0 * stride + x0];
+        const v = (sum / area) - lum[yOff + x];
+        diff[yOff + x] = v;
+        if (v > 6) { posSum += v; posCount++; }
+      }
+    }
+
+    // Smooth continuous ink strength (0..1) so faint cursive hairlines trace continuously without dot breakups
+    const meanDark = posCount > 0 ? posSum / posCount : 18;
+    const threshLow = Math.max(9, Math.min(20, meanDark * 0.62));
+    const threshHigh = Math.max(threshLow + 10, Math.min(44, meanDark * 1.38));
+    const invRange = 1 / (threshHigh - threshLow);
+
+    const strength = new Float32Array(n);
+    for (let i = 0; i < n; i++) {
+      if (lum[i] >= 224) continue;
+      const v = (diff[i] - threshLow) * invRange;
+      if (v > 0) strength[i] = v > 1 ? 1 : v;
+    }
+
+    // Suppress printed vertical column dividers & horizontal rules (column/row coverage check handles slight ink gaps)
+    for (let x = 0; x < cw; x++) {
+      let colInk = 0;
+      for (let y = 0; y < ch; y++) {
+        if (strength[y * cw + x] > 0.25) colInk++;
+      }
+      if (colInk / ch > 0.56) {
+        const xMin = Math.max(0, x - 2), xMax = Math.min(cw - 1, x + 2);
+        for (let y = 0; y < ch; y++) {
+          const yOff = y * cw;
+          for (let xx = xMin; xx <= xMax; xx++) strength[yOff + xx] = 0;
+        }
+      }
+    }
+    for (let y = 0; y < ch; y++) {
+      let rowInk = 0;
+      const yOff = y * cw;
+      for (let x = 0; x < cw; x++) {
+        if (strength[yOff + x] > 0.25) rowInk++;
+      }
+      if (rowInk / cw > 0.58) {
+        const yMin = Math.max(0, y - 2), yMax = Math.min(ch - 1, y + 2);
+        for (let yy = yMin; yy <= yMax; yy++) {
+          const offY = yy * cw;
+          for (let x = 0; x < cw; x++) strength[offY + x] = 0;
+        }
+      }
+    }
+
+    // Ignore 3px crop edge frame artifacts
+    const pad = 3;
+    for (let y = 0; y < ch; y++) {
+      const yOff = y * cw;
+      for (let x = 0; x < cw; x++) {
+        if (x < pad || x >= cw - pad || y < pad || y >= ch - pad) strength[yOff + x] = 0;
+      }
+    }
+
+    // Fast separable soft dilation (radius 2) for silky anti-aliased golden contour around strokes
+    const blurH = new Float32Array(n);
+    for (let y = 0; y < ch; y++) {
+      const yOff = y * cw;
+      for (let x = 2; x < cw - 2; x++) {
+        const i = yOff + x;
+        const m = Math.max(
+          strength[i],
+          strength[i - 1] * 0.92, strength[i + 1] * 0.92,
+          strength[i - 2] * 0.55, strength[i + 2] * 0.55
+        );
+        blurH[i] = m;
+      }
+    }
+    const dilated = new Float32Array(n);
+    for (let y = 2; y < ch - 2; y++) {
+      const yOff = y * cw;
+      for (let x = 2; x < cw - 2; x++) {
+        const i = yOff + x;
+        const m = Math.max(
+          blurH[i],
+          blurH[i - cw] * 0.92, blurH[i + cw] * 0.92,
+          blurH[i - 2 * cw] * 0.55, blurH[i + 2 * cw] * 0.55
+        );
+        dilated[i] = m;
+      }
+    }
+
+    // Composite silky warm-gold halo strictly around ink + subtle crisp walnut ink deepening inside
+    const traceCanvas = document.createElement('canvas');
+    traceCanvas.width = cw;
+    traceCanvas.height = ch;
+    traceCanvas.className = 'inspector-trace-canvas';
+    const tctx = traceCanvas.getContext('2d');
+    const out = tctx.createImageData(cw, ch);
+    const od = out.data;
+    const haloScale = interactive ? 195 : 155;
+
+    for (let i = 0; i < n; i++) {
+      const s = strength[i];
+      const halo = Math.max(0, dilated[i] - s * 0.85);
+      const p = i * 4;
+      if (s > 0.35) {
+        // Subtle walnut ink sharpening inside the real pen stroke
+        od[p] = 24; od[p + 1] = 16; od[p + 2] = 6;
+        od[p + 3] = Math.round(Math.min(1, s) * (interactive ? 88 : 60));
+      } else if (halo > 0.08) {
+        od[p] = 255; od[p + 1] = 214; od[p + 2] = 92;
+        od[p + 3] = Math.round(Math.min(1, halo * 1.15) * haloScale);
+      }
+    }
+    tctx.putImageData(out, 0, 0);
+
+    const layer = document.createElement('div');
+    layer.className = 'inspector-trace-layer';
+    layer.style.left = `${h.x}%`;
+    layer.style.top = `${h.y}%`;
+    layer.style.width = `${h.w}%`;
+    layer.style.height = `${h.h}%`;
+    layer.appendChild(traceCanvas);
+
+    if (!interactive) return layer;
+
+    // Peak-valley horizontal line segmentation (separates cursive lines even when descenders touch)
+    const rowRaw = new Float32Array(ch);
+    let totalRow = 0;
+    for (let y = 0; y < ch; y++) {
+      let s = 0;
+      const yOff = y * cw;
+      for (let x = 0; x < cw; x++) s += strength[yOff + x];
+      rowRaw[y] = s;
+      totalRow += s;
+    }
+    const rowSmooth = new Float32Array(ch);
+    for (let y = 1; y < ch - 1; y++) {
+      rowSmooth[y] = (rowRaw[y - 1] + rowRaw[y] * 2 + rowRaw[y + 1]) * 0.25;
+    }
+    const avgRow = totalRow / Math.max(1, ch);
+    const lineThresh = Math.max(2.5, avgRow * 0.62);
+
+    const lines = [];
+    let inLine = false, ly0 = 0;
+    for (let y = 0; y <= ch; y++) {
+      const has = y < ch && rowSmooth[y] >= lineThresh;
+      if (has && !inLine) { inLine = true; ly0 = y; }
+      else if (!has && inLine) {
+        inLine = false;
+        const ly1 = y;
+        if (ly1 - ly0 >= Math.max(8, Math.round(ch * 0.04))) {
+          lines.push({ y0: Math.max(0, ly0 - 2), y1: Math.min(ch, ly1 + 2) });
+        }
+      }
+    }
+
+    // Split each detected text line into individual handwritten word clusters
+    const words = [];
+    for (const ln of lines) {
+      const lh = ln.y1 - ln.y0;
+      const colProj = new Float32Array(cw);
+      for (let x = 0; x < cw; x++) {
+        let s = 0;
+        for (let y = ln.y0; y < ln.y1; y++) {
+          if (strength[y * cw + x] > 0.28) s += strength[y * cw + x];
+        }
+        colProj[x] = s;
+      }
+      const gapMax = Math.max(5, Math.min(18, Math.round(lh * 0.26)));
+      let inW = false, wx0 = 0, gap = 0, lastInkX = 0;
+      for (let x = 0; x <= cw; x++) {
+        const has = x < cw && colProj[x] >= 0.7;
+        if (has) {
+          if (!inW) { inW = true; wx0 = x; }
+          lastInkX = x;
+          gap = 0;
+        } else if (inW) {
+          gap++;
+          if (gap > gapMax || x === cw) {
+            inW = false;
+            const wx1 = lastInkX + 1;
+            if (wx1 - wx0 >= Math.max(8, Math.round(lh * 0.28))) {
+              words.push({
+                x: (wx0 / cw) * 100,
+                y: (ln.y0 / ch) * 100,
+                w: ((wx1 - wx0) / cw) * 100,
+                h: ((ln.y1 - ln.y0) / ch) * 100
+              });
+            }
+          }
+        }
+      }
+    }
+
+    if (words.length) {
+      const overlay = document.createElement('div');
+      overlay.className = 'inspector-word-boxes';
+      overlay.innerHTML = words.map((wb, wi) => {
+        const tokIdx = tokens.length
+          ? Math.min(tokens.length - 1, Math.floor((wi / words.length) * tokens.length))
+          : -1;
+        const tip = tokIdx >= 0 ? tokens[tokIdx] : '';
+        return `<span class="trace-word-box" data-word-idx="${tokIdx}" style="left:${wb.x.toFixed(2)}%;top:${wb.y.toFixed(2)}%;width:${wb.w.toFixed(2)}%;height:${wb.h.toFixed(2)}%"${tip ? ` title="${escapeHtml(tip)}"` : ''}></span>`;
+      }).join('');
+      layer.appendChild(overlay);
+
+      overlay.querySelectorAll('.trace-word-box').forEach(box => {
+        const ti = Number(box.dataset.wordIdx);
+        if (ti < 0) return;
+        box.addEventListener('pointerenter', () => syncTracedWordHover(ti));
+        box.addEventListener('pointerleave', () => syncTracedWordHover(-1));
+      });
+    }
+
+    return layer;
+  }
+
+  function renderAllWordTraces() {
+    clearWordTrace();
+    if (!showWordTrace || !showHighlights || !activeArtifact || !activeArtifact.highlights?.length) return;
+    const imgEl = dialog?.querySelector('#inspectorImg');
+    const host = dialog?.querySelector('#inspectorTraceHost');
+    const bar = dialog?.querySelector('#inspectorTraceBar');
+    if (!imgEl || !host || !imgEl.complete || !imgEl.naturalWidth) return;
+
+    const tokens = extractTokens(activeArtifact.parsedText?.original || '');
+    const indices = activeHighlightIdx >= 0
+      ? [activeHighlightIdx]
+      : activeArtifact.highlights.map((_, i) => i);
+
+    for (const idx of indices) {
+      const h = activeArtifact.highlights[idx];
+      if (!h) continue;
+      const layer = buildTraceOverlayForBox(imgEl, h, activeHighlightIdx === idx, tokens);
+      if (layer) host.appendChild(layer);
+    }
+
+    if (bar && activeHighlightIdx >= 0 && tokens.length) {
+      const shownTokens = tokens.slice(0, 48);
+      bar.hidden = false;
+      bar.innerHTML = shownTokens.map((tok, ti) =>
+        `<span class="trace-token" data-word-idx="${ti}">${escapeHtml(tok)}</span>`
+      ).join(' ') + (tokens.length > shownTokens.length ? ' <span class="trace-token-more">…</span>' : '');
+
+      bar.querySelectorAll('.trace-token').forEach(el => {
+        const ti = Number(el.dataset.wordIdx);
+        el.addEventListener('pointerenter', () => syncTracedWordHover(ti));
+        el.addEventListener('pointerleave', () => syncTracedWordHover(-1));
+      });
+    }
   }
 
   function zoomToHighlight(idx) {
@@ -309,6 +662,7 @@ window.ARTIFACTS_VIEW = (() => {
     }
     updateHighlightUI();
     applyStageTransform();
+    renderAllWordTraces();
   }
 
   function updateHighlightUI() {
@@ -349,6 +703,12 @@ window.ARTIFACTS_VIEW = (() => {
           <div class="inspector-counter">${counter}</div>
           <div class="inspector-top-actions">
             ${a.highlights.length ? `
+              <button type="button" class="inspector-icon-btn${showWordTrace ? ' is-active' : ''}" id="inspectorTraceToggle" aria-pressed="${showWordTrace}" aria-label="Trace handwritten words" title="Trace words (T)">
+                <svg class="icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3.5 13.5h11" />
+                  <path d="M5 10.5c1.2-3 2.3-6 3.5-6s1.4 4.8 2.6 4.8c.9 0 1.4-2.2 2.4-2.2" />
+                </svg>
+              </button>
               <button type="button" class="inspector-icon-btn${showHighlights ? ' is-active' : ''}" id="inspectorHighlightToggle" aria-pressed="${showHighlights}" aria-label="Toggle text highlights" title="Highlights (H)">
                 <svg class="icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="3" y="4.5" width="12" height="9" rx="1.5" />
@@ -390,10 +750,13 @@ window.ARTIFACTS_VIEW = (() => {
 
             <div class="inspector-media-wrap" id="inspectorMediaWrap">
               <img id="inspectorImg" class="inspector-img" src="${escapeHtml(a.src)}" alt="${escapeHtml(a.title)}" draggable="false" />
+              <div id="inspectorTraceHost" class="inspector-trace-host"></div>
               ${a.highlights.map((h, idx) => `
                 <button type="button" class="inspector-highlight-pin" data-pin-idx="${idx}" style="left:${h.x}%;top:${h.y}%;width:${h.w}%;height:${h.h}%" aria-label="Zoom to passage: ${escapeHtml(h.label)}" title="${escapeHtml(h.label)}"></button>
               `).join('')}
             </div>
+
+            <div id="inspectorTraceBar" class="inspector-trace-bar" hidden></div>
 
             <div class="inspector-footer">
               <div class="inspector-caption">
@@ -492,6 +855,11 @@ window.ARTIFACTS_VIEW = (() => {
 
     // Wire inspector events
     dialog.querySelector('#inspectorCloseBtn')?.addEventListener('click', () => dialog.close());
+    dialog.querySelector('#inspectorTraceToggle')?.addEventListener('click', () => {
+      showWordTrace = !showWordTrace;
+      if (showWordTrace && !showHighlights) showHighlights = true;
+      renderInspector();
+    });
     dialog.querySelector('#inspectorHighlightToggle')?.addEventListener('click', () => {
       showHighlights = !showHighlights;
       if (!showHighlights) activeHighlightIdx = -1;
@@ -570,6 +938,13 @@ window.ARTIFACTS_VIEW = (() => {
 
     updateHighlightUI();
     applyStageTransform();
+
+    const imgEl = dialog.querySelector('#inspectorImg');
+    if (imgEl && imgEl.complete && imgEl.naturalWidth > 0) {
+      renderAllWordTraces();
+    } else if (imgEl) {
+      imgEl.addEventListener('load', () => renderAllWordTraces(), { once: true });
+    }
   }
 
   function openArtifact(artifact, listOverride) {
