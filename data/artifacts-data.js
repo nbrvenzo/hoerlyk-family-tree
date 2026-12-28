@@ -2120,7 +2120,7 @@ window.ARCHIVE_DATA = (() => {
       summary: 'Postkort poststemplet 1915 (»Westerriis mit Starup Kirche«) af Sønder Starups hvide middelalderkirke ved Haderslev Fjord - hvor fem arkiverede kirkebogsblade følger Dorothea Jørgensdatter (1707-1758), Lucia Maria Schølers dåb 1714, Søren Nielsen Ravns dåb 1715 og Nis Nissens rødder i Brorsbøl.',
       parsedText: {
         original: 'Starup Kirke ved Haderslev fjord, 1910-1915 (poststempel 1915): ”Westerriis mit Starup Kirche”. Forlag L. Johannsen, Haderslev. (B32887, Historie Haderslev)',
-        translation: 'Postkort fra 1915 over Haderslev Fjord mod Sønder Starup Kirke (Historie Haderslev B32887) - sognekirken for anerne fra Lunding, Vandling og Brorsbøl.'
+        translation: 'Postkort fra 1915 over Haderslev Fjord mod Sønder Starup Kirke (Historie Haderslev B32887) - sognekirken for forfædrene fra Lunding, Vandling og Brorsbøl.'
       },
       highlights: [
         { label: 'Sønder Starup Kirke ved bredden af Haderslev Fjord', x: 62, y: 12, w: 18, h: 19 }
@@ -2312,7 +2312,7 @@ window.ARCHIVE_DATA = (() => {
       summary: 'Egtved Kirke og den gamle præstegård (nedrevet 1929) omkring 1920 - hvor Maren Jensen (1864) og Anna Johanne Schjønnemann (1890) blev døbt, og hvor Johanne (»Hanne«) Jensdatter blev begravet den 13. juni 1901.',
       parsedText: {
         original: 'Egtved Kirke set fra syd og Egtved Præstegård set fra haven (nedrevet 1929), ca. 1920. (B142, Egtved Lokalhistoriske Arkiv)',
-        translation: 'Egtved Kirke og den nu nedrevne præstegård fra 1800-tallet omkring 1920 (Egtved Lokalarkiv B142) - sognekirken for Schjønnemann- og Stagelund-anerne.'
+        translation: 'Egtved Kirke og den nu nedrevne præstegård fra 1800-tallet omkring 1920 (Egtved Lokalarkiv B142) - sognekirken for Schjønnemann- og Stagelund-forfædrene.'
       },
       archiveUrl: 'https://arkiv.dk/vis/4948411',
       citation: 'ca. 1920 · Egtved Lokalhistoriske Arkiv (B142)'

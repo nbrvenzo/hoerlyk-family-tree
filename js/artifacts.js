@@ -126,6 +126,193 @@ window.ARTIFACTS_VIEW = (() => {
     return (app.data.branches[branchId] || app.data.branches.root).color;
   }
 
+  // Mini Vifte (pedigree fan) showing where the artifact's people sit in Jytte & Lis's tree
+  let miniFanSlotsCache = null;
+  function getMiniFanLayout() {
+    if (miniFanSlotsCache) return miniFanSlotsCache;
+    const rootPerson = byId.get(app.data.rootId);
+    if (!rootPerson) return null;
+
+    const maxDepth = 10;
+    const weightMemo = new Map();
+    function weightOf(pid, ring) {
+      const key = `${pid}:${ring}`;
+      if (weightMemo.has(key)) return weightMemo.get(key);
+      const p = byId.get(pid);
+      if (!p) return 0;
+      if (ring >= maxDepth) {
+        weightMemo.set(key, 1);
+        return 1;
+      }
+      const fW = p.fatherId && byId.has(p.fatherId) ? weightOf(p.fatherId, ring + 1) : 0;
+      const mW = p.motherId && byId.has(p.motherId) ? weightOf(p.motherId, ring + 1) : 0;
+      const res = Math.max(1, fW + mW);
+      weightMemo.set(key, res);
+      return res;
+    }
+
+    const slots = [];
+    let maxRingSeen = 1;
+    function visit(pid, ring, a0, a1, fallbackBranch) {
+      const p = byId.get(pid);
+      if (!p || ring > maxDepth) return;
+      if (ring > maxRingSeen) maxRingSeen = ring;
+      const br = p.branch === 'root' ? fallbackBranch : p.branch;
+      slots.push({ person: p, ring, a0, a1, branch: br });
+      if (ring < maxDepth) {
+        const fW = p.fatherId && byId.has(p.fatherId) ? weightOf(p.fatherId, ring + 1) : 0;
+        const mW = p.motherId && byId.has(p.motherId) ? weightOf(p.motherId, ring + 1) : 0;
+        if (fW > 0 && mW > 0) {
+          const split = a0 + ((a1 - a0) * fW) / (fW + mW);
+          visit(p.fatherId, ring + 1, a0, split, br);
+          visit(p.motherId, ring + 1, split, a1, br);
+        } else if (fW > 0) {
+          visit(p.fatherId, ring + 1, a0, a1, br);
+        } else if (mW > 0) {
+          visit(p.motherId, ring + 1, a0, a1, br);
+        }
+      }
+    }
+
+    const fW = rootPerson.fatherId && byId.has(rootPerson.fatherId) ? weightOf(rootPerson.fatherId, 1) : 0;
+    const mW = rootPerson.motherId && byId.has(rootPerson.motherId) ? weightOf(rootPerson.motherId, 1) : 0;
+    if (fW > 0 && mW > 0) {
+      const split = Math.PI + (Math.PI * fW) / (fW + mW);
+      visit(rootPerson.fatherId, 1, Math.PI, split, 'larsen');
+      visit(rootPerson.motherId, 1, split, Math.PI * 2, 'horlyk');
+    }
+
+    miniFanSlotsCache = { rootPerson, slots, maxRingSeen };
+    return miniFanSlotsCache;
+  }
+
+  function renderMiniFanHtml(people) {
+    const layout = getMiniFanLayout();
+    if (!layout || !people.length) return '';
+
+    const { rootPerson, slots, maxRingSeen } = layout;
+    const slotIds = new Set(slots.map(s => s.person.id));
+    slotIds.add(rootPerson.id);
+
+    const directHits = new Set();
+    const softHits = new Set();
+    for (const p of people) {
+      if (slotIds.has(p.id)) {
+        directHits.add(p.id);
+      } else {
+        // Collateral relative (e.g. sibling/aunt): highlight their parents in the fan
+        if (p.fatherId && slotIds.has(p.fatherId)) softHits.add(p.fatherId);
+        if (p.motherId && slotIds.has(p.motherId)) softHits.add(p.motherId);
+      }
+    }
+
+    // Build path from root down/up to highlighted people so lineage context glows softly
+    const childrenOf = new Map();
+    for (const s of slots) {
+      const p = s.person;
+      for (const pid of [p.fatherId, p.motherId]) {
+        if (!pid) continue;
+        if (!childrenOf.has(pid)) childrenOf.set(pid, []);
+        childrenOf.get(pid).push(p.id);
+      }
+    }
+    for (const pid of [rootPerson.fatherId, rootPerson.motherId]) {
+      if (!pid) continue;
+      if (!childrenOf.has(pid)) childrenOf.set(pid, []);
+      childrenOf.get(pid).push(rootPerson.id);
+    }
+
+    const pathNodes = new Set();
+    const queue = [...directHits, ...softHits];
+    while (queue.length) {
+      const cur = queue.pop();
+      for (const ch of (childrenOf.get(cur) || [])) {
+        if (!pathNodes.has(ch)) {
+          pathNodes.add(ch);
+          queue.push(ch);
+        }
+      }
+    }
+
+    const W = 280;
+    const H = 152;
+    const cx = W / 2;
+    const cy = H - 10;
+    const innerR = 20;
+    const outerR = 132;
+    const rings = Math.max(6, maxRingSeen);
+
+    const polar = (r, a) => [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+    const sectorPath = (r0, r1, a0, a1) => {
+      const [x0, y0] = polar(r0, a0);
+      const [x1, y1] = polar(r1, a0);
+      const [x2, y2] = polar(r1, a1);
+      const [x3, y3] = polar(r0, a1);
+      const large = (a1 - a0) > Math.PI ? 1 : 0;
+      return `M${x0.toFixed(1)},${y0.toFixed(1)} L${x1.toFixed(1)},${y1.toFixed(1)} A${r1.toFixed(1)},${r1.toFixed(1)} 0 ${large} 1 ${x2.toFixed(1)},${y2.toFixed(1)} L${x3.toFixed(1)},${y3.toFixed(1)} A${r0.toFixed(1)},${r0.toFixed(1)} 0 ${large} 0 ${x0.toFixed(1)},${y0.toFixed(1)} Z`;
+    };
+
+    const ringBounds = [innerR];
+    for (let i = 1; i <= rings; i++) {
+      // Slightly thicker inner rings so close generations are easy to read
+      const t = Math.pow(i / rings, 0.88);
+      ringBounds.push(innerR + (outerR - innerR) * t);
+    }
+
+    const wedges = slots.map(s => {
+      const p = s.person;
+      const r0 = ringBounds[s.ring - 1];
+      const r1 = ringBounds[s.ring];
+      const d = sectorPath(r0, r1, s.a0, s.a1);
+      const isHit = directHits.has(p.id);
+      const isSoft = !isHit && softHits.has(p.id);
+      const isPath = !isHit && !isSoft && pathNodes.has(p.id);
+      const col = branchColor(s.branch);
+
+      let fill = 'rgba(255,255,255,0.08)';
+      let fillOpacity = '1';
+      let stroke = '#1c1d20';
+      let strokeW = '0.8';
+      let cls = 'mini-fan-wedge';
+
+      if (isHit) {
+        fill = col;
+        stroke = '#ffffff';
+        strokeW = '1.25';
+        cls += ' is-hit';
+      } else if (isSoft) {
+        fill = col;
+        fillOpacity = '0.72';
+        stroke = 'rgba(255,255,255,0.75)';
+        strokeW = '1';
+        cls += ' is-hit';
+      } else if (isPath) {
+        fill = col;
+        fillOpacity = '0.32';
+      }
+
+      return `<path class="${cls}" d="${d}" fill="${fill}" fill-opacity="${fillOpacity}" stroke="${stroke}" stroke-width="${strokeW}" data-insp-person="${escapeHtml(p.id)}" role="button" tabindex="0" aria-label="${escapeHtml(p.name)} (${p.gen}. generation)"><title>${escapeHtml(p.name)} (${p.gen}. generation)</title></path>`;
+    }).join('');
+
+    const rootHit = directHits.has(rootPerson.id);
+    const rootPath = !rootHit && pathNodes.has(rootPerson.id);
+    const hubD = `M${(cx - innerR).toFixed(1)},${cy.toFixed(1)} A${innerR},${innerR} 0 0 1 ${(cx + innerR).toFixed(1)},${cy.toFixed(1)} Z`;
+    const hubFill = rootHit ? '#f6f5f0' : rootPath ? 'rgba(246,245,240,0.28)' : 'rgba(255,255,255,0.12)';
+    const hubStroke = rootHit ? '#ffffff' : '#1c1d20';
+
+    return `
+      <div class="inspector-section inspector-minifan-section">
+        <div class="inspector-section-label">Placering i viften</div>
+        <div class="inspector-minifan-card">
+          <svg class="inspector-minifan-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Lille vifte, der viser hvor personerne i kilden ligger i slægtstræet">
+            ${wedges}
+            <path class="mini-fan-wedge${rootHit ? ' is-hit' : ''}" d="${hubD}" fill="${hubFill}" stroke="${hubStroke}" stroke-width="${rootHit ? '1.3' : '0.8'}" data-insp-person="${escapeHtml(rootPerson.id)}" role="button" tabindex="0" aria-label="${escapeHtml(rootPerson.name)}"><title>${escapeHtml(rootPerson.name)}</title></path>
+          </svg>
+        </div>
+      </div>
+    `;
+  }
+
   function renderMain() {
     if (!root) return;
     const items = getFiltered();
@@ -929,6 +1116,8 @@ window.ARTIFACTS_VIEW = (() => {
                   </div>
                 ` : ''}
 
+                ${renderMiniFanHtml(people)}
+
                 ${a.parsedText ? `
                   <button type="button" class="inspector-parsed-preview" id="openParsedTextBtn">
                     <span class="inspector-parsed-preview-head">
@@ -981,12 +1170,21 @@ window.ARTIFACTS_VIEW = (() => {
       });
     });
 
-    dialog.querySelectorAll('[data-insp-person]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const pid = btn.dataset.inspPerson;
+    dialog.querySelectorAll('[data-insp-person]').forEach(el => {
+      const go = () => {
+        const pid = el.dataset.inspPerson;
         dialog.close();
         app.openPerson(pid);
-      });
+      };
+      el.addEventListener('click', go);
+      if (el.tagName !== 'BUTTON') {
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            go();
+          }
+        });
+      }
     });
 
     // Pan & wheel zoom on image canvas

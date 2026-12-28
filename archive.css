@@ -997,6 +997,30 @@ body.is-archive-paper .topbar {
   transition: background-color 140ms var(--ease-out);
 }
 
+.inspector-minifan-card {
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.045);
+  padding: 12px 10px 8px;
+}
+
+.inspector-minifan-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.mini-fan-wedge {
+  cursor: pointer;
+  transition: opacity 140ms var(--ease-out), filter 140ms var(--ease-out);
+}
+
+@media (hover: hover) {
+  .mini-fan-wedge:hover {
+    filter: brightness(1.35);
+  }
+}
+
 @media (hover: hover) {
   .inspector-archive-link:hover {
     background: rgba(255, 255, 255, 0.14);

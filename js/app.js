@@ -346,7 +346,7 @@
       ` : ''}
       ${canCenterFan && !isCurrentFanRoot ? `
         <div class="drawer-focus-bar">
-          <button type="button" class="action-btn action-btn-primary drawer-focus-btn" id="centerFanBtn">Vis anevifte for ${escapeHtml(p.shortName)}</button>
+          <button type="button" class="action-btn action-btn-primary drawer-focus-btn" id="centerFanBtn">Vis vifte for ${escapeHtml(p.shortName)}</button>
         </div>
       ` : isCurrentFanRoot && p.id !== data.rootId ? `
         <div class="drawer-focus-bar">
@@ -595,7 +595,7 @@
 
     html += `
       <div class="drawer-section" style="margin-top:8px">
-        <h3 class="drawer-section-title">Aner og andre slægtninge</h3>
+        <h3 class="drawer-section-title">Forfædre og slægtninge</h3>
         <div class="relation-list">
           ${sortedPeople.map(p => {
             const pl = data.places[p.placeId];
@@ -694,7 +694,7 @@
       return `${sep}<button type="button" class="fan-crumb-btn" data-fan-crumb="${item.id}">${escapeHtml(label)}</button>`;
     }).join('');
 
-    html += `<button type="button" class="fan-crumb-reset" data-fan-crumb="${data.rootId}" aria-label="Vis Jytte og Lis i midten af aneviften igen">Nulstil</button>`;
+    html += `<button type="button" class="fan-crumb-reset" data-fan-crumb="${data.rootId}" aria-label="Vis Jytte og Lis i midten af viften igen">Nulstil</button>`;
     fanBreadcrumb.innerHTML = html;
 
     fanBreadcrumb.querySelectorAll('[data-fan-crumb]').forEach(btn => {
@@ -720,8 +720,8 @@
       render();
     }
     liveStatus.textContent = personId === data.rootId
-      ? 'Aneviften viser igen Jytte og Lis'
-      : `Aneviften viser aner til ${p.name}`;
+      ? 'Viften viser igen Jytte og Lis'
+      : `Viften viser forfædre til ${p.name}`;
   }
 
   // =========================================================================
@@ -993,8 +993,8 @@
         b.setAttribute('aria-pressed', String(active));
       });
       liveStatus.textContent = mode === 'compact'
-        ? 'Aneviften vises med tilpassede felter'
-        : 'Aneviften vises med lige store felter i hvert led';
+        ? 'Viften vises med tilpassede felter'
+        : 'Viften vises med lige store felter i hvert led';
       render();
     });
   });

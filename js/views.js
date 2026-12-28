@@ -450,7 +450,7 @@ window.VIZ_ENGINES = (() => {
         class: `viz-wedge${isDimmed ? ' is-dimmed' : ''}`,
         tabindex: 0,
         role: 'button',
-        'aria-label': `${p.name}, ${p.gen}. generation${p.birthDisplay ? `, ${p.birthDisplay}` : ''}${canFocus ? '. Dobbeltklik eller tryk Skift+Enter for at vise denne persons aner' : ''}`
+        'aria-label': `${p.name}, ${p.gen}. generation${p.birthDisplay ? `, ${p.birthDisplay}` : ''}${canFocus ? '. Dobbeltklik eller tryk Skift+Enter for at vise denne persons forfædre' : ''}`
       });
 
       // Invisible non-overlapping expanded hit target for narrow Strict-mode needles
@@ -552,7 +552,7 @@ window.VIZ_ENGINES = (() => {
       tabindex: 0,
       role: 'button',
       'aria-label': isDrilledDown
-        ? `${rootPerson.name} (Aneviftens midte - dobbeltklik for at vende tilbage til Jytte og Lis)`
+        ? `${rootPerson.name} (Viftens midte - dobbeltklik for at vende tilbage til Jytte og Lis)`
         : `${rootPerson.name} (udgangspunkt)`
     });
     gHub.appendChild(el('circle', {
