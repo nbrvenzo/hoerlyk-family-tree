@@ -1,9 +1,9 @@
 /**
  * Four Gallery-Grade Genealogy Visualization Engines:
- *   1. renderFan     — Semi-circular pedigree fan chart (Leque)
- *   2. renderTree    — Botanical upward-growing tree (Árvore)
- *   3. renderFamily  — Concentric radial constellation (Família)
- *   4. renderPlaces  — Natural Earth editorial map with multi-branch rings (Lugares)
+ *   1. renderFan     - Semi-circular pedigree fan chart (Leque)
+ *   2. renderTree    - Botanical upward-growing tree (Árvore)
+ *   3. renderFamily  - Concentric radial constellation (Família)
+ *   4. renderPlaces  - Natural Earth editorial map with multi-branch rings (Lugares)
  */
 window.VIZ_ENGINES = (() => {
   const NS = 'http://www.w3.org/2000/svg';
@@ -552,7 +552,7 @@ window.VIZ_ENGINES = (() => {
       tabindex: 0,
       role: 'button',
       'aria-label': isDrilledDown
-        ? `${rootPerson.name} (Aneviftens midte – dobbeltklik for at vende tilbage til Jytte og Lis)`
+        ? `${rootPerson.name} (Aneviftens midte - dobbeltklik for at vende tilbage til Jytte og Lis)`
         : `${rootPerson.name} (udgangspunkt)`
     });
     gHub.appendChild(el('circle', {
@@ -791,7 +791,7 @@ window.VIZ_ENGINES = (() => {
     const usableW = Math.max(360, width - padX * 2);
     const usableH = Math.max(240, height - padTop - padBottom);
 
-    // Non-linear vertical curve: taller graceful trunk at bottom (Gen 1–4), denser canopy up top
+    // Non-linear vertical curve: taller graceful trunk at bottom (Gen 1-4), denser canopy up top
     const depthY = [];
     const stepWeights = [];
     for (let d = 1; d <= maxDepth; d++) {

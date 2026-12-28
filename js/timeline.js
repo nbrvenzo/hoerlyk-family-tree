@@ -22,6 +22,12 @@ window.TIMELINE_VIEW = (() => {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
 
+  // [[person-id|Navn]] becomes a subtle clickable inline link opening the person drawer
+  const prose = (str) => escapeHtml(str).replace(
+    /\[\[([^|\]]+)\|([^\]]+)\]\]/g,
+    (_, id, label) => `<button type="button" class="tl-inline-person" data-tl-person="${escapeHtml(id)}">${label}</button>`
+  );
+
   function initialsOf(name) {
     const clean = String(name || '').replace(/[()“”"]/g, '').trim();
     const parts = clean.split(/\s+/).filter(Boolean);
@@ -144,7 +150,25 @@ window.TIMELINE_VIEW = (() => {
               </div>
               <div class="tl-content-col">
                 <h2 class="tl-title">${escapeHtml(s.title)}</h2>
-                <p class="tl-body">${escapeHtml(s.body)}</p>
+                ${(s.paragraphs || (s.body ? [s.body] : [])).map(p => `<p class="tl-body">${prose(p)}</p>`).join('')}
+                ${s.quote ? `
+                  <blockquote class="tl-quote">
+                    <p>${escapeHtml(s.quote.text)}</p>
+                    ${s.quote.by ? `<footer>- ${escapeHtml(s.quote.by)}</footer>` : ''}
+                  </blockquote>
+                ` : ''}
+                ${s.photos && s.photos.length ? `
+                  <div class="tl-photo-strip">
+                    ${s.photos.map(ph => `
+                      <figure class="tl-photo-card">
+                        <button type="button" class="tl-photo-btn" data-tl-artifact="${escapeHtml(ph.full || ph.src)}" data-tl-caption="${escapeHtml(ph.caption || ph.alt || s.title)}" aria-label="Vis stort: ${escapeHtml(ph.caption || ph.alt || s.title)}">
+                          <img src="${escapeHtml(ph.src)}" alt="${escapeHtml(ph.alt || ph.caption || '')}" loading="lazy" />
+                        </button>
+                        ${ph.caption ? `<figcaption>${escapeHtml(ph.caption)}</figcaption>` : ''}
+                      </figure>
+                    `).join('')}
+                  </div>
+                ` : ''}
                 ${peopleRowHtml(s.peopleIds)}
               </div>
             </article>

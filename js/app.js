@@ -1,5 +1,5 @@
 /**
- * Jytte & Lis (née Larsen) — Interactive Family Tree Controller
+ * Jytte & Lis (née Larsen) - Interactive Family Tree Controller
  * Coordinates 4 views, timeline playback, pan/zoom, search, legend, and profile drawer.
  */
 (() => {
@@ -19,7 +19,6 @@
   // DOM References
   const svg = document.getElementById('vizSvg');
   const stage = document.getElementById('stage');
-  const storyView = document.getElementById('storyView');
   const artifactsView = document.getElementById('artifactsView');
   const timelineView = document.getElementById('timelineView');
   const tooltip = document.getElementById('tooltip');
@@ -98,7 +97,7 @@
   let lastTriggerEl = null;
 
   // =========================================================================
-  // HISTOGRAM SETUP (62 vertical bars across 1400–2026)
+  // HISTOGRAM SETUP (62 vertical bars across 1400-2026)
   // =========================================================================
   const BIN_COUNT = 64;
   const BIN_SPAN = (data.yearMax - data.yearMin) / BIN_COUNT;
@@ -112,7 +111,7 @@
       const idx = Math.min(BIN_COUNT - 1, Math.max(0, Math.floor((p.birthYear - data.yearMin) / BIN_SPAN)));
       bins[idx]++;
     }
-    // Use gentle sqrt scaling so both 1400–1600 singletons and dense 1700–1850 clusters read clearly
+    // Use gentle sqrt scaling so both 1400-1600 singletons and dense 1700-1850 clusters read clearly
     const maxVal = Math.max(1, ...bins.map(v => Math.sqrt(v)));
     histogramSvg.setAttribute('viewBox', `0 0 ${BIN_COUNT * 10} 30`);
     histogramSvg.innerHTML = '';
@@ -142,7 +141,7 @@
 
     const isFull = Math.round(state.year) >= data.yearMax;
     yearRangeLabel.textContent = isFull
-      ? `${data.yearMin} – ${data.yearMax}`
+      ? `${data.yearMin} - ${data.yearMax}`
       : `Til og med ${Math.round(state.year)}`;
     resetYearBtn.hidden = isFull;
 
@@ -261,7 +260,7 @@
     const p = byId.get(id);
     if (!p) return;
     const pl = p.placeId ? data.places[p.placeId] : null;
-    const dates = [p.birthDisplay, p.deathDisplay].filter(Boolean).join(' – ');
+    const dates = [p.birthDisplay, p.deathDisplay].filter(Boolean).join(' - ');
     tooltip.innerHTML = `
       <div class="tooltip-title">${escapeHtml(p.name)}</div>
       <div class="tooltip-meta-row">
@@ -294,7 +293,7 @@
     const placeNames = cluster.places.map(pl => pl.name).slice(0, 4).join(', ');
     const more = cluster.places.length > 4 ? ` +${cluster.places.length - 4} flere` : '';
     const years = cluster.people.filter(p => !p.birthYearEstimated).map(p => p.birthYear).filter(Boolean);
-    const span = years.length ? `${Math.min(...years)} – ${Math.max(...years)}` : '';
+    const span = years.length ? `${Math.min(...years)} - ${Math.max(...years)}` : '';
     tooltip.innerHTML = `
       <div class="tooltip-title">${escapeHtml(cluster.primaryName)}</div>
       <div class="tooltip-meta-row">
@@ -522,7 +521,7 @@
 
     drawerBody.querySelectorAll('[data-scan-idx]').forEach(btn => {
       const scan = p.scans[Number(btn.dataset.scanIdx)];
-      btn.addEventListener('click', () => openScanLightbox(scan.file, `${p.name} — ${scan.label}`));
+      btn.addEventListener('click', () => openScanLightbox(scan.file, `${p.name} - ${scan.label}`));
     });
 
     drawerBody.querySelectorAll('[data-photo-artifact-id]').forEach(btn => {
@@ -579,7 +578,7 @@
 
     const sortedPeople = [...cluster.people].sort((a, b) => (a.birthYear || 9999) - (b.birthYear || 9999));
     const years = sortedPeople.filter(p => !p.birthYearEstimated).map(p => p.birthYear).filter(Boolean);
-    const span = years.length ? `${Math.min(...years)} – ${Math.max(...years)}` : '';
+    const span = years.length ? `${Math.min(...years)} - ${Math.max(...years)}` : '';
 
     let html = `
       <h2 class="drawer-title">${escapeHtml(cluster.primaryName)}</h2>
@@ -737,16 +736,13 @@
 
   function updateContextChrome() {
     const isFan = state.view === 'fan';
-    const isStory = state.view === 'story';
     const isArtifacts = state.view === 'artifacts';
     const isTimeline = state.view === 'timeline';
-    const isEditorial = isStory || isArtifacts || isTimeline;
+    const isEditorial = isArtifacts || isTimeline;
 
-    document.body.classList.toggle('is-story', isStory);
     document.body.classList.toggle('is-editorial', isEditorial);
     document.body.classList.toggle('is-archive-paper', isArtifacts || isTimeline);
 
-    storyView.hidden = !isStory;
     artifactsView.hidden = !isArtifacts;
     timelineView.hidden = !isTimeline;
 
@@ -765,14 +761,13 @@
   }
 
   function syncUrlHash() {
-    if (state.view === 'story') return; // STORY_VIEW manages #historie/<chapter>
     const hash = state.view === 'fan' ? '' : `#${state.view}`;
     history.replaceState(null, '', hash || location.pathname + location.search);
   }
 
   function switchView(nextView, { skipHash = false } = {}) {
     if (state.view === nextView) return;
-    if (['story', 'artifacts', 'timeline'].includes(nextView)) stopPlayback();
+    if (['artifacts', 'timeline'].includes(nextView)) stopPlayback();
     state.view = nextView;
     state.hoveredId = null;
     state.hoveredPlaceId = null;
@@ -785,7 +780,6 @@
     });
     updateContextChrome();
     updateTabIndicator();
-    window.STORY_VIEW.setActive(nextView === 'story');
     if (!skipHash) syncUrlHash();
     if (nextView === 'timeline') {
       requestAnimationFrame(() => window.TIMELINE_VIEW.refresh());
@@ -1144,8 +1138,7 @@
     else if (e.key === '4') switchView('fan');
     else if (e.key === '5') switchView('artifacts');
     else if (e.key === '6') switchView('timeline');
-    else if (e.key === '7') switchView('story');
-    else if (['story', 'artifacts', 'timeline'].includes(state.view)) return;
+    else if (['artifacts', 'timeline'].includes(state.view)) return;
     else if (e.key === ' ' && document.activeElement?.tagName !== 'BUTTON') {
       e.preventDefault();
       togglePlayback();
@@ -1159,7 +1152,7 @@
   });
   ro.observe(stage);
 
-  // Written family story (Danish), Artifacts Gallery/Inspector, & Scrollable Timeline
+  // Artifacts Gallery/Inspector & Combined Scrollable Timeline
   window.ARTIFACTS_VIEW.mount(artifactsView, {
     data,
     openPerson: openPersonDrawer
@@ -1171,15 +1164,10 @@
     openArtifact: openScanLightbox
   });
 
-  window.STORY_VIEW.mount(storyView, {
-    data,
-    openPerson: openPersonDrawer,
-    openImage: openScanLightbox,
-    show: () => switchView('story')
-  });
-
   const initialHash = location.hash.replace(/^#/, '');
-  if (['family', 'tree', 'places', 'fan', 'artifacts', 'timeline'].includes(initialHash)) {
+  if (initialHash.startsWith('historie')) {
+    switchView('timeline');
+  } else if (['family', 'tree', 'places', 'fan', 'artifacts', 'timeline'].includes(initialHash)) {
     switchView(initialHash, { skipHash: true });
   }
 

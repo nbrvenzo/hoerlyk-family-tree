@@ -784,7 +784,7 @@ window.ARTIFACTS_VIEW = (() => {
               <img id="inspectorImg" class="inspector-img" src="${escapeHtml(a.src)}" alt="${escapeHtml(a.title)}" draggable="false" />
               <div id="inspectorTraceHost" class="inspector-trace-host"></div>
               ${a.highlights.map((h, idx) => `
-                <button type="button" class="inspector-highlight-pin" data-pin-idx="${idx}" style="left:${h.x}%;top:${h.y}%;width:${h.w}%;height:${h.h}%" aria-label="Forstør afsnit – ${escapeHtml(h.label)}" title="${escapeHtml(h.label)}"></button>
+                <button type="button" class="inspector-highlight-pin" data-pin-idx="${idx}" style="left:${h.x}%;top:${h.y}%;width:${h.w}%;height:${h.h}%" aria-label="Forstør afsnit - ${escapeHtml(h.label)}" title="${escapeHtml(h.label)}"></button>
               `).join('')}
             </div>
 

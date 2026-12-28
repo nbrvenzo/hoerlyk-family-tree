@@ -2,7 +2,7 @@
  * Archival Artifacts & Curated Timeline Stories
  * Combines all 67 archived primary parish & census scans with 66 family-book and
  * archival photographs, verified transcriptions, interactive zoom callouts, and 45
- * chronological timeline stories (1400–2020) grounded strictly in verified sources.
+ * chronological timeline stories (1400-2020) grounded strictly in verified sources.
  */
 window.ARCHIVE_DATA = (() => {
   // Curated archival metadata for marquee scans (keyed by scan path)
@@ -26,7 +26,7 @@ window.ARCHIVE_DATA = (() => {
       year: 1680,
       kind: 'parish',
       parish: 'Halk Sogn, Haderslev Amt',
-      summary: 'Dåb af Ingeborg Simonsdatter i Halk som datter af Simon Knudsen i Langmose — bindeleddet mellem Hørlyk/Fallesen-linjen og vielsen i Halk i 1661.'
+      summary: 'Dåb af Ingeborg Simonsdatter i Halk som datter af Simon Knudsen i Langmose - bindeleddet mellem Hørlyk/Fallesen-linjen og vielsen i Halk i 1661.'
     },
     'scans/sondernissum_1684_p13.jpg': {
       title: 'En falmet dåbsindførsel fra Pilgård',
@@ -72,7 +72,7 @@ window.ARCHIVE_DATA = (() => {
         translation: '19. søndag efter trinitatis (6. oktober 1709) blev Jess Pedersens datter Mari i Lunding døbt; Doeret Nilses i Lunding stod som gudmor (faderske).'
       },
       highlights: [
-        { label: '6. okt. 1709 — Doeret Nilses i Lunding i live som gudmor', x: 4, y: 58, w: 46, h: 12 }
+        { label: '6. okt. 1709 - Doeret Nilses i Lunding i live som gudmor', x: 4, y: 58, w: 46, h: 12 }
       ]
     },
     'scans/sstarup_1714F_p20.jpg': {
@@ -113,7 +113,7 @@ window.ARCHIVE_DATA = (() => {
       year: 1717,
       kind: 'parish',
       parish: 'Sønder Starup Sogn, Haderslev Amt',
-      summary: 'Seksten måneder efter Niels Sørensens død giftede enken »Doret Nielses i Lunding« sig med Knud Pedersen i Lunding — og binder hendes liv sammen fra 1707 til 1758.'
+      summary: 'Seksten måneder efter Niels Sørensens død giftede enken »Doret Nielses i Lunding« sig med Knud Pedersen i Lunding - og binder hendes liv sammen fra 1707 til 1758.'
     },
     'scans/halk_1660_p46.jpg': {
       title: 'Birthe Lauritzdatters dåb',
@@ -207,7 +207,7 @@ window.ARCHIVE_DATA = (() => {
         translation: 'Nr. 5, 15. august 1807: Ungkarl Nis Nissen, søn af afdøde gårdfolk Nis Jørgensen og Trine Kirstine Pedersdatter i Brorsbøl, Starup Sogn, viet til pigen Lucie Marie Ravn, ægte datter af sandemand Niels Ravn og afdøde Mette Marie Büchholt i Hammelev. Forinden trolovet (18. apr. 1807, nr. 4) og lyst i begge sogne.'
       },
       highlights: [
-        { label: '15. aug. 1807 — Vielse nr. 5 med begge forældrepar nævnt', x: 54, y: 55, w: 35, h: 15 }
+        { label: '15. aug. 1807 - Vielse nr. 5 med begge forældrepar nævnt', x: 54, y: 55, w: 35, h: 15 }
       ]
     },
     'scans/kolstrup_1808F_lars.jpg': {
@@ -216,7 +216,7 @@ window.ARCHIVE_DATA = (() => {
       year: 1808,
       kind: 'parish',
       parish: 'Kølstrup Sogn, Odense Amt',
-      summary: 'Dåb af Lars Povlsen den 20. november 1808 som søn af Povel Hansen og Maria Larsdatter i Ladby — afklarer den fynske linje og afviser en tidligere forveksling med en navnebror fra 1807.'
+      summary: 'Dåb af Lars Povlsen den 20. november 1808 som søn af Povel Hansen og Maria Larsdatter i Ladby - afklarer den fynske linje og afviser en tidligere forveksling med en navnebror fra 1807.'
     },
     'scans/dalby_1762F_p45.jpg': {
       title: 'Peder Lauritzen Skjønnemands dåb',
@@ -225,7 +225,7 @@ window.ARCHIVE_DATA = (() => {
       kind: 'parish',
       parish: 'Dalby Sogn, Vejle Amt',
       thumb: 'story/daab-peder-1811.jpg',
-      summary: 'Fødsel nr. 9 i Dalby (døbt 16. nov. 1811) for Peder Lauritzen Skjønnemand i Tved — den tidligste kirkebogsindførsel, hvor det understregede slægtsnavn optræder direkte.'
+      summary: 'Fødsel nr. 9 i Dalby (døbt 16. nov. 1811) for Peder Lauritzen Skjønnemand i Tved - den tidligste kirkebogsindførsel, hvor det understregede slægtsnavn optræder direkte.'
     },
     'scans/hammelev_1816D_cathrine.jpg': {
       title: 'Cathrine Marie og Hørlyk-navnet',
@@ -236,10 +236,10 @@ window.ARCHIVE_DATA = (() => {
       summary: 'Hammelev Døde 1816 nr. 7 (blad 309): dokumenterer Cathrine Maries fødsel i foråret 1737, oplyser moderen »Dorthe Sophie Christens Dr.«, nævner ægtemanden Niels Hansen (»Hans Thomsens og Ingeborg Hanses Søn af Ladegaard«) og opremser sønnen Christian Nielsens børn »alle kaldet Hørlyk«.',
       parsedText: {
         original: '7 | 27 Jul. | 31 Jul. | Cathrine Marie Nielses af Hammelef var født sammesteds i Foraaret 1737 af Ægteforældrene og Gaardfolkene, Sandemanden Christian Pedersen og Dorthe Sophie Christens Dr.; blev givt den 6te October 1758 med daværende Ungkarl Niels Hansen, Hans Thomsens og Ingeborg Hanses Søn af Ladegaard … 1, Christian Nielsen er givt paa Gaarden i Hammelef med Kiersten, Lauritz Jensen Pallesens Dr. af Raar, Vedsted Sogn, har Børnene: Dorthe Maria, Niels Christian og Lauritz Jensen, alle kaldet Hørlyk.',
-        translation: 'Nr. 7, død 27. juli, begravet 31. juli 1816: Cathrine Marie Nielses i Hammelev, født samme sted i foråret 1737 af gårdfolkene sandemand Christian Pedersen og Dorthe Sophie Christensdatter; gift 6. oktober 1758 med Niels Hansen (søn af Hans Thomsen og Ingeborg Hanses i Ladegaard, død 12. maj 1805). Nævner sønnen Christian Nielsen på gården i Hammelev med hustruen Kiersten og børnene Dorthe Maria, Niels Christian og Lauritz Jensen — »alle kaldet Hørlyk«. Død 79 år og nogle måneder gammel.'
+        translation: 'Nr. 7, død 27. juli, begravet 31. juli 1816: Cathrine Marie Nielses i Hammelev, født samme sted i foråret 1737 af gårdfolkene sandemand Christian Pedersen og Dorthe Sophie Christensdatter; gift 6. oktober 1758 med Niels Hansen (søn af Hans Thomsen og Ingeborg Hanses i Ladegaard, død 12. maj 1805). Nævner sønnen Christian Nielsen på gården i Hammelev med hustruen Kiersten og børnene Dorthe Maria, Niels Christian og Lauritz Jensen - »alle kaldet Hørlyk«. Død 79 år og nogle måneder gammel.'
       },
       highlights: [
-        { label: '27. juli 1816 — Cathrine Marie nr. 7 (forældre og Hørlyk-børnebørn)', x: 55, y: 69, w: 34, h: 27 }
+        { label: '27. juli 1816 - Cathrine Marie nr. 7 (forældre og Hørlyk-børnebørn)', x: 55, y: 69, w: 34, h: 27 }
       ]
     },
     'scans/hammelev_1816D_nis.jpg': {
@@ -248,15 +248,15 @@ window.ARCHIVE_DATA = (() => {
       year: 1816,
       kind: 'parish',
       parish: 'Hammelev Sogn, Haderslev Amt',
-      summary: 'Hammelev Døde 1816 nr. 11 (blad 310–311) samt fortsættelsen af Cathrine Maries indførsel nr. 7 øverst til venstre. Dokumenterer Nis Nissens nøjagtige fødselsdato (8. marts 1766 i Brorsbøl), forældre, vielse 15. aug. 1807 og tre børn.',
+      summary: 'Hammelev Døde 1816 nr. 11 (blad 310-311) samt fortsættelsen af Cathrine Maries indførsel nr. 7 øverst til venstre. Dokumenterer Nis Nissens nøjagtige fødselsdato (8. marts 1766 i Brorsbøl), forældre, vielse 15. aug. 1807 og tre børn.',
       parsedText: {
         original: '11. | 21 Dec. | 29 Dec. | Nis Nissen af Hammelef var født i Brorsbøl, Starup Sogn, den 8de Marts 1766 af Ægteforældrene og Gaardfolkene Nis Jørgensen og Trine Kirstine Peders Dr., tjente i Eftertiden nogle Aar iblant fremmede, givtede sig den 15de August 1807 med daværende Pige Lucia Maria Ravn, afgangne Gaardfolkes Niels Ravns og Mette Maria Büchholts ægte Datter i Hammelef, avlede ved hende Mette Kirstine, Nis og Trine Kirstine, alle kaldet Nissen, levede i Ægteskab 9 Aar og 4 Maaneder, samt døde noget over 50¾ Aar gammel.',
         translation: 'Nr. 11, død 21. december, begravet 29. december 1816: Nis Nissen i Hammelev, født i Brorsbøl, Sønder Starup Sogn, den 8. marts 1766 af gårdfolkene Nis Jørgensen og Trine Kirstine Pedersdatter. Gift 15. august 1807 med Lucia Maria Ravn, ægte datter af afdøde gårdfolk Niels Ravn og Mette Marie Büchholt i Hammelev; fik børnene Mette Kirstine, Nis og Trine Kirstine (alle Nissen). Levede i ægteskab i 9 år og 4 måneder og døde godt 50¾ år gammel.'
       },
       highlights: [
-        { label: '21. dec. 1816 — Nis Nissen nr. 11 (født 8. marts 1766 og forældre)', x: 14, y: 76, w: 37, h: 20 },
-        { label: 'Blad 311 øverst — Hustru Lucia Maria Ravn og 3 børn', x: 54, y: 6, w: 34, h: 11 },
-        { label: 'Blad 310 øverst — Slutningen af Cathrine Marie nr. 7 (79 år)', x: 14, y: 6, w: 37, h: 21 }
+        { label: '21. dec. 1816 - Nis Nissen nr. 11 (født 8. marts 1766 og forældre)', x: 14, y: 76, w: 37, h: 20 },
+        { label: 'Blad 311 øverst - Hustru Lucia Maria Ravn og 3 børn', x: 54, y: 6, w: 34, h: 11 },
+        { label: 'Blad 310 øverst - Slutningen af Cathrine Marie nr. 7 (79 år)', x: 14, y: 6, w: 37, h: 21 }
       ]
     },
     'scans/taps_1829D_catharina.jpg': {
@@ -265,13 +265,13 @@ window.ARCHIVE_DATA = (() => {
       year: 1829,
       kind: 'parish',
       parish: 'Taps Sogn, Vejle Amt',
-      summary: 'Taps Døde 1829 nr. 5 (blad 118): forbinder tre generationer i én indførsel — forældrene Claus Hartvig og Mette Hansdatter i Hejls, ægtemanden Hans Hansen (død 8. maj 1823) samt datteren Mette Hansdatter, gift med Lauritz Jensen Schønemann i Tved.',
+      summary: 'Taps Døde 1829 nr. 5 (blad 118): forbinder tre generationer i én indførsel - forældrene Claus Hartvig og Mette Hansdatter i Hejls, ægtemanden Hans Hansen (død 8. maj 1823) samt datteren Mette Hansdatter, gift med Lauritz Jensen Schønemann i Tved.',
       parsedText: {
         original: '5. | 17. Mai | 23. Mai | Kathrine Hansen i Løghuse, var fød i Heils Ao 1758, sidst i November af sal. Ægteforældre forhen værende Landbolsfolk Claus Hartvig og Hustrue Mette Hansdatter. Ao 1779 indlod hun sig i Ægteskab med daværende Ungkarl Hans Hansen af Vesterby, med hvem hun levede indtil Aaret 1823 den 8 Mai da han ved Døden afgik … Hun opnaaede en Alder af 70 Aar og 6 Maaneder … 1, Mette Hansdatter, gift med Lauritz Jensen Schønemann i Tved, og ved ham Moder til 4 Børn: a, Sophie b, Hans c, Jeppe d, Peder, alle med Stammnavnet Schønemann.',
         translation: 'Nr. 5, død 17. maj, begravet 23. maj 1829: Kathrine Hansen i Løghuse, født i Hejls sidst i november 1758 af afdøde landbolsfolk Claus Hartvig og hustru Mette Hansdatter. Gift i 1779 med Hans Hansen i Vesterby (død 8. maj 1823). Død 70 år og 6 måneder gammel; efterlod tre døtre, heriblandt Mette Hansdatter, gift med Lauritz Jensen Schønemann i Tved med fire børn (Sophie, Hans, Jeppe og Peder Schønemann).'
       },
       highlights: [
-        { label: '17. maj 1829 — Kathrine Hansen nr. 5 (Hartvig → Schønemann)', x: 17, y: 31, w: 33, h: 55 }
+        { label: '17. maj 1829 - Kathrine Hansen nr. 5 (Hartvig → Schønemann)', x: 17, y: 31, w: 33, h: 55 }
       ]
     },
     'scans/vandborg_1856_christen.jpg': {
@@ -298,7 +298,7 @@ window.ARCHIVE_DATA = (() => {
       kind: 'parish',
       parish: 'Åstrup Sogn, Haderslev Amt',
       thumb: 'story/vielse-1891.jpg',
-      summary: 'Vielse nr. 4 mellem den fynskfødte kusk Poul Larsen og svenskfødte Mathilde Gustavsdotter i Åstrup Kirke — med bemærkning om skudsmålsattesten fra Kräcklinge, Örebro län, samme dag som deres søn Carl Gustav blev døbt.'
+      summary: 'Vielse nr. 4 mellem den fynskfødte kusk Poul Larsen og svenskfødte Mathilde Gustavsdotter i Åstrup Kirke - med bemærkning om skudsmålsattesten fra Kräcklinge, Örebro län, samme dag som deres søn Carl Gustav blev døbt.'
     },
     'scans/kolstrup_1895D_lars.jpg': {
       title: 'Lars Povlsens død bekræfter 20. nov. 1808',
@@ -306,7 +306,7 @@ window.ARCHIVE_DATA = (() => {
       year: 1895,
       kind: 'parish',
       parish: 'Kølstrup Sogn, Odense Amt',
-      summary: 'Dødsindførsel nr. 3 (blad 272) i Kølstrup for skrædder og husmand Lars Povlsen i Ladby, 86 år, hvor der udtrykkeligt står »f. i Kølstrup 20 Novbr. 1808« — hvilket endeligt fastslår Povel Hansen som far med kildegrad A.'
+      summary: 'Dødsindførsel nr. 3 (blad 272) i Kølstrup for skrædder og husmand Lars Povlsen i Ladby, 86 år, hvor der udtrykkeligt står »f. i Kølstrup 20 Novbr. 1808« - hvilket endeligt fastslår Povel Hansen som far med kildegrad A.'
     },
     'scans/egtved_1901D_johanne.jpg': {
       title: 'Johanne fra Veerst og Stagelund',
@@ -314,13 +314,13 @@ window.ARCHIVE_DATA = (() => {
       year: 1901,
       kind: 'parish',
       parish: 'Egtved Sogn, Vejle Amt',
-      summary: 'Egtved 1901 Døde Kvindekøn (blad 176): død 9. juni 1901 i Brakker, Øster Starup, begravet 13. juni på Egtved Kirkegård, 72 år — samler Veerst, forældrene Jens Iversen og Malene Andersdatter samt ægtemanden Jens Pedersen Stagelund i én indførsel.',
+      summary: 'Egtved 1901 Døde Kvindekøn (blad 176): død 9. juni 1901 i Brakker, Øster Starup, begravet 13. juni på Egtved Kirkegård, 72 år - samler Veerst, forældrene Jens Iversen og Malene Andersdatter samt ægtemanden Jens Pedersen Stagelund i én indførsel.',
       parsedText: {
         original: '0 | 9 Juni 1901, Brakker, Starup Sogn, Brusk Herred | Egtved Kirkegaard, 13 Juni 1901 | Johanne Jensen | Husejerske i Brakker. Født i Veerst, Datter af Gaardmand Jens Iversen og Hustru Malene Andersdatter. Enke efter Jens Pedersen Stagelund af Egtved Skov. | 72 Aar.',
         translation: 'Død 9. juni 1901 i Brakker, Øster Starup Sogn; begravet 13. juni 1901 på Egtved Kirkegård: Johanne Jensen, husejerske i Brakker, 72 år. Født i Veerst, datter af gårdmand Jens Iversen og hustru Malene Andersdatter; enke efter Jens Pedersen Stagelund i Egtved Skov.'
       },
       highlights: [
-        { label: '9. juni 1901 — Johanne Jensen (Veerst, forældre og Stagelund)', x: 15, y: 47, w: 66, h: 12 }
+        { label: '9. juni 1901 - Johanne Jensen (Veerst, forældre og Stagelund)', x: 15, y: 47, w: 66, h: 12 }
       ]
     },
     'scans/ft1911_ose_guldberg.jpg': {
@@ -337,7 +337,7 @@ window.ARCHIVE_DATA = (() => {
       year: 1917,
       kind: 'parish',
       parish: 'Kolding Skt. Nikolaj Sogn',
-      summary: 'Kolding Skt. Nikolaj 1917 fødte nr. 6 (blad 100) for Aage Hørlyk i Ågade 2 — med morfaderen »Murer Kristian Jensen af Øse« rejst ind for at stå fadder.'
+      summary: 'Kolding Skt. Nikolaj 1917 fødte nr. 6 (blad 100) for Aage Hørlyk i Ågade 2 - med morfaderen »Murer Kristian Jensen af Øse« rejst ind for at stå fadder.'
     },
     'scans/sn_1914F_p132.jpg': {
       title: 'Poul Andreas Larsens fødsel',
@@ -380,7 +380,7 @@ window.ARCHIVE_DATA = (() => {
       year: 1931,
       kind: 'parish',
       parish: 'Kolding Kristkirkes Sogn',
-      summary: 'Kolding Kristkirkes 1931 fødte nr. 85 (blad 89) for Karens yngste bror Bent — den tiårige dreng, der senere fangede Poul og Karen i at kysse under trappen.'
+      summary: 'Kolding Kristkirkes 1931 fødte nr. 85 (blad 89) for Karens yngste bror Bent - den tiårige dreng, der senere fangede Poul og Karen i at kysse under trappen.'
     },
     'scans/ft1940_borgergade_p78.jpg': {
       title: 'Tre generationer i Borgergade 10',
@@ -413,7 +413,7 @@ window.ARCHIVE_DATA = (() => {
     "scans/halk_1660_p7.jpg": {
         "highlights": [
             {
-                "label": "19. feb. 1661 — Simon Knudsen og Ingeborg Hansdatter",
+                "label": "19. feb. 1661 - Simon Knudsen og Ingeborg Hansdatter",
                 "x": 76,
                 "y": 71,
                 "w": 20,
@@ -426,7 +426,7 @@ window.ARCHIVE_DATA = (() => {
     "scans/halk_1660_p13.jpg": {
         "highlights": [
             {
-                "label": "16. dec. 1680 — Ingeborg Simonsdatters dåb",
+                "label": "16. dec. 1680 - Ingeborg Simonsdatters dåb",
                 "x": 56,
                 "y": 65,
                 "w": 20,
@@ -439,7 +439,7 @@ window.ARCHIVE_DATA = (() => {
     "scans/sondernissum_1684_p13.jpg": {
         "highlights": [
             {
-                "label": "7. maj 1690 — Christen Pilgaards barn (falmet)",
+                "label": "7. maj 1690 - Christen Pilgaards barn (falmet)",
                 "x": 55,
                 "y": 80,
                 "w": 19,
@@ -452,14 +452,14 @@ window.ARCHIVE_DATA = (() => {
     "scans/halk_1660_p37.jpg": {
         "highlights": [
             {
-                "label": "2. aug. 1703 — Lauritz Hansen og Ingeborgs vielse",
+                "label": "2. aug. 1703 - Lauritz Hansen og Ingeborgs vielse",
                 "x": 75,
                 "y": 41,
                 "w": 21,
                 "h": 6
             },
             {
-                "label": "1703 — Trolovelse af Lauritz Hansen og Ingeborg",
+                "label": "1703 - Trolovelse af Lauritz Hansen og Ingeborg",
                 "x": 56,
                 "y": 27,
                 "w": 20,
@@ -472,14 +472,14 @@ window.ARCHIVE_DATA = (() => {
     "scans/sstarup_1700_p13.jpg": {
         "highlights": [
             {
-                "label": "21. juni 1707 — Niels Sørensen og Dorets vielse",
+                "label": "21. juni 1707 - Niels Sørensen og Dorets vielse",
                 "x": 20,
                 "y": 51,
                 "w": 36,
                 "h": 4
             },
             {
-                "label": "24. feb. 1707 — Trolovelse af Niels og Doret",
+                "label": "24. feb. 1707 - Trolovelse af Niels og Doret",
                 "x": 20,
                 "y": 35,
                 "w": 37,
@@ -492,14 +492,14 @@ window.ARCHIVE_DATA = (() => {
     "scans/sstarup_1700_p14.jpg": {
         "highlights": [
             {
-                "label": "24. juli 1709 — Friedrich Schøler og Boels vielse",
+                "label": "24. juli 1709 - Friedrich Schøler og Boels vielse",
                 "x": 59,
                 "y": 43,
                 "w": 37,
                 "h": 5
             },
             {
-                "label": "7. feb. 1709 — Trolovelse af Friedrich og Boel",
+                "label": "7. feb. 1709 - Trolovelse af Friedrich og Boel",
                 "x": 59,
                 "y": 27,
                 "w": 37,
@@ -512,14 +512,14 @@ window.ARCHIVE_DATA = (() => {
     "scans/sondernissum_1684_p49.jpg": {
         "highlights": [
             {
-                "label": "18. nov. 1714 — Erik Hounisens dåb",
+                "label": "18. nov. 1714 - Erik Hounisens dåb",
                 "x": 56,
                 "y": 72,
                 "w": 19,
                 "h": 5
             },
             {
-                "label": "26. aug. 1714 — Houni Eriksen og Maren Pilgaards vielse",
+                "label": "26. aug. 1714 - Houni Eriksen og Maren Pilgaards vielse",
                 "x": 38,
                 "y": 73,
                 "w": 19,
@@ -532,7 +532,7 @@ window.ARCHIVE_DATA = (() => {
     "scans/sstarup_1714F_p20.jpg": {
         "highlights": [
             {
-                "label": "Feb. 1714 — Lucia Maria Schølers dåb",
+                "label": "Feb. 1714 - Lucia Maria Schølers dåb",
                 "x": 60,
                 "y": 21,
                 "w": 36,
@@ -545,7 +545,7 @@ window.ARCHIVE_DATA = (() => {
     "scans/sstarup_1700_p22.jpg": {
         "highlights": [
             {
-                "label": "23. juni 1715 — Søren Nielsen Ravns dåb",
+                "label": "23. juni 1715 - Søren Nielsen Ravns dåb",
                 "x": 21,
                 "y": 33,
                 "w": 36,
@@ -558,14 +558,14 @@ window.ARCHIVE_DATA = (() => {
     "scans/sstarup_1716D_p24.jpg": {
         "highlights": [
             {
-                "label": "19. feb. 1716 — Niels Sørensens begravelse",
+                "label": "19. feb. 1716 - Niels Sørensens begravelse",
                 "x": 21,
                 "y": 72,
                 "w": 28,
                 "h": 4
             },
             {
-                "label": "6. jan. 1717 — Nicolaj Schølers dåb",
+                "label": "6. jan. 1717 - Nicolaj Schølers dåb",
                 "x": 59,
                 "y": 55,
                 "w": 37,
@@ -578,14 +578,14 @@ window.ARCHIVE_DATA = (() => {
     "scans/sstarup_1717V_p25.jpg": {
         "highlights": [
             {
-                "label": "29. juni 1717 — Enken Doret Nielses’ nye ægteskab",
+                "label": "29. juni 1717 - Enken Doret Nielses’ nye ægteskab",
                 "x": 59,
                 "y": 66,
                 "w": 36,
                 "h": 5
             },
             {
-                "label": "4. maj 1717 — Trolovelse med Knud Pedersen",
+                "label": "4. maj 1717 - Trolovelse med Knud Pedersen",
                 "x": 59,
                 "y": 53,
                 "w": 37,
@@ -598,7 +598,7 @@ window.ARCHIVE_DATA = (() => {
     "scans/halk_1660_p46.jpg": {
         "highlights": [
             {
-                "label": "Okt. 1720 — Berthe Lauritsdatters dåb",
+                "label": "Okt. 1720 - Berthe Lauritsdatters dåb",
                 "x": 19,
                 "y": 78,
                 "w": 20,
@@ -611,7 +611,7 @@ window.ARCHIVE_DATA = (() => {
     "scans/osby_1690F_p99.jpg": {
         "highlights": [
             {
-                "label": "18. sep. 1720 — Hans Falsens søn i Råd",
+                "label": "18. sep. 1720 - Hans Falsens søn i Råd",
                 "x": 39,
                 "y": 82,
                 "w": 19,
@@ -624,7 +624,7 @@ window.ARCHIVE_DATA = (() => {
     "scans/ulfborg_1708F_p8.jpg": {
         "highlights": [
             {
-                "label": "1722 — Afrivet hjørne ([…]ch i Ugelkiers datter)",
+                "label": "1722 - Afrivet hjørne ([…]ch i Ugelkiers datter)",
                 "x": 77,
                 "y": 61,
                 "w": 19,
@@ -637,7 +637,7 @@ window.ARCHIVE_DATA = (() => {
     "scans/sbjert_1699_p21.jpg": {
         "highlights": [
             {
-                "label": "26. dec. 1744 — Jens Andreassens dåb",
+                "label": "26. dec. 1744 - Jens Andreassens dåb",
                 "x": 33,
                 "y": 40,
                 "w": 22,
@@ -650,7 +650,7 @@ window.ARCHIVE_DATA = (() => {
     "scans/osby_1727V_p106.jpg": {
         "highlights": [
             {
-                "label": "5. maj 1744 — Lauritz Fallsen og Birthes vielse",
+                "label": "5. maj 1744 - Lauritz Fallsen og Birthes vielse",
                 "x": 17,
                 "y": 41,
                 "w": 35,
@@ -663,7 +663,7 @@ window.ARCHIVE_DATA = (() => {
     "scans/sbjert_1699V_p56.jpg": {
         "highlights": [
             {
-                "label": "6. aug. 1744 — Anders og Mettes vielse (nr. 4)",
+                "label": "6. aug. 1744 - Anders og Mettes vielse (nr. 4)",
                 "x": 57,
                 "y": 29,
                 "w": 25,
@@ -676,7 +676,7 @@ window.ARCHIVE_DATA = (() => {
     "scans/ulfborg_1708F_p27.jpg": {
         "highlights": [
             {
-                "label": "4. juli 1750 — Mette Kirstines dåb (Ulfkær)",
+                "label": "4. juli 1750 - Mette Kirstines dåb (Ulfkær)",
                 "x": 18,
                 "y": 20,
                 "w": 38,
@@ -689,7 +689,7 @@ window.ARCHIVE_DATA = (() => {
     "scans/sstarup_1700_p64.jpg": {
         "highlights": [
             {
-                "label": "9. okt. 1751 — Ældre bror Nis’ dåb (Brorsbøl)",
+                "label": "9. okt. 1751 - Ældre bror Nis’ dåb (Brorsbøl)",
                 "x": 58,
                 "y": 25,
                 "w": 20,
@@ -697,19 +697,19 @@ window.ARCHIVE_DATA = (() => {
             }
         ],
         "original": "d: 9 Octob: Filius Nis / Patr: Niß Jørgensen i Brorsb: / Matr: Trine Kierstine Nißes / Fad: 1. Peder Hansen i Brorsbøl, 2. Jens Nißen ibidem …",
-        "translation": "Den 9. oktober 1751 i Sønder Starup blev en søn Nis døbt for Nis Jørgensen og Trine Kirstine i Brorsbøl — en ældre bror, der døde ung før vores Nis Nissens fødsel den 8. marts 1766."
+        "translation": "Den 9. oktober 1751 i Sønder Starup blev en søn Nis døbt for Nis Jørgensen og Trine Kirstine i Brorsbøl - en ældre bror, der døde ung før vores Nis Nissens fødsel den 8. marts 1766."
     },
     "scans/torring_1665V_p42.jpg": {
         "highlights": [
             {
-                "label": "1. apr. 1751 — Trolovelse af Christen og Kirsten",
+                "label": "1. apr. 1751 - Trolovelse af Christen og Kirsten",
                 "x": 57,
                 "y": 71,
                 "w": 29,
                 "h": 6
             },
             {
-                "label": "27. mar. 1751 — Forlovererklæring i Tørring præstegård",
+                "label": "27. mar. 1751 - Forlovererklæring i Tørring præstegård",
                 "x": 57,
                 "y": 27,
                 "w": 31,
@@ -722,7 +722,7 @@ window.ARCHIVE_DATA = (() => {
     "scans/torring_1665F_p65.jpg": {
         "highlights": [
             {
-                "label": "19. mar. 1752 — Peder Wejes dåb",
+                "label": "19. mar. 1752 - Peder Wejes dåb",
                 "x": 19,
                 "y": 66,
                 "w": 38,
@@ -735,7 +735,7 @@ window.ARCHIVE_DATA = (() => {
     "scans/sbjert_1699_p31.jpg": {
         "highlights": [
             {
-                "label": "19. okt. 1755 — Hans Hansens dåb (Skartved)",
+                "label": "19. okt. 1755 - Hans Hansens dåb (Skartved)",
                 "x": 32,
                 "y": 78,
                 "w": 25,
@@ -748,7 +748,7 @@ window.ARCHIVE_DATA = (() => {
     "scans/fjaltring_1730F_p20.jpg": {
         "highlights": [
             {
-                "label": "16. okt. 1757 — Anne Marie Herpings dåb",
+                "label": "16. okt. 1757 - Anne Marie Herpings dåb",
                 "x": 61,
                 "y": 27,
                 "w": 35,
@@ -761,7 +761,7 @@ window.ARCHIVE_DATA = (() => {
     "scans/sstarup_1758D_p72.jpg": {
         "highlights": [
             {
-                "label": "18. apr. 1758 — Enken Doret Knuds’ begravelse (81 år)",
+                "label": "18. apr. 1758 - Enken Doret Knuds’ begravelse (81 år)",
                 "x": 57,
                 "y": 76,
                 "w": 20,
@@ -774,14 +774,14 @@ window.ARCHIVE_DATA = (() => {
     "scans/hejls_1739_p23.jpg": {
         "highlights": [
             {
-                "label": "4. juni 1759 — Catharinas dåb (Claus Hansen og Mette)",
+                "label": "4. juni 1759 - Catharinas dåb (Claus Hansen og Mette)",
                 "x": 27,
                 "y": 20,
                 "w": 29,
                 "h": 4
             },
             {
-                "label": "4. mar. 1759 — Jochums begravelse (Claus Hartvigs søn)",
+                "label": "4. mar. 1759 - Jochums begravelse (Claus Hartvigs søn)",
                 "x": 57,
                 "y": 26,
                 "w": 19,
@@ -794,7 +794,7 @@ window.ARCHIVE_DATA = (() => {
     "scans/fjaltring_1730D_p41.jpg": {
         "highlights": [
             {
-                "label": "12. juni 1761 — Maren Christensdatter Damsgaards begravelse",
+                "label": "12. juni 1761 - Maren Christensdatter Damsgaards begravelse",
                 "x": 21,
                 "y": 72,
                 "w": 34,
@@ -807,14 +807,14 @@ window.ARCHIVE_DATA = (() => {
     "scans/fjaltring_1730D_p43.jpg": {
         "highlights": [
             {
-                "label": "30. juni 1767 — Simon Herpings begravelse (død 23. juni)",
+                "label": "30. juni 1767 - Simon Herpings begravelse (død 23. juni)",
                 "x": 61,
                 "y": 37,
                 "w": 35,
                 "h": 7
             },
             {
-                "label": "17. juli 1767 — 2. hustru Anna Catharina Poulsdatters begravelse",
+                "label": "17. juli 1767 - 2. hustru Anna Catharina Poulsdatters begravelse",
                 "x": 61,
                 "y": 49,
                 "w": 35,
@@ -827,7 +827,7 @@ window.ARCHIVE_DATA = (() => {
     "scans/osby_1764D_p9.jpg": {
         "highlights": [
             {
-                "label": "19. okt. 1771 — Hans Nissen Fallesens begravelse (90 år)",
+                "label": "19. okt. 1771 - Hans Nissen Fallesens begravelse (90 år)",
                 "x": 58,
                 "y": 24,
                 "w": 36,
@@ -840,7 +840,7 @@ window.ARCHIVE_DATA = (() => {
     "scans/dalby_1762V_p86.jpg": {
         "highlights": [
             {
-                "label": "30. okt. 1772 — Jens Andresen og Sophias vielse",
+                "label": "30. okt. 1772 - Jens Andresen og Sophias vielse",
                 "x": 22,
                 "y": 43,
                 "w": 38,
@@ -853,7 +853,7 @@ window.ARCHIVE_DATA = (() => {
     "scans/dalby_1762F_p11.jpg": {
         "highlights": [
             {
-                "label": "17. juli 1773 — Lauritz Jensens dåb (NB-rettelse)",
+                "label": "17. juli 1773 - Lauritz Jensens dåb (NB-rettelse)",
                 "x": 59,
                 "y": 36,
                 "w": 31,
@@ -866,7 +866,7 @@ window.ARCHIVE_DATA = (() => {
     "scans/dalby_1762D_p124.jpg": {
         "highlights": [
             {
-                "label": "15. jan. 1791 — Lauritz Jespersens død (72/73 år)",
+                "label": "15. jan. 1791 - Lauritz Jespersens død (72/73 år)",
                 "x": 21,
                 "y": 71,
                 "w": 35,
@@ -879,7 +879,7 @@ window.ARCHIVE_DATA = (() => {
     "scans/dalby_1762D_p127.jpg": {
         "highlights": [
             {
-                "label": "3. jan. 1795 — Sophia Dorotheas død (49 år 9 mdr.)",
+                "label": "3. jan. 1795 - Sophia Dorotheas død (49 år 9 mdr.)",
                 "x": 57,
                 "y": 35,
                 "w": 38,
@@ -892,7 +892,7 @@ window.ARCHIVE_DATA = (() => {
     "scans/osby_1764D_p36.jpg": {
         "highlights": [
             {
-                "label": "2. apr. 1796 — Birthe Lauritzdatters dødsindførsel",
+                "label": "2. apr. 1796 - Birthe Lauritzdatters dødsindførsel",
                 "x": 22,
                 "y": 34,
                 "w": 35,
@@ -905,7 +905,7 @@ window.ARCHIVE_DATA = (() => {
     "scans/dalby_1762D_p128.jpg": {
         "highlights": [
             {
-                "label": "7. maj 1797 — Jens Andreassens død (52 år 5 mdr.)",
+                "label": "7. maj 1797 - Jens Andreassens død (52 år 5 mdr.)",
                 "x": 59,
                 "y": 69,
                 "w": 36,
@@ -918,7 +918,7 @@ window.ARCHIVE_DATA = (() => {
     "scans/dalby_1762V_p93.jpg": {
         "highlights": [
             {
-                "label": "29. maj 1802 — Lauritz Jensen og Mette Hartwigs vielse",
+                "label": "29. maj 1802 - Lauritz Jensen og Mette Hartwigs vielse",
                 "x": 57,
                 "y": 30,
                 "w": 37,
@@ -931,7 +931,7 @@ window.ARCHIVE_DATA = (() => {
     "scans/osby_1764D_p48.jpg": {
         "highlights": [
             {
-                "label": "9. mar. 1806 — Lauritz Hansen Fallsens dødsindførsel",
+                "label": "9. mar. 1806 - Lauritz Hansen Fallsens dødsindførsel",
                 "x": 58,
                 "y": 14,
                 "w": 38,
@@ -944,7 +944,7 @@ window.ARCHIVE_DATA = (() => {
     "scans/kolstrup_1808F_lars.jpg": {
         "highlights": [
             {
-                "label": "20. nov. 1808 — Lars Povelsens dåb (Povel Hansen)",
+                "label": "20. nov. 1808 - Lars Povelsens dåb (Povel Hansen)",
                 "x": 57,
                 "y": 43,
                 "w": 41,
@@ -957,7 +957,7 @@ window.ARCHIVE_DATA = (() => {
     "scans/dalby_1762F_p45.jpg": {
         "highlights": [
             {
-                "label": "15. nov. 1811 — Peder Lauritzen Skiønnemands dåb",
+                "label": "15. nov. 1811 - Peder Lauritzen Skiønnemands dåb",
                 "x": 20,
                 "y": 24,
                 "w": 37,
@@ -970,7 +970,7 @@ window.ARCHIVE_DATA = (() => {
     "scans/burkal_1826F_p2.jpg": {
         "highlights": [
             {
-                "label": "7. maj 1826 — Lorenz Peter Petersens dåb (nr. 25)",
+                "label": "7. maj 1826 - Lorenz Peter Petersens dåb (nr. 25)",
                 "x": 59,
                 "y": 78,
                 "w": 36,
@@ -983,7 +983,7 @@ window.ARCHIVE_DATA = (() => {
     "scans/burkal_1826D_p102.jpg": {
         "highlights": [
             {
-                "label": "14. apr. 1852 — Andreas Christian Petersens dødsindførsel",
+                "label": "14. apr. 1852 - Andreas Christian Petersens dødsindførsel",
                 "x": 57,
                 "y": 30,
                 "w": 38,
@@ -996,7 +996,7 @@ window.ARCHIVE_DATA = (() => {
     "scans/ulfborg_1839V_p9.jpg": {
         "highlights": [
             {
-                "label": "25. okt. 1853 — Lorentz Peter og Marianes vielse (nr. 7)",
+                "label": "25. okt. 1853 - Lorentz Peter og Marianes vielse (nr. 7)",
                 "x": 17,
                 "y": 62,
                 "w": 34,
@@ -1009,14 +1009,14 @@ window.ARCHIVE_DATA = (() => {
     "scans/vandborg_1856_christen.jpg": {
         "highlights": [
             {
-                "label": "15. dec. 1856 — Tvillingerne Christen og Niels (nr. 7–8)",
+                "label": "15. dec. 1856 - Tvillingerne Christen og Niels (nr. 7-8)",
                 "x": 18,
                 "y": 36,
                 "w": 78,
                 "h": 21
             },
             {
-                "label": "Marginalnote ved tvillingen Niels — »Død i Novb. 1858.«",
+                "label": "Marginalnote ved tvillingen Niels - »Død i Novb. 1858.«",
                 "x": 83,
                 "y": 51,
                 "w": 12,
@@ -1024,12 +1024,12 @@ window.ARCHIVE_DATA = (() => {
             }
         ],
         "original": "Tvillinger | 7. Decembr 15de | Christen Jensen | Hjemmedøbt 15de Decbr, Daaben publiceret i Kirken d. 5te April Palmesøndag 1857 | Gmd Jens Pedersen Nerup og Hustru Ane Marie Simonsdatter i Guldberg | 8. Niels Jensen | Død i Novb. 1858.",
-        "translation": "Tvillingeindførslerne nr. 7–8 (15. dec. 1856) på Guldberg i Vandborg: Christen og Niels, sønner af gårdmand Jens Pedersen Nerup og Ane Marie Simonsdatter. I anmærkningsrubrikken står, at tvillingen Niels døde i november 1858."
+        "translation": "Tvillingeindførslerne nr. 7-8 (15. dec. 1856) på Guldberg i Vandborg: Christen og Niels, sønner af gårdmand Jens Pedersen Nerup og Ane Marie Simonsdatter. I anmærkningsrubrikken står, at tvillingen Niels døde i november 1858."
     },
     "scans/kolstrup_1864F_p6.jpg": {
         "highlights": [
             {
-                "label": "4. jan. 1866 — Povl Larsens fødsel (nr. 1, Ladby)",
+                "label": "4. jan. 1866 - Povl Larsens fødsel (nr. 1, Ladby)",
                 "x": 20,
                 "y": 40,
                 "w": 70,
@@ -1042,7 +1042,7 @@ window.ARCHIVE_DATA = (() => {
     "scans/burkal_1863D_p15.jpg": {
         "highlights": [
             {
-                "label": "3. maj 1868 — Anna Catharina Klingenbergs dødsindførsel (nr. 13)",
+                "label": "3. maj 1868 - Anna Catharina Klingenbergs dødsindførsel (nr. 13)",
                 "x": 16,
                 "y": 57,
                 "w": 38,
@@ -1055,7 +1055,7 @@ window.ARCHIVE_DATA = (() => {
     "scans/aastrup_1871V_p151.jpg": {
         "highlights": [
             {
-                "label": "24. okt. 1891 — Paul og Mathildes vielse + svensk attest",
+                "label": "24. okt. 1891 - Paul og Mathildes vielse + svensk attest",
                 "x": 57,
                 "y": 51,
                 "w": 39,
@@ -1068,7 +1068,7 @@ window.ARCHIVE_DATA = (() => {
     "scans/kolstrup_1895D_lars.jpg": {
         "highlights": [
             {
-                "label": "21. apr. 1895 — Lars Povlsens død (født 20. nov. 1808)",
+                "label": "21. apr. 1895 - Lars Povlsens død (født 20. nov. 1808)",
                 "x": 17,
                 "y": 73,
                 "w": 72,
@@ -1081,7 +1081,7 @@ window.ARCHIVE_DATA = (() => {
     "scans/fjaltring_1892D_p131.jpg": {
         "highlights": [
             {
-                "label": "6. maj 1896 — Lorentz Peter Pedersens død (nr. 5)",
+                "label": "6. maj 1896 - Lorentz Peter Pedersens død (nr. 5)",
                 "x": 16,
                 "y": 63,
                 "w": 81,
@@ -1094,7 +1094,7 @@ window.ARCHIVE_DATA = (() => {
     "scans/ft1911_ose_guldberg.jpg": {
         "highlights": [
             {
-                "label": "Husstand nr. 13 — Murer Kristen Jensen og familie i Øse",
+                "label": "Husstand nr. 13 - Murer Kristen Jensen og familie i Øse",
                 "x": 16,
                 "y": 72,
                 "w": 56,
@@ -1107,7 +1107,7 @@ window.ARCHIVE_DATA = (() => {
     "scans/ft1916_oedis_paul.jpg": {
         "highlights": [
             {
-                "label": "Husstand nr. 40 — Poul og Mathilde Larsen i Ødis",
+                "label": "Husstand nr. 40 - Poul og Mathilde Larsen i Ødis",
                 "x": 14,
                 "y": 43,
                 "w": 84,
@@ -1120,7 +1120,7 @@ window.ARCHIVE_DATA = (() => {
     "scans/sn_1917_aage.jpg": {
         "highlights": [
             {
-                "label": "10. jan. 1917 — Aage Hørlyks fødsel (nr. 6, Ågade 2)",
+                "label": "10. jan. 1917 - Aage Hørlyks fødsel (nr. 6, Ågade 2)",
                 "x": 15,
                 "y": 85,
                 "w": 72,
@@ -1133,7 +1133,7 @@ window.ARCHIVE_DATA = (() => {
     "scans/sn_1914F_p132.jpg": {
         "highlights": [
             {
-                "label": "14. okt. 1917 — Poul Andreas Larsens fødsel (nr. 151)",
+                "label": "14. okt. 1917 - Poul Andreas Larsens fødsel (nr. 151)",
                 "x": 15,
                 "y": 28,
                 "w": 73,
@@ -1146,7 +1146,7 @@ window.ARCHIVE_DATA = (() => {
     "scans/sn_1914F_girls_p187.jpg": {
         "highlights": [
             {
-                "label": "12. maj 1919 — Karen Marie Hørlyks fødsel (nr. 61)",
+                "label": "12. maj 1919 - Karen Marie Hørlyks fødsel (nr. 61)",
                 "x": 15,
                 "y": 39,
                 "w": 73,
@@ -1166,46 +1166,46 @@ window.ARCHIVE_DATA = (() => {
                 "h": 8
             }
         ],
-        "original": "1 | Carl Larsen | M | 14/9 1891 | E | Aastrup, Slesvig | Arbejdsmand — 2 | Poul Larsen | M | 14/10 1917 | Kolding | Søn — 3 | Anne Marie Fredslund | K | 16/10 1894 | Maltbæk | Husbestyrerinde",
+        "original": "1 | Carl Larsen | M | 14/9 1891 | E | Aastrup, Slesvig | Arbejdsmand - 2 | Poul Larsen | M | 14/10 1917 | Kolding | Søn - 3 | Anne Marie Fredslund | K | 16/10 1894 | Maltbæk | Husbestyrerinde",
         "translation": "Folketællingen 1921 i Kolding (Langelinie): enkemand Carl Larsen (født 14. sep. 1891 i Åstrup) med den 3-årige søn Poul Larsen og husbestyrerinde Anne Marie Fredslund, syv måneder før deres vielse i september 1921."
     },
     "scans/ft1921_oedis_paul.jpg": {
         "highlights": [
             {
-                "label": "Familie nr. 15 — Poul, Mathilde og Anna Larsen i Ødis",
+                "label": "Familie nr. 15 - Poul, Mathilde og Anna Larsen i Ødis",
                 "x": 16,
                 "y": 62,
                 "w": 83,
                 "h": 8
             }
         ],
-        "original": "58 | 15 | Poul Larsen | M | 4/1 1866 | G | 1912 | Husfader | Husmand — Mathilde Larsen | K | 13/6 1863 | G | Husmoder — Anna Larsen | K | U | Datter",
+        "original": "58 | 15 | Poul Larsen | M | 4/1 1866 | G | 1912 | Husfader | Husmand - Mathilde Larsen | K | 13/6 1863 | G | Husmoder - Anna Larsen | K | U | Datter",
         "translation": "Folketællingen 1921 i Ødis (familie nr. 15): husmand Poul Larsen (født 4. jan. 1866), hustru Mathilde Larsen (født 13. juni 1863) og ugift datter Anna Larsen (født 19. sep. 1898)."
     },
     "scans/ft1921_aagade3.jpg": {
         "highlights": [
             {
-                "label": "2. sal — Lauritz, Marie, Erna, Aage og Karen Hørlyk",
+                "label": "2. sal - Lauritz, Marie, Erna, Aage og Karen Hørlyk",
                 "x": 15,
                 "y": 40,
                 "w": 83,
                 "h": 11
             },
             {
-                "label": "Stuen — Faster Augusta Hørlyk (detailhandlerske)",
+                "label": "Stuen - Faster Augusta Hørlyk (detailhandlerske)",
                 "x": 15,
                 "y": 30,
                 "w": 83,
                 "h": 4
             }
         ],
-        "original": "Stuen | Augusta Hørlyk | K | 16 Januar [1888/89] | U | Jernhyt | Detailhandlerske — 2 Sal | Lauritz Hørlyk | M | 13/2 1880 | Hammelev Sogn | 1906 | Murersv.; Marie Hørlyk | 3/6 1889 | Dybe; Erna (1914); Aage (1917); Karen Hørlyk | 12/5 1919 | Kolding",
+        "original": "Stuen | Augusta Hørlyk | K | 16 Januar [1888/89] | U | Jernhyt | Detailhandlerske - 2 Sal | Lauritz Hørlyk | M | 13/2 1880 | Hammelev Sogn | 1906 | Murersv.; Marie Hørlyk | 3/6 1889 | Dybe; Erna (1914); Aage (1917); Karen Hørlyk | 12/5 1919 | Kolding",
         "translation": "Folketællingen 1921 for Ågade 3 i Kolding: faster Augusta Hørlyk driver butik i stueetagen, mens Lauritz, Marie, Erna, Aage og lille Karen bor oppe på 2. sal."
     },
     "scans/sn_1923_laurits.jpg": {
         "highlights": [
             {
-                "label": "30. maj 1923 — Laurits Larsens fødsel (nr. 84, Langelinie 12)",
+                "label": "30. maj 1923 - Laurits Larsens fødsel (nr. 84, Langelinie 12)",
                 "x": 15,
                 "y": 28,
                 "w": 73,
@@ -1218,7 +1218,7 @@ window.ARCHIVE_DATA = (() => {
     "scans/kk_1931_bent.jpg": {
         "highlights": [
             {
-                "label": "27. aug. 1931 — Bent Hørlyks fødsel (nr. 85, Ågade 3)",
+                "label": "27. aug. 1931 - Bent Hørlyks fødsel (nr. 85, Ågade 3)",
                 "x": 18,
                 "y": 61,
                 "w": 68,
@@ -1251,7 +1251,7 @@ window.ARCHIVE_DATA = (() => {
                 "h": 19
             }
         ],
-        "original": "Hørlyck, Lauritz | 13/2 1880 | Hammelev | Murer og Detailist — Marie Jensine | 3/6 1889 | Dybe — Erna Guldberg (1914) — Karen Marie | 12/5 1919 | Kolding | Ekspeditrice — Elna (1923); Ejgil Kristian (1921); Bent (27/8 1931)",
+        "original": "Hørlyck, Lauritz | 13/2 1880 | Hammelev | Murer og Detailist - Marie Jensine | 3/6 1889 | Dybe - Erna Guldberg (1914) - Karen Marie | 12/5 1919 | Kolding | Ekspeditrice - Elna (1923); Ejgil Kristian (1921); Bent (27/8 1931)",
         "translation": "Folketællingen 1940 for Ågade 3 i Kolding: Lauritz og Marie Hørlyck med fem hjemmeboende børn, hvor 21-årige Karen Marie står opført som ekspeditrice og broderen Ejgil som murerlærling."
     },
     "scans/ft1940_borgergade_p78.jpg": {
@@ -1264,13 +1264,13 @@ window.ARCHIVE_DATA = (() => {
                 "h": 17
             }
         ],
-        "original": "Larsen, Carl Gustav | 14/9 91 | Aastrup | Arbejdsmand — Anne Marie | Maltbæk — Poul Andreas | 14/10 1917 | Kolding | Barber — Laurits (30/5 23, Bud); Helga (1926); Lydia (1929)",
+        "original": "Larsen, Carl Gustav | 14/9 91 | Aastrup | Arbejdsmand - Anne Marie | Maltbæk - Poul Andreas | 14/10 1917 | Kolding | Barber - Laurits (30/5 23, Bud); Helga (1926); Lydia (1929)",
         "translation": "Folketællingen 1940 for Borgergade 10 i Kolding: Carl Gustav og Anne Marie Larsen med børnene Poul Andreas (23 år, barber), Laurits, Helga og Lydia."
     },
     "scans/kk_1940F_girls_p43.jpg": {
         "highlights": [
             {
-                "label": "21. apr. 1942 — Lis Hørlyk Larsens fødsel (nr. 49, Kærmindevej 21)",
+                "label": "21. apr. 1942 - Lis Hørlyk Larsens fødsel (nr. 49, Kærmindevej 21)",
                 "x": 16,
                 "y": 55,
                 "w": 66,
@@ -1325,7 +1325,7 @@ window.ARCHIVE_DATA = (() => {
       src: 'story/barber.jpg',
       thumb: 'story/barber.jpg',
       title: 'Pouls barbersalon i Gesten',
-      dateDisplay: 'ca. 1948–1955',
+      dateDisplay: 'ca. 1948-1955',
       year: 1950,
       kind: 'photo',
       kindLabel: 'Familiefoto',
@@ -1339,7 +1339,7 @@ window.ARCHIVE_DATA = (() => {
       id: 'photo_sisters',
       src: 'story/sisters.jpg',
       thumb: 'story/sisters.jpg',
-      title: 'Jytte og Lis – søstrene Larsen',
+      title: 'Jytte og Lis - søstrene Larsen',
       dateDisplay: 'Udateret',
       year: null,
       kind: 'photo',
@@ -1356,7 +1356,7 @@ window.ARCHIVE_DATA = (() => {
       src: 'story/kiosk.jpg',
       thumb: 'story/kiosk.jpg',
       title: 'Kiosken i Sct. Jørgens Gade',
-      dateDisplay: '1955–1985',
+      dateDisplay: '1955-1985',
       year: 1958,
       kind: 'photo',
       kindLabel: 'Familiefoto',
@@ -1364,7 +1364,7 @@ window.ARCHIVE_DATA = (() => {
       branch: 'root',
       grade: 'A',
       peopleIds: ['poul_larsen', 'karen_horlyk', 'sisters_lis_jytte'],
-      summary: 'Poul og Karens kælderkiosk på hjørnet af Sct. Jørgens Gade 33 og Vesterbrogade — åbnet 6. december 1955 og drevet i knap tredive år med aviser, chokolade, tipskuponer og mønttelefonboks.'
+      summary: 'Poul og Karens kælderkiosk på hjørnet af Sct. Jørgens Gade 33 og Vesterbrogade - åbnet 6. december 1955 og drevet i knap tredive år med aviser, chokolade, tipskuponer og mønttelefonboks.'
     },
     {
       id: 'photo_sct_joergens_gade_1970s',
@@ -1382,13 +1382,13 @@ window.ARCHIVE_DATA = (() => {
       summary: 'Gadebillede fra 1970’erne ned ad Sct. Jørgens Gade ved krydset med Vesterbrogade (ukendt fotograf, Kolding Stadsarkiv). Viser hjørneejendommen med Poul og Karens lodrette KIOSK-skilt til venstre, hjørnebageriet (Brød og Kager / Premier Is) over for krydset, en købmand skråt overfor samt Kolding By- og Amtssygehus i baggrunden.',
       parsedText: {
         original: 'Sct. Jørgens Gade i 1970’erne. På billedet ses bl.a. flere kiosker/købmænd. I baggrunden anes Kolding By- og Amtssygehus. Ukendt fotograf. (Kolding Stadsarkiv)',
-        translation: 'Sct. Jørgens Gade i 1970’erne med flere kiosker og købmænd og Kolding By- og Amtssygehus i baggrunden (ukendt fotograf, Kolding Stadsarkiv).\n\nPå hjørnet til venstre genkendes hjørnekvadrene og det lodrette KIOSK-skilt ved Poul og Karens kælderkiosk i Sct. Jørgens Gade 33. På den anden side af Vesterbrogade ligger bageriet og isbutikken (Brød og Kager / Premier Is), og skråt overfor i forgrunden til højre ligger købmanden — helt som kvarteret er husket i familiebogen.'
+        translation: 'Sct. Jørgens Gade i 1970’erne med flere kiosker og købmænd og Kolding By- og Amtssygehus i baggrunden (ukendt fotograf, Kolding Stadsarkiv).\n\nPå hjørnet til venstre genkendes hjørnekvadrene og det lodrette KIOSK-skilt ved Poul og Karens kælderkiosk i Sct. Jørgens Gade 33. På den anden side af Vesterbrogade ligger bageriet og isbutikken (Brød og Kager / Premier Is), og skråt overfor i forgrunden til højre ligger købmanden - helt som kvarteret er husket i familiebogen.'
       },
       highlights: [
-        { label: 'Sct. Jørgens Gade 33 — KIOSK-skilt og hjørneejendom', x: 12, y: 26, w: 6, h: 31 },
-        { label: 'Hjørnet ved Vesterbrogade — Brød og Kager (Adsbøls) og Premier Is', x: 47, y: 33, w: 23, h: 22 },
-        { label: 'Skråt overfor — Købmandsforretning', x: 71, y: 25, w: 25, h: 35 },
-        { label: 'I baggrunden — Kolding By- og Amtssygehus', x: 18.5, y: 36, w: 8.5, h: 15 }
+        { label: 'Sct. Jørgens Gade 33 - KIOSK-skilt og hjørneejendom', x: 12, y: 26, w: 6, h: 31 },
+        { label: 'Hjørnet ved Vesterbrogade - Brød og Kager (Adsbøls) og Premier Is', x: 47, y: 33, w: 23, h: 22 },
+        { label: 'Skråt overfor - Købmandsforretning', x: 71, y: 25, w: 25, h: 35 },
+        { label: 'I baggrunden - Kolding By- og Amtssygehus', x: 18.5, y: 36, w: 8.5, h: 15 }
       ],
       archiveUrl: 'https://koldingstadsarkiv.dk/',
       citation: '1970’erne · Kolding Stadsarkiv · Ukendt fotograf'
@@ -1457,7 +1457,7 @@ window.ARCHIVE_DATA = (() => {
       src: 'story/archive/halk-kirke-interior-1925.jpg',
       thumb: 'story/archive/halk-kirke-interior-1925.jpg',
       title: 'Halk Kirkes indre og alteret fra 1675',
-      dateDisplay: '1925–1930',
+      dateDisplay: '1925-1930',
       year: 1675,
       kind: 'photo',
       kindLabel: 'Arkivfoto',
@@ -1467,21 +1467,21 @@ window.ARCHIVE_DATA = (() => {
       peopleIds: ['simon_knudsen_ytzen', 'ingeborg_hansdatter_boysen', 'ingeborg_simonsdatter'],
       summary: 'Halk Kirkes indre set mod alteret, hvor Simon Knudsen og Ingeborg Hansdatter blev viet den 19. feb. 1661, og hvor Simons alterstager i messing fra 1675 med indskriften »Simon Ytzen Langmos 1675« stadig står.',
       parsedText: {
-        original: 'Halk Kirke, interiør, 1925–1930 (B21029, Historie Haderslev). På alteret står messinglysestager skænket i 1675 med indskriften ”Simon Ytzen Langmos 1675”.',
-        translation: 'Postkort gennem kirkeskibet i Halk Kirke mod renæssanceprædikestolen og alteret (Historie Haderslev, B21029, 1925–1930). I 1675 skænkede frimand Simon Knudsen (Ytzen) fra Langmose de indgraverede alterstager i messing, som stadig står på alteret.'
+        original: 'Halk Kirke, interiør, 1925-1930 (B21029, Historie Haderslev). På alteret står messinglysestager skænket i 1675 med indskriften ”Simon Ytzen Langmos 1675”.',
+        translation: 'Postkort gennem kirkeskibet i Halk Kirke mod renæssanceprædikestolen og alteret (Historie Haderslev, B21029, 1925-1930). I 1675 skænkede frimand Simon Knudsen (Ytzen) fra Langmose de indgraverede alterstager i messing, som stadig står på alteret.'
       },
       highlights: [
-        { label: 'Alteret i Halk Kirke — hvor Simon Ytzens lysestager fra 1675 står', x: 43, y: 40, w: 17, h: 26 }
+        { label: 'Alteret i Halk Kirke - hvor Simon Ytzens lysestager fra 1675 står', x: 43, y: 40, w: 17, h: 26 }
       ],
       archiveUrl: 'https://arkiv.dk/vis/6975450',
-      citation: '1925–1930 · Historie Haderslev (B21029)'
+      citation: '1925-1930 · Historie Haderslev (B21029)'
     },
     {
       id: 'archive_vandborg_guldbjerg',
       src: 'story/archive/vandborg-guldbjerg-1950.jpg',
       thumb: 'story/archive/vandborg-guldbjerg-1950.jpg',
       title: 'Gården Guldbjerg (Knakkervej 30), Vandborg',
-      dateDisplay: '1946 (ejet 1847–1871)',
+      dateDisplay: '1946 (ejet 1847-1871)',
       year: 1856,
       kind: 'photo',
       kindLabel: 'Maleri',
@@ -1489,13 +1489,13 @@ window.ARCHIVE_DATA = (() => {
       branch: 'jensen',
       grade: 'A',
       peopleIds: ['jens_pedersen_nerup', 'ane_marie_simonsdatter', 'christen_guldberg_jensen', 'niels_guldberg_jensen'],
-      summary: 'Oliemaleri af gården Guldbjerg (Knakkervej 30, matr. 26a) malet 18. juni 1946 af J. D. Flansmose. Lokalarkivets ejerliste (A943) viser, at Jens Pedersen Nerup ejede og drev gården fra 1847 til 1871 — her blev tvillingerne Christen Guldberg og Niels født den 15. dec. 1856.',
+      summary: 'Oliemaleri af gården Guldbjerg (Knakkervej 30, matr. 26a) malet 18. juni 1946 af J. D. Flansmose. Lokalarkivets ejerliste (A943) viser, at Jens Pedersen Nerup ejede og drev gården fra 1847 til 1871 - her blev tvillingerne Christen Guldberg og Niels født den 15. dec. 1856.',
       parsedText: {
-        original: 'Knakkervej 30, Guldbjerg i Vandborg Sogn — maleri af J. D. Flansmose, 18-6-1946 (B3563). Matrikel 26a-historik (A943): ”9. Jens Pedersen, 1847–71.” (Lokalhistorisk Arkiv for Klinkby og Omegn)',
-        translation: 'Oliemaleri af gården Guldbjerg på Knakkervej 30 i Vandborg Sogn, signeret J. D. Flansmose, 18. juni 1946 (Klinkby Lokalarkiv B3563). Gårdens ejerliste for 1787–2009 (A943) anfører Jens Pedersen (Nerup) som ejer nr. 9 fra 1847 til 1871 — den periode, hvor tvillingerne Christen Guldberg Jensen og Niels blev født 15. december 1856.'
+        original: 'Knakkervej 30, Guldbjerg i Vandborg Sogn - maleri af J. D. Flansmose, 18-6-1946 (B3563). Matrikel 26a-historik (A943): ”9. Jens Pedersen, 1847-71.” (Lokalhistorisk Arkiv for Klinkby og Omegn)',
+        translation: 'Oliemaleri af gården Guldbjerg på Knakkervej 30 i Vandborg Sogn, signeret J. D. Flansmose, 18. juni 1946 (Klinkby Lokalarkiv B3563). Gårdens ejerliste for 1787-2009 (A943) anfører Jens Pedersen (Nerup) som ejer nr. 9 fra 1847 til 1871 - den periode, hvor tvillingerne Christen Guldberg Jensen og Niels blev født 15. december 1856.'
       },
       highlights: [
-        { label: 'Stuehus og udhuse på Guldbjerg, Knakkervej 30 (ejet af Jens Pedersen 1847–1871)', x: 34, y: 40, w: 52, h: 21 }
+        { label: 'Stuehus og udhuse på Guldbjerg, Knakkervej 30 (ejet af Jens Pedersen 1847-1871)', x: 34, y: 40, w: 52, h: 21 }
       ],
       archiveUrl: 'https://arkiv.dk/vis/2405205',
       citation: '1946 / 1950 · Lokalhistorisk Arkiv for Klinkby og Omegn (B3563 & A943)'
@@ -1505,7 +1505,7 @@ window.ARCHIVE_DATA = (() => {
       src: 'story/archive/vandborg-kirke-1925.jpg',
       thumb: 'story/archive/vandborg-kirke-1925.jpg',
       title: 'Vandborg Kirke og fattighuset',
-      dateDisplay: '1920–1930',
+      dateDisplay: '1920-1930',
       year: 1857,
       kind: 'photo',
       kindLabel: 'Arkivfoto',
@@ -1515,18 +1515,18 @@ window.ARCHIVE_DATA = (() => {
       peopleIds: ['christen_guldberg_jensen', 'niels_guldberg_jensen', 'jens_pedersen_nerup', 'ane_marie_simonsdatter'],
       summary: 'Udsigt over Vandborg Kirke i 1920’erne (med det gamle fattighus »Asylet« til højre), hvor tvillingerne Christen og Niels fra Guldbjerg blev fremstillet i kirken palmesøndag den 5. april 1857.',
       parsedText: {
-        original: 'Vandborg Kirke, 1920–1930. Til højre Vandborg Fattighus, også kaldet Asylet. (B15666, Lokalhistorisk Arkiv for Klinkby og Omegn)',
-        translation: 'Vandborg Kirke i Vestjylland (1920–1930, Klinkby Lokalarkiv B15666), sognekirken hvor tvillingerne Christen Guldberg Jensen og Niels fik deres dåb publiceret palmesøndag 1857, og hvor Niels blev begravet i november 1858.'
+        original: 'Vandborg Kirke, 1920-1930. Til højre Vandborg Fattighus, også kaldet Asylet. (B15666, Lokalhistorisk Arkiv for Klinkby og Omegn)',
+        translation: 'Vandborg Kirke i Vestjylland (1920-1930, Klinkby Lokalarkiv B15666), sognekirken hvor tvillingerne Christen Guldberg Jensen og Niels fik deres dåb publiceret palmesøndag 1857, og hvor Niels blev begravet i november 1858.'
       },
       archiveUrl: 'https://arkiv.dk/vis/5719812',
-      citation: '1920–1930 · Lokalhistorisk Arkiv for Klinkby og Omegn (B15666)'
+      citation: '1920-1930 · Lokalhistorisk Arkiv for Klinkby og Omegn (B15666)'
     },
     {
       id: 'archive_kolstrup_kirke',
       src: 'story/archive/kolstrup-kirke-1930.jpg',
       thumb: 'story/archive/kolstrup-kirke-1930.jpg',
       title: 'Kølstrup Kirke på Fyn',
-      dateDisplay: 'ca. 1930–1935',
+      dateDisplay: 'ca. 1930-1935',
       year: 1866,
       kind: 'photo',
       kindLabel: 'Arkivfoto',
@@ -1534,13 +1534,13 @@ window.ARCHIVE_DATA = (() => {
       branch: 'larsen',
       grade: 'A',
       peopleIds: ['lars_povelsen_1807', 'kirstine_hansdatter_1808', 'mette_cathrine_larsen', 'paul_larsen_1866'],
-      summary: 'To billeder af Kølstrup Kirke ved Kerteminde på Fyn (foto: Jens Larsen, ca. 1930–35) — sognekirken for fire generationer af Larsen-slægten i Ladby fra 1774 til Lars Povlsens begravelse i 1895.',
+      summary: 'To billeder af Kølstrup Kirke ved Kerteminde på Fyn (foto: Jens Larsen, ca. 1930-35) - sognekirken for fire generationer af Larsen-slægten i Ladby fra 1774 til Lars Povlsens begravelse i 1895.',
       parsedText: {
-        original: '2 billeder af Kølstrup Kirke, ca. 1930–35. Fotograf: Jens Larsen. (B133, Kølstrup Sogns Lokalhistoriske Arkiv)',
-        translation: 'To arkivfotos af Kølstrup Kirke på Fyn (ca. 1930–1935, Kølstrup Lokalarkiv B133), hvor skrædder Lars Povlsen i Ladby blev døbt i 1808, gift fire gange og begravet i 1895, og hvor barnebarnet Poul Larsen blev døbt i 1866.'
+        original: '2 billeder af Kølstrup Kirke, ca. 1930-35. Fotograf: Jens Larsen. (B133, Kølstrup Sogns Lokalhistoriske Arkiv)',
+        translation: 'To arkivfotos af Kølstrup Kirke på Fyn (ca. 1930-1935, Kølstrup Lokalarkiv B133), hvor skrædder Lars Povlsen i Ladby blev døbt i 1808, gift fire gange og begravet i 1895, og hvor barnebarnet Poul Larsen blev døbt i 1866.'
       },
       archiveUrl: 'https://arkiv.dk/vis/855869',
-      citation: 'ca. 1930–1935 · Kølstrup Sogns Lokalhistoriske Arkiv (B133)'
+      citation: 'ca. 1930-1935 · Kølstrup Sogns Lokalhistoriske Arkiv (B133)'
     },
     {
       id: 'archive_kracklinge_kyrka',
@@ -1555,7 +1555,7 @@ window.ARCHIVE_DATA = (() => {
       branch: 'larsen',
       grade: 'A',
       peopleIds: ['mathilde_gustavsdatter', 'paul_larsen_1866', 'carl_gustav_larsen'],
-      summary: 'Træklokkestablen fra 1640’erne ved den middelalderlige Kräcklinge kyrka i Närke i Sverige, fotograferet i 1937 af Bertil Waldén. Mathilde Gustavsdotters svenske hjemsogn — herfra udstedte præsten den attest, som nævnes ved vielsen i Åstrup den 24. okt. 1891.',
+      summary: 'Træklokkestablen fra 1640’erne ved den middelalderlige Kräcklinge kyrka i Närke i Sverige, fotograferet i 1937 af Bertil Waldén. Mathilde Gustavsdotters svenske hjemsogn - herfra udstedte præsten den attest, som nævnes ved vielsen i Åstrup den 24. okt. 1891.',
       parsedText: {
         original: 'Kräcklinge kyrka, klockstapeln, 1937. Fotograf: Bertil Waldén. Riksantikvarieämbetet / Kulturmiljöbild (16000200046698).',
         translation: 'Den fritstående klokkestabel i træ fra 1600-tallet ved Kräcklinge kyrka i Lekeberg, Närke, Sverige (Bertil Waldén, 1937, Riksantikvarieämbetet). Over 500 km nordøst for Kolding lå Mathilde Gustavsdotters hjemsogn, inden hun udvandrede til Sønderjylland.'
@@ -1568,7 +1568,7 @@ window.ARCHIVE_DATA = (() => {
       src: 'story/archive/aastrup-kirke-1905.jpg',
       thumb: 'story/archive/aastrup-kirke-1905.jpg',
       title: 'Åstrup Kirke ved Haderslev',
-      dateDisplay: '1900–1910',
+      dateDisplay: '1900-1910',
       year: 1891,
       kind: 'photo',
       kindLabel: 'Postkort',
@@ -1578,11 +1578,11 @@ window.ARCHIVE_DATA = (() => {
       peopleIds: ['paul_larsen_1866', 'mathilde_gustavsdatter', 'carl_gustav_larsen'],
       summary: 'Postkort fra århundredeskiftet af Åstrup Kirke (Aastrup Allé 23), hvor den fynske kusk Poul Larsen blev viet til svenskfødte Mathilde Gustavsdotter og fik lille Carl Gustav døbt den 24. oktober 1891.',
       parsedText: {
-        original: 'Tegning af Aastrup Kirke, Aastrup Allé 23, 1900–1910. Postkort. (B13261, Historie Haderslev)',
-        translation: 'Postkorttegning af Åstrup Kirke ved Haderslev (1900–1910, Historie Haderslev B13261), hvor Poul Larsen og Mathilde Gustavsdotter blev viet den 24. oktober 1891 med attest fra Kräcklinge i Sverige.'
+        original: 'Tegning af Aastrup Kirke, Aastrup Allé 23, 1900-1910. Postkort. (B13261, Historie Haderslev)',
+        translation: 'Postkorttegning af Åstrup Kirke ved Haderslev (1900-1910, Historie Haderslev B13261), hvor Poul Larsen og Mathilde Gustavsdotter blev viet den 24. oktober 1891 med attest fra Kräcklinge i Sverige.'
       },
       archiveUrl: 'https://arkiv.dk/vis/5680095',
-      citation: '1900–1910 · Historie Haderslev (B13261)'
+      citation: '1900-1910 · Historie Haderslev (B13261)'
     },
     {
       id: 'archive_jernhyt_1900',
@@ -1597,10 +1597,10 @@ window.ARCHIVE_DATA = (() => {
       branch: 'horlyk',
       grade: 'A',
       peopleIds: ['laurids_horlyk_1880', 'augusta_horlyk', 'laurits_horlyk_1853', 'maren_iversen_1854'],
-      summary: 'Den stråtækte købmandsforretning (K. Nissen, Jernhytvej 30), hestevognen og den gamle smedje i Jernhyt i år 1900 — Laurids Hørlyks fødeby (1880), fotograferet seks år før han flyttede nord over grænsen til Kolding.',
+      summary: 'Den stråtækte købmandsforretning (K. Nissen, Jernhytvej 30), hestevognen og den gamle smedje i Jernhyt i år 1900 - Laurids Hørlyks fødeby (1880), fotograferet seks år før han flyttede nord over grænsen til Kolding.',
       parsedText: {
         original: 'K. Nissen, købmandsforretning, Jernhytvej 30, Jernhyt, år 1900. Bygningen overfor til højre er den gamle smedie. (B6354, Lokalhistorisk Arkiv for Vojens-området)',
-        translation: 'Landsbybillede fra Jernhyt i Hammelev Sogn i år 1900 — dengang en del af preussisk Slesvig (Vojens Lokalarkiv B6354). Viser K. Nissens stråtækte købmandshandel, hestevogn og den gamle smedje i landsbyen, hvor Laurids (1880) og Augusta Hørlyk (1889) blev født.'
+        translation: 'Landsbybillede fra Jernhyt i Hammelev Sogn i år 1900 - dengang en del af preussisk Slesvig (Vojens Lokalarkiv B6354). Viser K. Nissens stråtækte købmandshandel, hestevogn og den gamle smedje i landsbyen, hvor Laurids (1880) og Augusta Hørlyk (1889) blev født.'
       },
       archiveUrl: 'https://arkiv.dk/vis/1150348',
       citation: '1900 · Lokalhistorisk Arkiv for Vojens-området (B6354)'
@@ -1610,7 +1610,7 @@ window.ARCHIVE_DATA = (() => {
       src: 'story/archive/brakker-1925.jpg',
       thumb: 'story/archive/brakker-1925.jpg',
       title: 'Partier fra Brakker',
-      dateDisplay: '1920–1930',
+      dateDisplay: '1920-1930',
       year: 1901,
       kind: 'photo',
       kindLabel: 'Postkort',
@@ -1618,20 +1618,20 @@ window.ARCHIVE_DATA = (() => {
       branch: 'schjonnemann',
       grade: 'A',
       peopleIds: ['johanne_jensdatter_1829', 'jens_pedersen_1826', 'maren_jensen_1864'],
-      summary: 'Postkort med fire motiver fra Brakker i 1920’erne: brugsen, smedjen, Brakkergård og Brakker skole — landsbyen hvor enken og husejersken Johanne (»Hanne«) Jensdatter boede til sin død den 9. juni 1901.',
+      summary: 'Postkort med fire motiver fra Brakker i 1920’erne: brugsen, smedjen, Brakkergård og Brakker skole - landsbyen hvor enken og husejersken Johanne (»Hanne«) Jensdatter boede til sin død den 9. juni 1901.',
       parsedText: {
-        original: 'Partier fra Brakker, 1920–1930: Brakker brugs (Brakkervej 30), Brakker smedie (Brakkervej 34), Brakkergård (Brakkervej 33) og Brakker skole. (B367, Øster Starup Lokalarkiv)',
+        original: 'Partier fra Brakker, 1920-1930: Brakker brugs (Brakkervej 30), Brakker smedie (Brakkervej 34), Brakkergård (Brakkervej 33) og Brakker skole. (B367, Øster Starup Lokalarkiv)',
         translation: 'Postkort med fire motiver fra Brakker i 1920’erne (Øster Starup Lokalarkiv B367): brugsen, smedjen, Brakkergård og skolen i landsbyen, hvor Johanne Jensdatter boede efter høker og husmand Jens Pedersen Stagelunds død.'
       },
       archiveUrl: 'https://arkiv.dk/vis/3408817',
-      citation: '1920–1930 · Øster Starup Lokalarkiv (B367)'
+      citation: '1920-1930 · Øster Starup Lokalarkiv (B367)'
     },
     {
       id: 'archive_kolding_aagade_1914',
       src: 'story/archive/kolding-aagade-1914.jpg',
       thumb: 'story/archive/kolding-aagade-1914.jpg',
       title: 'Nybygget Ågade med jernbanespor',
-      dateDisplay: 'ca. 1914–1918',
+      dateDisplay: 'ca. 1914-1918',
       year: 1915,
       kind: 'photo',
       kindLabel: 'Arkivfoto',
@@ -1639,17 +1639,17 @@ window.ARCHIVE_DATA = (() => {
       branch: 'horlyk',
       grade: 'A',
       peopleIds: ['laurids_horlyk_1880', 'jensine_marie_jensen', 'augusta_horlyk', 'karen_horlyk', 'erna_horlyk', 'aage_horlyk'],
-      summary: 'Ågade som nybygget af murermester Chr. Jensen (»for at holde arbejde til de bedste svende«), med Kolding Sydbaners skinner lige uden for dørene. Det hvide gavlhus yderst til venstre er Ågade 3 — hvor Laurids og Jensine Marie opfostrede seks børn.',
+      summary: 'Ågade som nybygget af murermester Chr. Jensen (»for at holde arbejde til de bedste svende«), med Kolding Sydbaners skinner lige uden for dørene. Det hvide gavlhus yderst til venstre er Ågade 3 - hvor Laurids og Jensine Marie opfostrede seks børn.',
       parsedText: {
-        original: 'Kolding. Ågade, ca. 1914–1918. Fotograf: Burcharth, Kolding. Alle ejendommene er bygget af murermester Chr. Jensen, Kolding. Bygget for egen regning, for at holde arbejde til de bedste svende. (B3855, Kolding Stadsarkiv)',
-        translation: 'Ågade i Kolding ca. 1914–1918, fotograferet af Burcharth (Kolding Stadsarkiv B3855). Arkivnoten oplyser, at murermester Chr. Jensen opførte hele husrækken for egen regning for at holde arbejde til sine bedste svende — netop som murersvend Laurids Hørlyk flyttede sin unge familie ind i Ågade 3 (det hvide gavlhus til venstre) ud til Kolding Sydbaners spor.'
+        original: 'Kolding. Ågade, ca. 1914-1918. Fotograf: Burcharth, Kolding. Alle ejendommene er bygget af murermester Chr. Jensen, Kolding. Bygget for egen regning, for at holde arbejde til de bedste svende. (B3855, Kolding Stadsarkiv)',
+        translation: 'Ågade i Kolding ca. 1914-1918, fotograferet af Burcharth (Kolding Stadsarkiv B3855). Arkivnoten oplyser, at murermester Chr. Jensen opførte hele husrækken for egen regning for at holde arbejde til sine bedste svende - netop som murersvend Laurids Hørlyk flyttede sin unge familie ind i Ågade 3 (det hvide gavlhus til venstre) ud til Kolding Sydbaners spor.'
       },
       highlights: [
-        { label: 'Ågade 3 — Det hvide gavlhus, hvor familien Hørlyk boede', x: 4, y: 40, w: 25, h: 31 },
+        { label: 'Ågade 3 - Det hvide gavlhus, hvor familien Hørlyk boede', x: 4, y: 40, w: 25, h: 31 },
         { label: 'Kolding Sydbaners jernbanespor langs Ågade', x: 1, y: 68, w: 97, h: 17 }
       ],
       archiveUrl: 'https://arkiv.dk/vis/2443880',
-      citation: 'ca. 1914–1918 · Burcharth · Kolding Stadsarkiv (B3855)'
+      citation: 'ca. 1914-1918 · Burcharth · Kolding Stadsarkiv (B3855)'
     },
     {
       id: 'archive_kolding_dyrehavegaardsvej_1916',
@@ -1664,7 +1664,7 @@ window.ARCHIVE_DATA = (() => {
       branch: 'larsen',
       grade: 'A',
       peopleIds: ['poul_larsen', 'carl_gustav_larsen', 'anna_johanne_schjonnemann'],
-      summary: 'Dyrehavegårdsvej i Kolding i 1916, mens vejen endnu var grusvej — fotograferet året før Poul Andreas Larsen blev født på Dyrehavegårdsvej 33 den 14. oktober 1917.',
+      summary: 'Dyrehavegårdsvej i Kolding i 1916, mens vejen endnu var grusvej - fotograferet året før Poul Andreas Larsen blev født på Dyrehavegårdsvej 33 den 14. oktober 1917.',
       parsedText: {
         original: 'Kolding. Dyrehavegårdsvej mens den endnu var grusvej, set fra nord, 1916. Den lyse ejendom for enden af gaden ligger på hjørnet af Mazantigade og Fynsvej og husede både købmand (Flø Nielsen), slagter og frisør. (B3990, Kolding Stadsarkiv)',
         translation: 'Dyrehavegårdsvej set mod syd i 1916, mens vejen endnu var en trækranset grusvej (Kolding Stadsarkiv B3990). Året efter fik kusk Carl Gustav Larsen og Anna Johanne Schjønnemann sønnen Poul Andreas på Dyrehavegårdsvej 33.'
@@ -1685,7 +1685,7 @@ window.ARCHIVE_DATA = (() => {
       branch: 'horlyk',
       grade: 'A',
       peopleIds: ['laurids_horlyk_1880', 'laurits_horlyk_1853', 'cathrine_marie_christensdatter', 'nis_nissen_brorsbol', 'lucia_maria_ravn'],
-      summary: 'Postkort med to motiver af Hammelev Bygade og Hammelev Kirke ca. 1930 — sognekirken for slægterne Hørlyk, Ravn og Nissen gennem to århundreder.',
+      summary: 'Postkort med to motiver af Hammelev Bygade og Hammelev Kirke ca. 1930 - sognekirken for slægterne Hørlyk, Ravn og Nissen gennem to århundreder.',
       parsedText: {
         original: 'Partier fra Hammelev. To motiver: Hammelev Bygade og Hammelev Kirke, postkort o. 1930. (B12087, Lokalhistorisk Arkiv for Vojens-området)',
         translation: 'Postkort med Hammelev Bygade og Hammelev Kirke omkring 1930 (Vojens Lokalarkiv B12087). Her nævnte Cathrine Maries dødsindførsel fra 1816 første gang hendes børnebørn »alle kaldet Hørlyk«, og her blev Nis Nissen og Lucia Maria Ravn viet i 1807.'
@@ -1706,7 +1706,7 @@ window.ARCHIVE_DATA = (() => {
       branch: 'root',
       grade: 'A',
       peopleIds: ['karen_horlyk', 'poul_larsen'],
-      summary: 'Udsigt over Munkegade mod Klostergade omkring 1930 — forretningsgaden i Kolding, hvor Karen stod bag disken i en lille chokoladeforretning og fangede den unge barber Pouls blik.',
+      summary: 'Udsigt over Munkegade mod Klostergade omkring 1930 - forretningsgaden i Kolding, hvor Karen stod bag disken i en lille chokoladeforretning og fangede den unge barber Pouls blik.',
       parsedText: {
         original: 'Kolding. Munkegade set mod Klostergade, omkring 1930. (B2983, Kolding Stadsarkiv)',
         translation: 'Udsigt langs Munkegade mod Klostergade i Kolding ca. 1930 (Kolding Stadsarkiv B2983). Karen Marie Hørlyk arbejdede i en chokoladeforretning i denne gade i 1940, mens Poul Larsen arbejdede som barber tæt ved.'
@@ -1719,7 +1719,7 @@ window.ARCHIVE_DATA = (() => {
       src: 'story/archive/kolding-borgergade-1940.jpg',
       thumb: 'story/archive/kolding-borgergade-1940.jpg',
       title: 'Borgergade i Kolding',
-      dateDisplay: '1935–1945',
+      dateDisplay: '1935-1945',
       year: 1940,
       kind: 'photo',
       kindLabel: 'Arkivfoto',
@@ -1727,13 +1727,13 @@ window.ARCHIVE_DATA = (() => {
       branch: 'larsen',
       grade: 'A',
       peopleIds: ['poul_larsen', 'carl_gustav_larsen', 'paul_larsen_1866', 'laurits_larsen_1923'],
-      summary: 'Huse langs Borgergade (1A–1D) fotograferet 1935–1945 — gaden hvor tre generationer af familien Larsen (farfar Poul 74, Carl Gustav, Poul 23 og halvbror Laurits ovenpå) boede i Borgergade 10.',
+      summary: 'Huse langs Borgergade (1A-1D) fotograferet 1935-1945 - gaden hvor tre generationer af familien Larsen (farfar Poul 74, Carl Gustav, Poul 23 og halvbror Laurits ovenpå) boede i Borgergade 10.',
       parsedText: {
-        original: 'Kolding. Borgergade 1A efterfulgt af 1B, 1C og 1D, 1935–1945. Den bagerste bygning er Døtreskolen. (B2511, Kolding Stadsarkiv)',
-        translation: 'Borgergade i Kolding, 1935–1945 (Kolding Stadsarkiv B2511). Carl Gustav Larsen optræder i Kolding Vejviser på Borgergade 10 fra 1929 og frem — på 1. sal med sin undulat, mens sønnen Laurits og Ida boede ovenpå.'
+        original: 'Kolding. Borgergade 1A efterfulgt af 1B, 1C og 1D, 1935-1945. Den bagerste bygning er Døtreskolen. (B2511, Kolding Stadsarkiv)',
+        translation: 'Borgergade i Kolding, 1935-1945 (Kolding Stadsarkiv B2511). Carl Gustav Larsen optræder i Kolding Vejviser på Borgergade 10 fra 1929 og frem - på 1. sal med sin undulat, mens sønnen Laurits og Ida boede ovenpå.'
       },
       archiveUrl: 'https://arkiv.dk/vis/2446312',
-      citation: '1935–1945 · Kolding Stadsarkiv (B2511)'
+      citation: '1935-1945 · Kolding Stadsarkiv (B2511)'
     },
     {
       id: 'archive_kolding_aagade_1940',
@@ -1748,7 +1748,7 @@ window.ARCHIVE_DATA = (() => {
       branch: 'horlyk',
       grade: 'A',
       peopleIds: ['laurids_horlyk_1880', 'jensine_marie_jensen', 'karen_horlyk', 'bent_horlyk'],
-      summary: 'Kolding Sydbaners sporanlæg lige langs Ågade i marts 1940 — samme år som Karen (21) og lillebror Bent (8) står opført på Ågade 3 i folketællingen fra november 1940.',
+      summary: 'Kolding Sydbaners sporanlæg lige langs Ågade i marts 1940 - samme år som Karen (21) og lillebror Bent (8) står opført på Ågade 3 i folketællingen fra november 1940.',
       parsedText: {
         original: 'Kolding. Kolding Sydbaners sporanlæg langs Ågade, Marts 1940. Husene bagest ligger mellem Ågade og Kolding Å. (B6678, Kolding Stadsarkiv)',
         translation: 'Kolding Sydbaners sporanlæg langs Ågade i marts 1940 (Kolding Stadsarkiv B6678), set mod husrækken ned mod Kolding Å, hvor familien Hørlyk boede.'
@@ -1769,7 +1769,7 @@ window.ARCHIVE_DATA = (() => {
       branch: 'horlyk',
       grade: 'C',
       peopleIds: ['laurids_horlyk_1880'],
-      summary: 'Ubekræftet kandidatportræt af murermester Laurids Hørlyk (61 år i 1941): atelierportrættet »Kolding. Hørlyck« (B9144) af Knudsen og Jochumsen, registreret i rækkefølge lige ved siden af datteren Erna Hørlyck (B9143) og »Fru Hørlyck« (B9145). Bemærk: Ruth Hørlyck fra Konsul Grausgade 39 blev også fotograferet i 1941 (B9146–B9147), så familien må bekræfte identiteten.',
+      summary: 'Ubekræftet kandidatportræt af murermester Laurids Hørlyk (61 år i 1941): atelierportrættet »Kolding. Hørlyck« (B9144) af Knudsen og Jochumsen, registreret i rækkefølge lige ved siden af datteren Erna Hørlyck (B9143) og »Fru Hørlyck« (B9145). Bemærk: Ruth Hørlyck fra Konsul Grausgade 39 blev også fotograferet i 1941 (B9146-B9147), så familien må bekræfte identiteten.',
       parsedText: {
         original: 'Kolding. Hørlyck, 1941. Fotograf: Knudsen og Jochumsen. Størrelse 5,8 × 4,9 cm. (B9144, Kolding Stadsarkiv)',
         translation: 'Atelierportræt mærket »Kolding. Hørlyck« (1941, Knudsen og Jochumsen, Kolding Stadsarkiv B9144). Mandens alder (ca. 60 år) og arkivnummeret lige ved siden af Erna Hørlyck (B9143) gør ham til en stærk kandidat for Laurids Hørlyk (f. 1880), men det afventer familiens bekræftelse over for Hørlyck-familien i Konsul Grausgade.'
@@ -1811,7 +1811,7 @@ window.ARCHIVE_DATA = (() => {
       branch: 'root',
       grade: 'A',
       peopleIds: ['poul_larsen', 'karen_horlyk', 'sisters_lis_jytte'],
-      summary: 'Kærmindevej i Kolding fotograferet i december 1941 — fire måneder før Lis blev født (21. apr. 1942), på den haveforeningsgade hvor barber Poul Larsen og Karen begyndte deres ægteskab (vejvisere 1943–1946).',
+      summary: 'Kærmindevej i Kolding fotograferet i december 1941 - fire måneder før Lis blev født (21. apr. 1942), på den haveforeningsgade hvor barber Poul Larsen og Karen begyndte deres ægteskab (vejvisere 1943-1946).',
       parsedText: {
         original: 'Kolding. Huset ”Fremtiden”, Kærmindevej 16, 17.12.1941. (B2558, Kolding Stadsarkiv)',
         translation: 'Huset »Fremtiden« på Kærmindevej i Kolding, fotograferet 17. december 1941 (Kolding Stadsarkiv B2558). Kolding Vejviser bekræfter, at barber Poul Larsen boede på Kærmindevej fra 1943 til 1946 i Lis og Jyttes første leveår.'
@@ -1832,10 +1832,10 @@ window.ARCHIVE_DATA = (() => {
       branch: 'horlyk',
       grade: 'B',
       peopleIds: ['elna_horlyk', 'erna_horlyk'],
-      summary: 'Atelierportræt »Frk. Hørlyck, husassistent, Ågade« (1943, Knudsen og Jochumsen, B9142). Arkivet gættede på Erna, men sammenligner man denne ca. 19-årige unge kvinde med Ernas navngivne portræt fra 1944 (B9143) og Kolding Vejviser 1943 — som opfører både Elna (19 år) og Erna (28 år) som »Husassistent, Ågade 3« — peger det stærkt på Karens lillesøster Elna Hørlyk.',
+      summary: 'Atelierportræt »Frk. Hørlyck, husassistent, Ågade« (1943, Knudsen og Jochumsen, B9142). Arkivet gættede på Erna, men sammenligner man denne ca. 19-årige unge kvinde med Ernas navngivne portræt fra 1944 (B9143) og Kolding Vejviser 1943 - som opfører både Elna (19 år) og Erna (28 år) som »Husassistent, Ågade 3« - peger det stærkt på Karens lillesøster Elna Hørlyk.',
       parsedText: {
         original: 'Kolding. Portræt af husassistent frk. Hørlyck, Ågade, 1943. Fotograf: Knudsen og Jochumsen. Bemærkning i arkivet: ”Der er sandsynligvis tale om Erna Hørlyck.” Kolding Vejviser 1943 opfører dog både Elna Hørlyck (f. 1923, husassistent) og Erna G. Hørlyck (f. 1914, husassistent) på Ågade 3. (B9142, Kolding Stadsarkiv)',
-        translation: 'Atelierportræt af en ugift husassistent »Frk. Hørlyck, Ågade« taget i 1943 af Knudsen og Jochumsen (Kolding Stadsarkiv B9142). Det er tydeligt en anden og yngre kvinde (ca. 19–20 år) end Erna Hørlyk på B9143 (1944); Kolding Vejviser 1943 bekræfter, at lillesøsteren Elna Hørlyk (f. 27. sep. 1923) ligeledes stod opført som »Husassistent, Ågade 3«.'
+        translation: 'Atelierportræt af en ugift husassistent »Frk. Hørlyck, Ågade« taget i 1943 af Knudsen og Jochumsen (Kolding Stadsarkiv B9142). Det er tydeligt en anden og yngre kvinde (ca. 19-20 år) end Erna Hørlyk på B9143 (1944); Kolding Vejviser 1943 bekræfter, at lillesøsteren Elna Hørlyk (f. 27. sep. 1923) ligeledes stod opført som »Husassistent, Ågade 3«.'
       },
       archiveUrl: 'https://arkiv.dk/vis/2438498',
       citation: '1943 · Knudsen og Jochumsen · Kolding Stadsarkiv (B9142)'
@@ -1866,7 +1866,7 @@ window.ARCHIVE_DATA = (() => {
       src: 'story/archive/sorvad-1950.jpg',
       thumb: 'story/archive/sorvad-1950.jpg',
       title: 'Sørvad set fra Borupsvej',
-      dateDisplay: '1940–1960',
+      dateDisplay: '1940-1960',
       year: 1947,
       kind: 'photo',
       kindLabel: 'Arkivfoto',
@@ -1874,20 +1874,20 @@ window.ARCHIVE_DATA = (() => {
       branch: 'root',
       grade: 'A',
       peopleIds: ['poul_larsen', 'karen_horlyk', 'sisters_lis_jytte'],
-      summary: 'Udsigt over Sørvad i Vestjylland (1940–1960) — landsbyen hvor Poul, Karen, Lis og Jytte boede en kort overgang efter Kærmindevej i Kolding og inden de slog sig ned i Gesten.',
+      summary: 'Udsigt over Sørvad i Vestjylland (1940-1960) - landsbyen hvor Poul, Karen, Lis og Jytte boede en kort overgang efter Kærmindevej i Kolding og inden de slog sig ned i Gesten.',
       parsedText: {
-        original: 'Sørvad set fra Borupsvej, 1940–1960. (B1987, Lokalhistorisk Arkiv Vinding Sogn)',
+        original: 'Sørvad set fra Borupsvej, 1940-1960. (B1987, Lokalhistorisk Arkiv Vinding Sogn)',
         translation: 'Udsigt over Sørvad fra Borupsvej omkring midten af 1900-tallet (Vinding Sogn Lokalarkiv B1987), Poul og Karens første stop efter at de forlod Kolding i slutningen af 1940’erne.'
       },
       archiveUrl: 'https://arkiv.dk/vis/6773028',
-      citation: '1940–1960 · Lokalhistorisk Arkiv Vinding Sogn (B1987)'
+      citation: '1940-1960 · Lokalhistorisk Arkiv Vinding Sogn (B1987)'
     },
     {
       id: 'archive_gesten_soes_1952',
       src: 'story/archive/gesten-soes-1952.jpg',
       thumb: 'story/archive/gesten-soes-1952.jpg',
       title: 'Inde i købmand Otto Søes’ butik i Gesten',
-      dateDisplay: '1952–1953',
+      dateDisplay: '1952-1953',
       year: 1952,
       kind: 'photo',
       kindLabel: 'Arkivfoto',
@@ -1895,20 +1895,20 @@ window.ARCHIVE_DATA = (() => {
       branch: 'root',
       grade: 'A',
       peopleIds: ['poul_larsen', 'karen_horlyk', 'sisters_lis_jytte'],
-      summary: 'Inde i Købmandsgården (Tværgade 19, Gesten) i 1952–1953 med købmand Otto Søes og personale bag disken. Poul, Karen, Lis og Jytte boede i lejligheden lige over butikken, hvor Karen hjalp til og fik sit livslange kælenavn »Lasse« af familien Søes.',
+      summary: 'Inde i Købmandsgården (Tværgade 19, Gesten) i 1952-1953 med købmand Otto Søes og personale bag disken. Poul, Karen, Lis og Jytte boede i lejligheden lige over butikken, hvor Karen hjalp til og fik sit livslange kælenavn »Lasse« af familien Søes.',
       parsedText: {
-        original: 'Købmandsgården, Tværgade 19, Gesten: Købmand Otto Søes med personale, 1952–1953. (B127, Gesten Sognearkiv)',
-        translation: 'Købmand Otto Søes (1910–2000) og personalet bag disken i Købmandsgården i Gesten, 1952–1953 (Gesten Sognearkiv B127). I familiebogen huskes det, hvordan Poul og Karen boede på 1. sal lige over Søes-familiens købmandsbutik og knyttede et livslangt venskab.'
+        original: 'Købmandsgården, Tværgade 19, Gesten: Købmand Otto Søes med personale, 1952-1953. (B127, Gesten Sognearkiv)',
+        translation: 'Købmand Otto Søes (1910-2000) og personalet bag disken i Købmandsgården i Gesten, 1952-1953 (Gesten Sognearkiv B127). I familiebogen huskes det, hvordan Poul og Karen boede på 1. sal lige over Søes-familiens købmandsbutik og knyttede et livslangt venskab.'
       },
       archiveUrl: 'https://arkiv.dk/vis/5815812',
-      citation: '1952–1953 · Gesten Sognearkiv (B127)'
+      citation: '1952-1953 · Gesten Sognearkiv (B127)'
     },
     {
       id: 'archive_gesten_hovedgaden_1952',
       src: 'story/archive/gesten-hovedgaden-1952.jpg',
       thumb: 'story/archive/gesten-hovedgaden-1952.jpg',
       title: 'Hovedgaden i Gesten (postkort)',
-      dateDisplay: '1950–1955',
+      dateDisplay: '1950-1955',
       year: 1953,
       kind: 'photo',
       kindLabel: 'Postkort',
@@ -1916,20 +1916,20 @@ window.ARCHIVE_DATA = (() => {
       branch: 'root',
       grade: 'A',
       peopleIds: ['poul_larsen', 'karen_horlyk', 'sisters_lis_jytte'],
-      summary: 'Postkort fra Hovedgaden i Gesten i 1950–1955 — hovedgaden hvor Poul drev sin egen barbersalon, inden familien vendte tilbage til Kolding og åbnede kiosken i december 1955.',
+      summary: 'Postkort fra Hovedgaden i Gesten i 1950-1955 - hovedgaden hvor Poul drev sin egen barbersalon, inden familien vendte tilbage til Kolding og åbnede kiosken i december 1955.',
       parsedText: {
-        original: 'Hovedgaden i Gesten, postkort 1950–1955. (B1975, Gesten Sognearkiv)',
+        original: 'Hovedgaden i Gesten, postkort 1950-1955. (B1975, Gesten Sognearkiv)',
         translation: 'Postkort fra Hovedgaden i Gesten i begyndelsen af 1950’erne (Gesten Sognearkiv B1975), de år hvor Poul drev sin barbersalon på hovedgaden.'
       },
       archiveUrl: 'https://arkiv.dk/vis/7213101',
-      citation: '1950–1955 · Gesten Sognearkiv (B1975)'
+      citation: '1950-1955 · Gesten Sognearkiv (B1975)'
     },
     {
       id: 'archive_gesten_hovedgaden_frisor',
       src: 'story/archive/gesten-hovedgaden-frisor-1950s.jpg',
       thumb: 'story/archive/gesten-hovedgaden-frisor-1950s.jpg',
       title: 'Købmand og frisør på Hovedgaden i Gesten',
-      dateDisplay: '1950–1960',
+      dateDisplay: '1950-1960',
       year: 1954,
       kind: 'photo',
       kindLabel: 'Arkivfoto',
@@ -1937,16 +1937,16 @@ window.ARCHIVE_DATA = (() => {
       branch: 'root',
       grade: 'A',
       peopleIds: ['poul_larsen', 'karen_horlyk'],
-      summary: 'Hovedgaden ved hjørnet af Andstvej og Stilundvej i Gesten (1950–1960), som Gesten Sognearkiv beskriver som købmandsforretning og herre- og damefrisør på Hovedgaden.',
+      summary: 'Hovedgaden ved hjørnet af Andstvej og Stilundvej i Gesten (1950-1960), som Gesten Sognearkiv beskriver som købmandsforretning og herre- og damefrisør på Hovedgaden.',
       parsedText: {
-        original: 'Hovedgaden i krydset Andstvej, Stilundvej, 1950–1960: Lægeboligen på Stilundvej, Manufakturforretning på Andstvej, Købmandsforretning og Herre- og Damefrisør på Hovedgaden. (B25, Gesten Sognearkiv)',
-        translation: 'Gadebillede fra Hovedgaden i Gesten (1950–1960, Gesten Sognearkiv B25), der viser købmandsskiltet og herre- og damefrisøren på hovedgaden.'
+        original: 'Hovedgaden i krydset Andstvej, Stilundvej, 1950-1960: Lægeboligen på Stilundvej, Manufakturforretning på Andstvej, Købmandsforretning og Herre- og Damefrisør på Hovedgaden. (B25, Gesten Sognearkiv)',
+        translation: 'Gadebillede fra Hovedgaden i Gesten (1950-1960, Gesten Sognearkiv B25), der viser købmandsskiltet og herre- og damefrisøren på hovedgaden.'
       },
       highlights: [
         { label: 'Købmandsskilt og frisørsalon på Hovedgaden', x: 52, y: 40, w: 30, h: 25 }
       ],
       archiveUrl: 'https://arkiv.dk/vis/5423854',
-      citation: '1950–1960 · Gesten Sognearkiv (B25)'
+      citation: '1950-1960 · Gesten Sognearkiv (B25)'
     },
     {
       id: 'archive_kolding_sygehus_1956',
@@ -1961,10 +1961,10 @@ window.ARCHIVE_DATA = (() => {
       branch: 'root',
       grade: 'A',
       peopleIds: ['poul_larsen', 'karen_horlyk'],
-      summary: 'Pressefoto fra Kolding Folkeblad af Koldings gamle sygehus i Sct. Jørgens Gade, taget den 5. maj 1956 — fem måneder efter at Poul og Karen åbnede kælderkiosken længere nede ad gaden.',
+      summary: 'Pressefoto fra Kolding Folkeblad af Koldings gamle sygehus i Sct. Jørgens Gade, taget den 5. maj 1956 - fem måneder efter at Poul og Karen åbnede kælderkiosken længere nede ad gaden.',
       parsedText: {
         original: 'Kolding gamle Sygehus, Sct. Jørgensgade, 5. maj 1956. Fotograf: Kolding Folkeblad. (B34310, Kolding Stadsarkiv)',
-        translation: 'Pressefoto fra Kolding Folkeblad (5. maj 1956, Kolding Stadsarkiv B34310) af Koldings gamle sygehus for enden af Sct. Jørgens Gade — en fast strøm af personale, patienter og pårørende kom forbi Poul og Karens hjørnekiosk.'
+        translation: 'Pressefoto fra Kolding Folkeblad (5. maj 1956, Kolding Stadsarkiv B34310) af Koldings gamle sygehus for enden af Sct. Jørgens Gade - en fast strøm af personale, patienter og pårørende kom forbi Poul og Karens hjørnekiosk.'
       },
       archiveUrl: 'https://arkiv.dk/vis/2202095',
       citation: '5. maj 1956 · Kolding Folkeblad · Kolding Stadsarkiv (B34310)'
@@ -1973,8 +1973,8 @@ window.ARCHIVE_DATA = (() => {
       id: 'archive_kolding_aagade_3',
       src: 'story/archive/kolding-aagade-3.jpg',
       thumb: 'story/archive/kolding-aagade-3.jpg',
-      title: 'Ågade 3 — Karens barndomshjem',
-      dateDisplay: '1960–1965',
+      title: 'Ågade 3 - Karens barndomshjem',
+      dateDisplay: '1960-1965',
       year: 1962,
       kind: 'photo',
       kindLabel: 'Arkivfoto',
@@ -1982,16 +1982,16 @@ window.ARCHIVE_DATA = (() => {
       branch: 'horlyk',
       grade: 'A',
       peopleIds: ['karen_horlyk', 'laurids_horlyk_1880', 'jensine_marie_jensen', 'augusta_horlyk', 'erna_horlyk', 'bent_horlyk', 'poul_larsen'],
-      summary: 'Fotografi af Ågade 3 i Kolding (1960–1965) med Solgården i baggrunden. Her blev Karen født den 12. maj 1919, faster Augusta havde butik i stueetagen, seks Hørlyk-børn voksede op på 2. sal, og lillebror Bent fangede Poul og Karen i at kysse under trappen.',
+      summary: 'Fotografi af Ågade 3 i Kolding (1960-1965) med Solgården i baggrunden. Her blev Karen født den 12. maj 1919, faster Augusta havde butik i stueetagen, seks Hørlyk-børn voksede op på 2. sal, og lillebror Bent fangede Poul og Karen i at kysse under trappen.',
       parsedText: {
-        original: 'Kolding. Ågade 3. I baggrunden ses Solgården, 1960–1965. (B2496, Kolding Stadsarkiv)',
-        translation: 'Ågade 3 i Kolding fotograferet i 1960–1965 (Kolding Stadsarkiv B2496) — familien Hørlyks hjem gennem mange år (til højre), hvor Karen Marie Hørlyk voksede op, og hvor historien om Poul og Karen under trappen fandt sted.'
+        original: 'Kolding. Ågade 3. I baggrunden ses Solgården, 1960-1965. (B2496, Kolding Stadsarkiv)',
+        translation: 'Ågade 3 i Kolding fotograferet i 1960-1965 (Kolding Stadsarkiv B2496) - familien Hørlyks hjem gennem mange år (til højre), hvor Karen Marie Hørlyk voksede op, og hvor historien om Poul og Karen under trappen fandt sted.'
       },
       highlights: [
-        { label: 'Ågade 3 — Familien Hørlyks hjem (1919–1940’erne)', x: 64, y: 3, w: 35, h: 72 }
+        { label: 'Ågade 3 - Familien Hørlyks hjem (1919-1940’erne)', x: 64, y: 3, w: 35, h: 72 }
       ],
       archiveUrl: 'https://arkiv.dk/vis/2449724',
-      citation: '1960–1965 · Kolding Stadsarkiv (B2496)'
+      citation: '1960-1965 · Kolding Stadsarkiv (B2496)'
     },
     {
       id: 'archive_gesten_otto_soes_1965',
@@ -2006,10 +2006,10 @@ window.ARCHIVE_DATA = (() => {
       branch: 'root',
       grade: 'A',
       peopleIds: ['poul_larsen', 'karen_horlyk'],
-      summary: 'Portræt af købmand Otto Søes (1910–2000) i 1965 ved hans valg som formand for kolonialengrosfirmaet A/S T. C. Oehlenschlæger. Poul og Karen boede ovenpå over hans butik i Gesten og forblev nære venner med familien Søes hele livet.',
+      summary: 'Portræt af købmand Otto Søes (1910-2000) i 1965 ved hans valg som formand for kolonialengrosfirmaet A/S T. C. Oehlenschlæger. Poul og Karen boede ovenpå over hans butik i Gesten og forblev nære venner med familien Søes hele livet.',
       parsedText: {
-        original: 'Købmand Otto Søes, Gesten, 1965 — valgt til formand for kolonial engros firmaet A/S T. C. Oehlenschlæger, Grindsted. Otto Søes har i mange år drevet købmandsbutik i Gesten. (B64, Gesten Sognearkiv)',
-        translation: 'Portræt af købmand Otto Søes i Gesten (1910–2000), fotograferet i 1965 (Gesten Sognearkiv B64). Over hans families købmandsbutik havde Poul og Karen lejlighed på 1. sal, og her fik Karen kælenavnet »Lasse«.'
+        original: 'Købmand Otto Søes, Gesten, 1965 - valgt til formand for kolonial engros firmaet A/S T. C. Oehlenschlæger, Grindsted. Otto Søes har i mange år drevet købmandsbutik i Gesten. (B64, Gesten Sognearkiv)',
+        translation: 'Portræt af købmand Otto Søes i Gesten (1910-2000), fotograferet i 1965 (Gesten Sognearkiv B64). Over hans families købmandsbutik havde Poul og Karen lejlighed på 1. sal, og her fik Karen kælenavnet »Lasse«.'
       },
       archiveUrl: 'https://arkiv.dk/vis/5641474',
       citation: '1965 · Gesten Sognearkiv (B64)'
@@ -2048,7 +2048,7 @@ window.ARCHIVE_DATA = (() => {
       branch: 'root',
       grade: 'A',
       peopleIds: ['poul_larsen', 'karen_horlyk', 'sisters_lis_jytte'],
-      summary: 'Bagfacader og gårdrum langs Sct. Jørgens Gade fotograferet i 1972 af Kolding Teknisk Forvaltning — et indblik i den lille solrige baggård bag nr. 33, hvor Poul, Karen og børnebørnene holdt pauser.',
+      summary: 'Bagfacader og gårdrum langs Sct. Jørgens Gade fotograferet i 1972 af Kolding Teknisk Forvaltning - et indblik i den lille solrige baggård bag nr. 33, hvor Poul, Karen og børnebørnene holdt pauser.',
       parsedText: {
         original: 'Kolding, Baggårde/facader i Sct. Jørgens Gade, 1972. Fotograf: Teknisk Forvaltning (boligkommissionens saneringsbilleder). (B3207, Kolding Stadsarkiv)',
         translation: 'Gårdrum og bagfacader langs Sct. Jørgens Gade i 1972 (Kolding Stadsarkiv B3207), som viser de tætte baggårde i karréen bag Poul og Karens kiosk.'
@@ -2069,7 +2069,7 @@ window.ARCHIVE_DATA = (() => {
       branch: 'root',
       grade: 'A',
       peopleIds: ['karen_horlyk', 'poul_larsen'],
-      summary: 'Handlende uden for Føtex i Helligkorsgade i julen 1977 — heriblandt en kvinde med den velkendte hvide Føtex-pose! Føtex åbnede i 1965 i S. W. Bruuns tidligere tobaksfabrik og lokkede med billigere kaffe, men Karen nægtede at gå forbi købmand Sørensen med en Føtex-pose.',
+      summary: 'Handlende uden for Føtex i Helligkorsgade i julen 1977 - heriblandt en kvinde med den velkendte hvide Føtex-pose! Føtex åbnede i 1965 i S. W. Bruuns tidligere tobaksfabrik og lokkede med billigere kaffe, men Karen nægtede at gå forbi købmand Sørensen med en Føtex-pose.',
       parsedText: {
         original: 'Helligkorsgade, Kolding. ”Føtex” ved juletid, julen 1977. (B15592, Kolding Stadsarkiv). Åbnet i 1965 i S. W. Bruuns Tobaksfabrikkers tidligere bygninger.',
         translation: 'Julehandlende uden for Føtex i Helligkorsgade 6 i december 1977 (Kolding Stadsarkiv B15592). Føtex åbnede i 1965 i den tidligere Bruuns Tobaksfabrik og gav anledning til Karens berømte regel i familiebogen: man gik aldrig gennem Sct. Jørgens Gade med en Føtex-pose forbi købmand Sørensen.'
@@ -2094,7 +2094,7 @@ window.ARCHIVE_DATA = (() => {
       branch: 'root',
       grade: 'A',
       peopleIds: ['karen_horlyk', 'poul_larsen'],
-      summary: 'Selvbetjeningskasse inde i Føtex i Helligkorsgade i 1978 — et billede på supermarkedernes indtog, som udfordrede de lokale købmænd og kiosker i det centrale Kolding.',
+      summary: 'Selvbetjeningskasse inde i Føtex i Helligkorsgade i 1978 - et billede på supermarkedernes indtog, som udfordrede de lokale købmænd og kiosker i det centrale Kolding.',
       parsedText: {
         original: 'Føtex, Helligkorsgade, 1978. Billedet viser en af kasserne. (B31257, Kolding Stadsarkiv)',
         translation: 'Kasselinje inde i Føtex på Helligkorsgade i 1978 (Kolding Stadsarkiv B31257), som viser det nye selvbetjenings-supermarked, der forandrede indkøbslivet i Kolding efter 1965.'
@@ -2103,13 +2103,13 @@ window.ARCHIVE_DATA = (() => {
       citation: '1978 · Kolding Stadsarkiv (B31257)'
     },
 
-    // Wave 2 — Kolding life, milk wagon, barbershop, Gesten aerial & every ancestral parish
+    // Wave 2 - Kolding life, milk wagon, barbershop, Gesten aerial & every ancestral parish
     {
       id: 'archive_sstarup_kirke',
       src: 'story/archive/sstarup-kirke-haderslev.jpg',
       thumb: 'story/archive/sstarup-kirke-haderslev.jpg',
       title: 'Sønder Starup Kirke ved Haderslev Fjord',
-      dateDisplay: '1910–1915',
+      dateDisplay: '1910-1915',
       year: 1709,
       kind: 'photo',
       kindLabel: 'Postkort',
@@ -2117,23 +2117,23 @@ window.ARCHIVE_DATA = (() => {
       branch: 'horlyk',
       grade: 'A',
       peopleIds: ['dorothea_jorgensdatter', 'niels_sorensen_lunding', 'lucia_maria_scholer', 'soren_nielsen_ravn', 'nis_nissen_brorsbol'],
-      summary: 'Postkort poststemplet 1915 (»Westerriis mit Starup Kirche«) af Sønder Starups hvide middelalderkirke ved Haderslev Fjord — hvor fem arkiverede kirkebogsblade følger Dorothea Jørgensdatter (1707–1758), Lucia Maria Schølers dåb 1714, Søren Nielsen Ravns dåb 1715 og Nis Nissens rødder i Brorsbøl.',
+      summary: 'Postkort poststemplet 1915 (»Westerriis mit Starup Kirche«) af Sønder Starups hvide middelalderkirke ved Haderslev Fjord - hvor fem arkiverede kirkebogsblade følger Dorothea Jørgensdatter (1707-1758), Lucia Maria Schølers dåb 1714, Søren Nielsen Ravns dåb 1715 og Nis Nissens rødder i Brorsbøl.',
       parsedText: {
-        original: 'Starup Kirke ved Haderslev fjord, 1910–1915 (poststempel 1915): ”Westerriis mit Starup Kirche”. Forlag L. Johannsen, Haderslev. (B32887, Historie Haderslev)',
-        translation: 'Postkort fra 1915 over Haderslev Fjord mod Sønder Starup Kirke (Historie Haderslev B32887) — sognekirken for anerne fra Lunding, Vandling og Brorsbøl.'
+        original: 'Starup Kirke ved Haderslev fjord, 1910-1915 (poststempel 1915): ”Westerriis mit Starup Kirche”. Forlag L. Johannsen, Haderslev. (B32887, Historie Haderslev)',
+        translation: 'Postkort fra 1915 over Haderslev Fjord mod Sønder Starup Kirke (Historie Haderslev B32887) - sognekirken for anerne fra Lunding, Vandling og Brorsbøl.'
       },
       highlights: [
         { label: 'Sønder Starup Kirke ved bredden af Haderslev Fjord', x: 62, y: 12, w: 18, h: 19 }
       ],
       archiveUrl: 'https://arkiv.dk/vis/4388493',
-      citation: '1910–1915 · Historie Haderslev (B32887)'
+      citation: '1910-1915 · Historie Haderslev (B32887)'
     },
     {
       id: 'archive_osby_kirke',
       src: 'story/archive/osby-kirke-1912.jpg',
       thumb: 'story/archive/osby-kirke-1912.jpg',
       title: 'Øsby Kirke og præstegård',
-      dateDisplay: '1910–1914',
+      dateDisplay: '1910-1914',
       year: 1720,
       kind: 'photo',
       kindLabel: 'Postkort',
@@ -2141,13 +2141,13 @@ window.ARCHIVE_DATA = (() => {
       branch: 'horlyk',
       grade: 'A',
       peopleIds: ['hans_nissen_fallesen', 'lauritz_hansen_fallsen', 'birthe_lauritzdatter', 'kirsten_laudsdatter'],
-      summary: 'Postkort fra 1914 af Øsby Kirke og præstegården (foto: Wilhelm Schützsack) — kirken for den 90-årige gårdmand Hans Nissen Fallesen (død 1771) og hans søn sandemand Lauritz Hansen Fallsen i Råd (1720–1806).',
+      summary: 'Postkort fra 1914 af Øsby Kirke og præstegården (foto: Wilhelm Schützsack) - kirken for den 90-årige gårdmand Hans Nissen Fallesen (død 1771) og hans søn sandemand Lauritz Hansen Fallsen i Råd (1720-1806).',
       parsedText: {
         original: 'Øsby kirke (Øsby Kirkevej 11) og Øsby præstegård (Øsby Nedergade 20), postkort dateret 1914. Fotograf: Wilhelm Schützsack. (B9559, Historie Haderslev)',
         translation: 'Postkort fra 1914 af Øsby Kirke og præstegård (Wilhelm Schützsack, Historie Haderslev B9559), sognekirken for Fallesen-slægten i Råd.'
       },
       archiveUrl: 'https://arkiv.dk/vis/1026225',
-      citation: '1910–1914 · Wilhelm Schützsack · Historie Haderslev (B9559)'
+      citation: '1910-1914 · Wilhelm Schützsack · Historie Haderslev (B9559)'
     },
     {
       id: 'archive_snissum_kirke',
@@ -2162,7 +2162,7 @@ window.ARCHIVE_DATA = (() => {
       branch: 'jensen',
       grade: 'A',
       peopleIds: ['maren_christensdatter_pilgaard', 'christen_christensen_pilgaard', 'marie_kirstine_pedersen'],
-      summary: 'Postkort med Sønder Nissum Kirke ved klitterne i Husby, Fjand og Thorsminde — Vesterhavssognet for Pilgård (1690–1714) og Marie Kirstine Pedersens fødested Nørreklit i 1856.',
+      summary: 'Postkort med Sønder Nissum Kirke ved klitterne i Husby, Fjand og Thorsminde - Vesterhavssognet for Pilgård (1690-1714) og Marie Kirstine Pedersens fødested Nørreklit i 1856.',
       parsedText: {
         original: 'Parti fra Husby, Sdr. Nissum kirke, Fjand og Thorsminde. (B2319, Ulfborg-Vemb Lokalhistoriske Arkiv)',
         translation: 'Kystpostkort med Sønder Nissum Kirke og de nærliggende klitbebyggelser ved Vesterhavet (Ulfborg-Vemb Lokalarkiv B2319).'
@@ -2175,7 +2175,7 @@ window.ARCHIVE_DATA = (() => {
       src: 'story/archive/ulfborg-kirke-1905.jpg',
       thumb: 'story/archive/ulfborg-kirke-1905.jpg',
       title: 'Ulfborg Kirke i Vestjylland',
-      dateDisplay: '1900–1910',
+      dateDisplay: '1900-1910',
       year: 1750,
       kind: 'photo',
       kindLabel: 'Arkivfoto',
@@ -2183,20 +2183,20 @@ window.ARCHIVE_DATA = (() => {
       branch: 'jensen',
       grade: 'A',
       peopleIds: ['mette_kirstine_andersdatter', 'henrich_poulsen_ulfkaer', 'lorentz_peter_pedersen', 'mariane_ulfkjaer'],
-      summary: 'Ulfborg Kirke omkring 1900–1910 — sognet for Ulfkjær (dåben med tre generationer i 1750) og stedet, hvor tømrer Lorentz Peter Pedersen fra grænselandet slog sig ned (»3. Lorenz Peter i Ulborg«).',
+      summary: 'Ulfborg Kirke omkring 1900-1910 - sognet for Ulfkjær (dåben med tre generationer i 1750) og stedet, hvor tømrer Lorentz Peter Pedersen fra grænselandet slog sig ned (»3. Lorenz Peter i Ulborg«).',
       parsedText: {
-        original: 'Ulfborg Kirke, 6990 Ulfborg, ca. 1900–1910. (B3094, Ulfborg-Vemb Lokalhistoriske Arkiv)',
+        original: 'Ulfborg Kirke, 6990 Ulfborg, ca. 1900-1910. (B3094, Ulfborg-Vemb Lokalhistoriske Arkiv)',
         translation: 'Fotografi fra begyndelsen af 1900-tallet af Ulfborg Kirke (Ulfborg-Vemb Lokalarkiv B3094), sognekirken for Ulfkjær- og Pedersen-linjerne.'
       },
       archiveUrl: 'https://arkiv.dk/vis/4773122',
-      citation: '1900–1910 · Ulfborg-Vemb Lokalhistoriske Arkiv (B3094)'
+      citation: '1900-1910 · Ulfborg-Vemb Lokalhistoriske Arkiv (B3094)'
     },
     {
       id: 'archive_hejls_kirke',
       src: 'story/archive/hejls-kirke-1903.jpg',
       thumb: 'story/archive/hejls-kirke-1903.jpg',
       title: 'Hejls Kirke',
-      dateDisplay: '1900–1906',
+      dateDisplay: '1900-1906',
       year: 1759,
       kind: 'photo',
       kindLabel: 'Arkivfoto',
@@ -2204,7 +2204,7 @@ window.ARCHIVE_DATA = (() => {
       branch: 'schjonnemann',
       grade: 'A',
       peopleIds: ['catharina_hartvig_1759', 'claus_hartvig', 'mette_hansdatter_hejls'],
-      summary: 'Hejls Kirke syd for Kolding — sognet hvor husmand Claus Hansen Hartvig begravede sin ældste søn Jochum og fik datteren Catharina døbt på modstående kirkebogsblade i 1759.',
+      summary: 'Hejls Kirke syd for Kolding - sognet hvor husmand Claus Hansen Hartvig begravede sin ældste søn Jochum og fik datteren Catharina døbt på modstående kirkebogsblade i 1759.',
       parsedText: {
         original: 'Hejls Kirke, Kolding Stadsarkiv (B42710).',
         translation: 'Arkivfoto af Hejls Kirke (Kolding Stadsarkiv B42710), fødesogn for Catharina Clausdatter Hartvig i 1759.'
@@ -2225,7 +2225,7 @@ window.ARCHIVE_DATA = (() => {
       branch: 'schjonnemann',
       grade: 'A',
       peopleIds: ['peder_lauritzen_skionnemand', 'lauritz_jensen_skionnemand', 'mette_hansdatter_hartwig'],
-      summary: 'Dalby Kirke lige syd for Kolding — hvor Lauritz Jensen Skjønnemand giftede sig med Mette Hansdatter Hartwig i 1802 og fik sønnen Peder døbt i 1811 under det understregede slægtsnavn.',
+      summary: 'Dalby Kirke lige syd for Kolding - hvor Lauritz Jensen Skjønnemand giftede sig med Mette Hansdatter Hartwig i 1802 og fik sønnen Peder døbt i 1811 under det understregede slægtsnavn.',
       parsedText: {
         original: 'Dalby Kirke, ca. 1950. (B13226, Kolding Stadsarkiv)',
         translation: 'Dalby Kirke ved Tved syd for Kolding (ca. 1950, Kolding Stadsarkiv B13226), slægtssogn for Schjønnemann-linjen.'
@@ -2246,10 +2246,10 @@ window.ARCHIVE_DATA = (() => {
       branch: 'schjonnemann',
       grade: 'A',
       peopleIds: ['lauritz_jensen_skionnemand', 'mette_hansdatter_hartwig', 'peder_lauritzen_skionnemand'],
-      summary: 'Fotografi fra 1947 fra Det Kgl. Bibliotek af Tvedgård i Tved, Dalby Sogn — landsbyen hvor sognefoged Hans Hansen og gårdmand Lauritz Jensen Skjønnemand boede.',
+      summary: 'Fotografi fra 1947 fra Det Kgl. Bibliotek af Tvedgård i Tved, Dalby Sogn - landsbyen hvor sognefoged Hans Hansen og gårdmand Lauritz Jensen Skjønnemand boede.',
       parsedText: {
         original: 'Kolding, Tvedgaard, Tved, Dalby sogn matr. nr. 3a i Tved, 1947. Billedet er fra Det Kgl. Bibliotek. (B50555, Kolding Stadsarkiv)',
-        translation: 'Tvedgård i landsbyen Tved, Dalby Sogn, 1947 (Kolding Stadsarkiv / Det Kgl. Bibliotek B50555) — hjemby for de tidlige Schjønnemann-gårdmænd.'
+        translation: 'Tvedgård i landsbyen Tved, Dalby Sogn, 1947 (Kolding Stadsarkiv / Det Kgl. Bibliotek B50555) - hjemby for de tidlige Schjønnemann-gårdmænd.'
       },
       archiveUrl: 'https://arkiv.dk/vis/2205169',
       citation: '1947 · Det Kgl. Bibliotek / Kolding Stadsarkiv (B50555)'
@@ -2267,7 +2267,7 @@ window.ARCHIVE_DATA = (() => {
       branch: 'jensen',
       grade: 'A',
       peopleIds: ['anna_catharina_klingenberg', 'lorentz_peter_pedersen'],
-      summary: 'To billeder af Burkal Kirke før krobranden i 1906 — grænsesognet med Jyndevad, hvor Anna Catharina Klingenbergs dødsindførsel fra 1868 nævnte den overlevende søn »3. Lorenz Peter i Ulborg«.',
+      summary: 'To billeder af Burkal Kirke før krobranden i 1906 - grænsesognet med Jyndevad, hvor Anna Catharina Klingenbergs dødsindførsel fra 1868 nævnte den overlevende søn »3. Lorenz Peter i Ulborg«.',
       parsedText: {
         original: 'Burkal Kirke, Burkal Kirkevej 2, omkring 1900 (før kroen brændte i 1906): set sydfra og nordfra. (B8, Burkal Sogns Lokalarkiv)',
         translation: 'Billeder fra omkring 1900 af Burkal Kirke i Tønder Amt (Burkal Lokalarkiv B8), hjemsogn for Lorentz Peter Pedersen og hans mor Anna Catharina Klingenberg.'
@@ -2280,7 +2280,7 @@ window.ARCHIVE_DATA = (() => {
       src: 'story/archive/fjaltring-kirke-1940.jpg',
       thumb: 'story/archive/fjaltring-kirke-1940.jpg',
       title: 'Fjaltring Kirke ved Vesterhavet',
-      dateDisplay: '1930–1960',
+      dateDisplay: '1930-1960',
       year: 1885,
       kind: 'photo',
       kindLabel: 'Arkivfoto',
@@ -2288,13 +2288,13 @@ window.ARCHIVE_DATA = (() => {
       branch: 'jensen',
       grade: 'A',
       peopleIds: ['christen_guldberg_jensen', 'marie_kirstine_pedersen'],
-      summary: 'Fjaltring Kirke nær klinterne ved Bovbjerg — hvor murer Christen Guldberg Jensen og Marie Kirstine Pedersen blev viet den 30. oktober 1885.',
+      summary: 'Fjaltring Kirke nær klinterne ved Bovbjerg - hvor murer Christen Guldberg Jensen og Marie Kirstine Pedersen blev viet den 30. oktober 1885.',
       parsedText: {
-        original: 'Fjaltring kirke, 1930–1960. (B377, Fjaltring-Trans Lokalarkiv)',
+        original: 'Fjaltring kirke, 1930-1960. (B377, Fjaltring-Trans Lokalarkiv)',
         translation: 'Kystkirken i Fjaltring i Vestjylland (Fjaltring-Trans Lokalarkiv B377), hvor Christen Guldberg Jensen blev viet til Marie Kirstine Pedersen i 1885.'
       },
       archiveUrl: 'https://arkiv.dk/vis/2511053',
-      citation: '1930–1960 · Fjaltring-Trans Lokalarkiv (B377)'
+      citation: '1930-1960 · Fjaltring-Trans Lokalarkiv (B377)'
     },
     {
       id: 'archive_egtved_kirke',
@@ -2309,10 +2309,10 @@ window.ARCHIVE_DATA = (() => {
       branch: 'schjonnemann',
       grade: 'A',
       peopleIds: ['anna_johanne_schjonnemann', 'maren_jensen_1864', 'johanne_jensdatter_1829', 'jens_pedersen_1826'],
-      summary: 'Egtved Kirke og den gamle præstegård (nedrevet 1929) omkring 1920 — hvor Maren Jensen (1864) og Anna Johanne Schjønnemann (1890) blev døbt, og hvor Johanne (»Hanne«) Jensdatter blev begravet den 13. juni 1901.',
+      summary: 'Egtved Kirke og den gamle præstegård (nedrevet 1929) omkring 1920 - hvor Maren Jensen (1864) og Anna Johanne Schjønnemann (1890) blev døbt, og hvor Johanne (»Hanne«) Jensdatter blev begravet den 13. juni 1901.',
       parsedText: {
         original: 'Egtved Kirke set fra syd og Egtved Præstegård set fra haven (nedrevet 1929), ca. 1920. (B142, Egtved Lokalhistoriske Arkiv)',
-        translation: 'Egtved Kirke og den nu nedrevne præstegård fra 1800-tallet omkring 1920 (Egtved Lokalarkiv B142) — sognekirken for Schjønnemann- og Stagelund-anerne.'
+        translation: 'Egtved Kirke og den nu nedrevne præstegård fra 1800-tallet omkring 1920 (Egtved Lokalarkiv B142) - sognekirken for Schjønnemann- og Stagelund-anerne.'
       },
       archiveUrl: 'https://arkiv.dk/vis/4948411',
       citation: 'ca. 1920 · Egtved Lokalhistoriske Arkiv (B142)'
@@ -2330,13 +2330,13 @@ window.ARCHIVE_DATA = (() => {
       branch: 'horlyk',
       grade: 'A',
       peopleIds: ['laurids_horlyk_1880', 'laurits_horlyk_1853', 'cathrine_marie_christensdatter'],
-      summary: 'Postkort med fire motiver fra den preussiske tid, poststemplet 18. marts 1899 med teksten »Königl. Domäne Horlyk b. Woyens« (foto: Andreas Andersen Juul) — den historiske gård ved Hammelev og Vojens, som gav Hørlyk-slægten sit navn.',
+      summary: 'Postkort med fire motiver fra den preussiske tid, poststemplet 18. marts 1899 med teksten »Königl. Domäne Horlyk b. Woyens« (foto: Andreas Andersen Juul) - den historiske gård ved Hammelev og Vojens, som gav Hørlyk-slægten sit navn.',
       parsedText: {
         original: 'Skrydstrup, Hørlyk: Postkort med motiver fra domænegården Hørlyk ved Skrydstrup (”Königl. Domäne Horlyk b. Woyens”). Poststemplet 18. marts 1899. Fotograf: Andreas Andersen Juul. (B78345, Museum Sønderjyllands Mediearkiv)',
         translation: 'Postkort med fire motiver fra den kongelige domænegård Hørlyk ved Vojens og Hammelev, poststemplet 18. marts 1899 (Andreas Andersen Juul, Museum Sønderjylland B78345), som viser det sted, Hørlyk-slægten har sit navn fra i den preussiske tid.'
       },
       highlights: [
-        { label: 'Titelbånd fra 1899 — »Königl. Domäne Horlyk b. Woyens.«', x: 10, y: 47, w: 46, h: 7 }
+        { label: 'Titelbånd fra 1899 - »Königl. Domäne Horlyk b. Woyens.«', x: 10, y: 47, w: 46, h: 7 }
       ],
       archiveUrl: 'https://arkiv.dk/vis/5556432',
       citation: '18. mar. 1899 · Andreas Andersen Juul · Museum Sønderjylland (B78345)'
@@ -2354,10 +2354,10 @@ window.ARCHIVE_DATA = (() => {
       branch: 'larsen',
       grade: 'A',
       peopleIds: ['lars_povelsen_1807', 'kirstine_hansdatter_1808', 'mette_cathrine_larsen', 'paul_larsen_1866'],
-      summary: 'Landevejen gennem Ladby på Fyn (Kerteminde–Odense) ca. 1925–1935 — landsbyen hvor skrædder Lars Povlsen levede i 86 år (1808–1895), og hvor barnebarnet Poul Larsen blev født i 1866.',
+      summary: 'Landevejen gennem Ladby på Fyn (Kerteminde-Odense) ca. 1925-1935 - landsbyen hvor skrædder Lars Povlsen levede i 86 år (1808-1895), og hvor barnebarnet Poul Larsen blev født i 1866.',
       parsedText: {
-        original: 'Gadeparti fra Ladby (Landevejen Kerteminde–Odense), ca. 1925–1935. (B266, Kølstrup Sogns Lokalhistoriske Arkiv)',
-        translation: 'Gadeparti i Ladby, Kølstrup Sogn på Fyn, ca. 1930 (Kølstrup Lokalarkiv B266) — fædrenes hjemby for Larsen-linjen.'
+        original: 'Gadeparti fra Ladby (Landevejen Kerteminde-Odense), ca. 1925-1935. (B266, Kølstrup Sogns Lokalhistoriske Arkiv)',
+        translation: 'Gadeparti i Ladby, Kølstrup Sogn på Fyn, ca. 1930 (Kølstrup Lokalarkiv B266) - fædrenes hjemby for Larsen-linjen.'
       },
       archiveUrl: 'https://arkiv.dk/vis/856866',
       citation: 'ca. 1930 · Kølstrup Sogns Lokalhistoriske Arkiv (B266)'
@@ -2367,7 +2367,7 @@ window.ARCHIVE_DATA = (() => {
       src: 'story/archive/ose-kirke-1900.jpg',
       thumb: 'story/archive/ose-kirke-1900.jpg',
       title: 'Øse Kirke, den gamle skole og kroen',
-      dateDisplay: '1890–1910',
+      dateDisplay: '1890-1910',
       year: 1914,
       kind: 'photo',
       kindLabel: 'Arkivfoto',
@@ -2375,20 +2375,20 @@ window.ARCHIVE_DATA = (() => {
       branch: 'jensen',
       grade: 'A',
       peopleIds: ['laurids_horlyk_1880', 'jensine_marie_jensen', 'christen_guldberg_jensen', 'marie_kirstine_pedersen'],
-      summary: 'Øse Kirke med den gamle sogneskole og Øse Kro til højre, fotograferet 1890–1910 — lige før murer Christen Guldberg Jensens familie slog sig ned i Øse (folketællingen 1911) og Jensine Marie blev viet til Laurids Hørlyk i denne kirke den 8. maj 1914.',
+      summary: 'Øse Kirke med den gamle sogneskole og Øse Kro til højre, fotograferet 1890-1910 - lige før murer Christen Guldberg Jensens familie slog sig ned i Øse (folketællingen 1911) og Jensine Marie blev viet til Laurids Hørlyk i denne kirke den 8. maj 1914.',
       parsedText: {
-        original: 'Øse kirke og den gamle skole, 1890–1910. Degnen drev ved siden af lærergerningen landbrug. Til højre ses Øse kro med kørestald. (B3215, Øse Sognearkiv)',
-        translation: 'Øse Kirke, skolen og kroen omkring 1900 (Øse Sognearkiv B3215) — hvor Laurids Hørlyk fra Kolding blev viet til Jensine Marie Jensen den 8. maj 1914.'
+        original: 'Øse kirke og den gamle skole, 1890-1910. Degnen drev ved siden af lærergerningen landbrug. Til højre ses Øse kro med kørestald. (B3215, Øse Sognearkiv)',
+        translation: 'Øse Kirke, skolen og kroen omkring 1900 (Øse Sognearkiv B3215) - hvor Laurids Hørlyk fra Kolding blev viet til Jensine Marie Jensen den 8. maj 1914.'
       },
       archiveUrl: 'https://arkiv.dk/vis/7143014',
-      citation: '1890–1910 · Øse Sognearkiv (B3215)'
+      citation: '1890-1910 · Øse Sognearkiv (B3215)'
     },
     {
       id: 'archive_vonsild_sydbaner_1911',
       src: 'story/archive/vonsild-sydbaner-1911.jpg',
       thumb: 'story/archive/vonsild-sydbaner-1911.jpg',
       title: 'Åbningen af Kolding Sydbaner på Vonsild Station',
-      dateDisplay: '1911–1912',
+      dateDisplay: '1911-1912',
       year: 1912,
       kind: 'photo',
       kindLabel: 'Arkivfoto',
@@ -2396,13 +2396,13 @@ window.ARCHIVE_DATA = (() => {
       branch: 'schjonnemann',
       grade: 'A',
       peopleIds: ['anna_johanne_schjonnemann', 'poul_larsen', 'laurids_horlyk_1880'],
-      summary: 'Kransesmykkede damplokomotiver KS 3 og KS 4 ved åbningen af Kolding Sydbaner på Vonsild Station i 1911–1912 — netop den jernbane, som løb lige forbi Ågade 3 i Kolding, og landsbyen hvor Pouls fadder i 1917, købmand Kristian Schønnemann, boede.',
+      summary: 'Kransesmykkede damplokomotiver KS 3 og KS 4 ved åbningen af Kolding Sydbaner på Vonsild Station i 1911-1912 - netop den jernbane, som løb lige forbi Ågade 3 i Kolding, og landsbyen hvor Pouls fadder i 1917, købmand Kristian Schønnemann, boede.',
       parsedText: {
-        original: 'Vonsild St. Banens Aabning, 1911–1912: Damplokomotiverne KS 3 og KS 4 i forspand ved åbningen af Kolding Sydbaners linie mod Vamdrup. Fotograf: Købmand Rasmussen, Vonsild. (B83005, Kolding Stadsarkiv)',
-        translation: 'To damplokomotiver i forspand ved åbningen af Kolding Sydbaner på Vonsild Station i 1911–1912 (Kolding Stadsarkiv B83005). Banen forbandt Vonsild (hvor morbroderen og fadderen Kristian Schønnemann boede) direkte med Ågade i Kolding.'
+        original: 'Vonsild St. Banens Aabning, 1911-1912: Damplokomotiverne KS 3 og KS 4 i forspand ved åbningen af Kolding Sydbaners linie mod Vamdrup. Fotograf: Købmand Rasmussen, Vonsild. (B83005, Kolding Stadsarkiv)',
+        translation: 'To damplokomotiver i forspand ved åbningen af Kolding Sydbaner på Vonsild Station i 1911-1912 (Kolding Stadsarkiv B83005). Banen forbandt Vonsild (hvor morbroderen og fadderen Kristian Schønnemann boede) direkte med Ågade i Kolding.'
       },
       archiveUrl: 'https://arkiv.dk/vis/2207691',
-      citation: '1911–1912 · Købmand Rasmussen · Kolding Stadsarkiv (B83005)'
+      citation: '1911-1912 · Købmand Rasmussen · Kolding Stadsarkiv (B83005)'
     },
     {
       id: 'archive_bramdrup_kirke_1914',
@@ -2417,9 +2417,9 @@ window.ARCHIVE_DATA = (() => {
       branch: 'larsen',
       grade: 'A',
       peopleIds: ['carl_gustav_larsen', 'anna_johanne_schjonnemann', 'poul_larsen'],
-      summary: 'Postkort fra 1914 af Nørre Bramdrup Kirke både udefra og indefra (foto: Øyvind Hede) — blot to år før Carl Gustav Larsen og Anna Johanne Schjønnemann gik op ad kirkegulvet her den 2. november 1916.',
+      summary: 'Postkort fra 1914 af Nørre Bramdrup Kirke både udefra og indefra (foto: Øyvind Hede) - blot to år før Carl Gustav Larsen og Anna Johanne Schjønnemann gik op ad kirkegulvet her den 2. november 1916.',
       parsedText: {
-        original: 'Nørre Bramdrup sogn. Postkort af Bramdrup Kirke 1914 — kirken indefra og udefra med den gamle del af kirkegården. Fotograf: Øyvind Hede, Bramdrupdam. (B36180, Kolding Stadsarkiv)',
+        original: 'Nørre Bramdrup sogn. Postkort af Bramdrup Kirke 1914 - kirken indefra og udefra med den gamle del af kirkegården. Fotograf: Øyvind Hede, Bramdrupdam. (B36180, Kolding Stadsarkiv)',
         translation: 'Postkort med to motiver af Bramdrup Kirke fra 1914 (Øyvind Hede, Kolding Stadsarkiv B36180), hvor kusk Carl Gustav Larsen og Anna Johanne Schjønnemann blev viet den 2. november 1916, mens de begge tjente på Hvidsminde.'
       },
       archiveUrl: 'https://arkiv.dk/vis/2202922',
@@ -2438,9 +2438,9 @@ window.ARCHIVE_DATA = (() => {
       branch: 'larsen',
       grade: 'A',
       peopleIds: ['carl_gustav_larsen', 'anna_johanne_schjonnemann'],
-      summary: 'Den klassicistiske hovedgård Hvidsminde (Bramdrupskovvej 20, opført 1804–05, tilskrevet arkitekt C. F. Hansen) — gården hvor både Carl Gustav Larsen og Anna Johanne Schjønnemann arbejdede, da de blev gift i Bramdrup den 2. november 1916.',
+      summary: 'Den klassicistiske hovedgård Hvidsminde (Bramdrupskovvej 20, opført 1804-05, tilskrevet arkitekt C. F. Hansen) - gården hvor både Carl Gustav Larsen og Anna Johanne Schjønnemann arbejdede, da de blev gift i Bramdrup den 2. november 1916.',
       parsedText: {
-        original: 'Hviidsminde, Bramdrupskovvej 20, Kolding (1992, fotograf Åge Lund Jensen). Hvidsminde er opført i 1804–1805 og er formentlig tegnet af C. F. Hansen. (B51049, Kolding Stadsarkiv)',
+        original: 'Hviidsminde, Bramdrupskovvej 20, Kolding (1992, fotograf Åge Lund Jensen). Hvidsminde er opført i 1804-1805 og er formentlig tegnet af C. F. Hansen. (B51049, Kolding Stadsarkiv)',
         translation: 'Gården Hvidsminde på Bramdrupskovvej 20 i Nørre Bramdrup (Kolding Stadsarkiv B51049), hvor Carl Gustav Larsen og Anna Johanne Schjønnemann var ansat ved deres vielse i 1916.'
       },
       archiveUrl: 'https://arkiv.dk/vis/2221910',
@@ -2459,10 +2459,10 @@ window.ARCHIVE_DATA = (() => {
       branch: 'root',
       grade: 'A',
       peopleIds: ['poul_larsen', 'karen_horlyk', 'erna_horlyk', 'aage_horlyk', 'laurits_larsen_1923'],
-      summary: 'Sct. Nicolai Kirke i hjertet af Kolding i 1915 — kirken hvor Poul Andreas Larsen (1917), Karen Marie Hørlyk (1919), Erna (1914), Aage (1917) og Laurits (1923) alle blev døbt.',
+      summary: 'Sct. Nicolai Kirke i hjertet af Kolding i 1915 - kirken hvor Poul Andreas Larsen (1917), Karen Marie Hørlyk (1919), Erna (1914), Aage (1917) og Laurits (1923) alle blev døbt.',
       parsedText: {
         original: 'Kolding. Sct. Nicolai Kirke, 1915. (B17433, Kolding Stadsarkiv)',
-        translation: 'Sct. Nicolai Kirke i Kolding fotograferet i 1915 (Kolding Stadsarkiv B17433) — dåbskirke for både Poul Larsen og Karen Hørlyk.'
+        translation: 'Sct. Nicolai Kirke i Kolding fotograferet i 1915 (Kolding Stadsarkiv B17433) - dåbskirke for både Poul Larsen og Karen Hørlyk.'
       },
       archiveUrl: 'https://arkiv.dk/vis/2645899',
       citation: '1915 · Kolding Stadsarkiv (B17433)'
@@ -2480,7 +2480,7 @@ window.ARCHIVE_DATA = (() => {
       branch: 'larsen',
       grade: 'A',
       peopleIds: ['paul_larsen_1866', 'mathilde_gustavsdatter', 'carl_gustav_larsen'],
-      summary: 'Ødis Kirke set sydfra omkring 1920 — sognet syd for Kolding, hvor farfar Poul Larsen og svenskfødte Mathilde drev landbrug, da de tog ind til Kolding for at stå faddere ved lille Pouls dåb i 1917.',
+      summary: 'Ødis Kirke set sydfra omkring 1920 - sognet syd for Kolding, hvor farfar Poul Larsen og svenskfødte Mathilde drev landbrug, da de tog ind til Kolding for at stå faddere ved lille Pouls dåb i 1917.',
       parsedText: {
         original: 'Ødis Kirke set fra syd, ca. 1920. (B30688, Lokalhistorisk Arkiv i Vamdrup)',
         translation: 'Ødis Kirke omkring 1920 (Vamdrup Lokalarkiv B30688), hjemsogn for landmand Poul Larsen og Mathilde Gustavsdotter.'
@@ -2493,7 +2493,7 @@ window.ARCHIVE_DATA = (() => {
       src: 'story/archive/kolding-akseltorv-1922.jpg',
       thumb: 'story/archive/kolding-akseltorv-1922.jpg',
       title: 'Akseltorv i Kolding',
-      dateDisplay: 'ca. 1920–1925',
+      dateDisplay: 'ca. 1920-1925',
       year: 1922,
       kind: 'photo',
       kindLabel: 'Arkivfoto',
@@ -2501,13 +2501,13 @@ window.ARCHIVE_DATA = (() => {
       branch: 'root',
       grade: 'A',
       peopleIds: ['carl_gustav_larsen', 'laurids_horlyk_1880', 'poul_larsen', 'karen_horlyk'],
-      summary: 'Livligt torveliv på Akseltorv i hjertet af Kolding omkring 1920–1925 — den voksende købstad, som samlede alle fire slægtsgrene fra Fyn, Sverige, Sønderjylland og Vesterhavet.',
+      summary: 'Livligt torveliv på Akseltorv i hjertet af Kolding omkring 1920-1925 - den voksende købstad, som samlede alle fire slægtsgrene fra Fyn, Sverige, Sønderjylland og Vesterhavet.',
       parsedText: {
-        original: 'Kolding. Akseltorv, ca. 1920–1925. (B21284, Kolding Stadsarkiv)',
+        original: 'Kolding. Akseltorv, ca. 1920-1925. (B21284, Kolding Stadsarkiv)',
         translation: 'Akseltorv i det centrale Kolding omkring 1920 (Kolding Stadsarkiv B21284), mens Poul og Karen voksede op i byen.'
       },
       archiveUrl: 'https://arkiv.dk/vis/2212030',
-      citation: 'ca. 1920–1925 · Kolding Stadsarkiv (B21284)'
+      citation: 'ca. 1920-1925 · Kolding Stadsarkiv (B21284)'
     },
     {
       id: 'archive_kolding_banegaard_1928',
@@ -2522,7 +2522,7 @@ window.ARCHIVE_DATA = (() => {
       branch: 'root',
       grade: 'A',
       peopleIds: ['carl_gustav_larsen', 'laurids_horlyk_1880', 'poul_larsen', 'karen_horlyk'],
-      summary: 'Postkorttegning fra 1928 af Christian Tom Petersen med Kolding Banegård og Banegårdspladsen — indgangsporten for håndværkere, kuske og familier, der søgte til Kolding.',
+      summary: 'Postkorttegning fra 1928 af Christian Tom Petersen med Kolding Banegård og Banegårdspladsen - indgangsporten for håndværkere, kuske og familier, der søgte til Kolding.',
       parsedText: {
         original: 'Kolding. Postkort med tegning af Kolding Banegård med Banegårdspladsen, datostemplet 1928. Tegning af Christian Tom Petersen. (B15210, Kolding Stadsarkiv)',
         translation: 'Tegnet postkort fra 1928 af Kolding Banegård ved Christian Tom Petersen (Kolding Stadsarkiv B15210).'
@@ -2543,7 +2543,7 @@ window.ARCHIVE_DATA = (() => {
       branch: 'larsen',
       grade: 'A',
       peopleIds: ['poul_larsen', 'karen_horlyk'],
-      summary: 'Interiørbillede ca. 1935 fra Schønnebecks Eftf. Barber- og Frisørsalon i Østergade 5 i Kolding — lige rundt om hjørnet fra Munkegade, i den verden af spejle, barberstole og høje kakkelovne, hvor den unge barber Poul Larsen arbejdede, inden han åbnede sin egen salon i Gesten.',
+      summary: 'Interiørbillede ca. 1935 fra Schønnebecks Eftf. Barber- og Frisørsalon i Østergade 5 i Kolding - lige rundt om hjørnet fra Munkegade, i den verden af spejle, barberstole og høje kakkelovne, hvor den unge barber Poul Larsen arbejdede, inden han åbnede sin egen salon i Gesten.',
       parsedText: {
         original: 'Kolding. Interiør fra Barber og frisør Salonen, Schønnebecks Eftf., Østergade 5, ca. 1935. (B978, Kolding Stadsarkiv)',
         translation: 'Interiør fra en barbersalon i Østergade 5 i Kolding i 1930’erne (Kolding Stadsarkiv B978), få skridt fra Munkegade hvor den unge barber Poul Larsen mødte Karen Marie Hørlyk.'
@@ -2564,10 +2564,10 @@ window.ARCHIVE_DATA = (() => {
       branch: 'larsen',
       grade: 'A',
       peopleIds: ['carl_gustav_larsen', 'poul_larsen', 'anne_marie_fredslund', 'laurits_larsen_1923'],
-      summary: 'Vinterbillede fra december 1937 af Langelinie og naboejendommene Borgergade 15–19 — netop det kvarter, hvor enkemanden Carl Gustav Larsen boede med 3-årige Poul i 1921, hvor halvbroderen Laurits blev født på Langelinie 12 i 1923, og få skridt fra Borgergade 10.',
+      summary: 'Vinterbillede fra december 1937 af Langelinie og naboejendommene Borgergade 15-19 - netop det kvarter, hvor enkemanden Carl Gustav Larsen boede med 3-årige Poul i 1921, hvor halvbroderen Laurits blev født på Langelinie 12 i 1923, og få skridt fra Borgergade 10.',
       parsedText: {
-        original: 'Kolding. Vesterhus, Borgergade 15–17–19, Katrinegade 2 — Husene på Langelinie, julen 1937. Fotograf: Knudsen & Jochumsen? (B15254, Kolding Stadsarkiv)',
-        translation: 'Fotografi fra julen 1937 af husene på Langelinie og Borgergade i Kolding (Kolding Stadsarkiv B15254) — Carl Gustav Larsens kvarter fra 1921 og frem.'
+        original: 'Kolding. Vesterhus, Borgergade 15-17-19, Katrinegade 2 - Husene på Langelinie, julen 1937. Fotograf: Knudsen & Jochumsen? (B15254, Kolding Stadsarkiv)',
+        translation: 'Fotografi fra julen 1937 af husene på Langelinie og Borgergade i Kolding (Kolding Stadsarkiv B15254) - Carl Gustav Larsens kvarter fra 1921 og frem.'
       },
       archiveUrl: 'https://arkiv.dk/vis/2214604',
       citation: 'dec. 1937 · Kolding Stadsarkiv (B15254)'
@@ -2585,7 +2585,7 @@ window.ARCHIVE_DATA = (() => {
       branch: 'horlyk',
       grade: 'B',
       peopleIds: ['laurids_horlyk_1880', 'laurits_horlyk_1853'],
-      summary: 'Bryllupsportræt af Anna Hørlyk fra Hammelev og Jens Christian Johansen Erbs den 3. oktober 1943 (Ellens Foto, Haderslev) — fra den gren af Hørlyk-slægten, som blev boende i hjemsognet Hammelev.',
+      summary: 'Bryllupsportræt af Anna Hørlyk fra Hammelev og Jens Christian Johansen Erbs den 3. oktober 1943 (Ellens Foto, Haderslev) - fra den gren af Hørlyk-slægten, som blev boende i hjemsognet Hammelev.',
       parsedText: {
         original: 'Brudeparret Anna Hørlyk, Hammelev og Jens Christian Johansen Erbs, 3. oktober 1943. Fotograf: Ellens Foto, Haderslev. (B20761, Lokalhistorisk Arkiv for Vojens-området)',
         translation: 'Bryllupsportræt fra 3. oktober 1943 af Anna Hørlyk i Hammelev (Vojens Lokalarkiv B20761), fra Hørlyk-slægtens gren i Hammelev.'
@@ -2606,7 +2606,7 @@ window.ARCHIVE_DATA = (() => {
       branch: 'schjonnemann',
       grade: 'B',
       peopleIds: ['anna_johanne_schjonnemann', 'andreas_peter_schonemann'],
-      summary: 'Gruppebillede af medarbejdere på Kolding Hørfabrik på Mosevej ca. 1955, hvor en »Schønnemann« (nr. 10 fra venstre) er nævnt blandt arbejderne — fra den karakteristiske Schjønnemann-slægt i Kolding og Dalby.',
+      summary: 'Gruppebillede af medarbejdere på Kolding Hørfabrik på Mosevej ca. 1955, hvor en »Schønnemann« (nr. 10 fra venstre) er nævnt blandt arbejderne - fra den karakteristiske Schjønnemann-slægt i Kolding og Dalby.',
       parsedText: {
         original: 'Kolding Hørfabrik, Mosevej, ca. 1955. Personer fra venstre: Hans Jørgen Bergh, Erling Christensen, Svend Staub, Leo Nielsen, Niels Dam, Nis, Ukendt, F. Damberg, Jacobsen, Schønnemann, Påske, Birthe, Johannes Jensen, Johannes Nissen, Arne Jensen, Ole Hansen. (B6479, Kolding Stadsarkiv)',
         translation: 'Medarbejderfoto fra Kolding Hørfabrik på Mosevej ca. 1955 (Kolding Stadsarkiv B6479), hvor en Schønnemann er opført blandt de ansatte.'
@@ -2619,7 +2619,7 @@ window.ARCHIVE_DATA = (() => {
       src: 'story/archive/gesten-soes-butik-1960.jpg',
       thumb: 'story/archive/gesten-soes-butik-1960.jpg',
       title: 'Luftfoto af Otto Søes’ Købmandsgård i Gesten',
-      dateDisplay: 'ca. 1959–1965',
+      dateDisplay: 'ca. 1959-1965',
       year: 1959,
       kind: 'photo',
       kindLabel: 'Luftfoto',
@@ -2629,15 +2629,15 @@ window.ARCHIVE_DATA = (() => {
       peopleIds: ['poul_larsen', 'karen_horlyk', 'sisters_lis_jytte'],
       summary: 'Skarpt luftfoto af købmand Otto Søes’ store rødstensbygning Købmandsgården lige ved Gesten Station. Viser vinduerne på 1. sal lige over købmandsbutikken i stuen, hvor Poul, Karen, Lis og Jytte boede i årene i Gesten.',
       parsedText: {
-        original: 'Otto Søes’ købmandsbutik (Købmandsgården, Tværgade 19) ved Gesten Station, ca. 1959–1970. (F137, Gesten Sognearkiv)',
+        original: 'Otto Søes’ købmandsbutik (Købmandsgården, Tværgade 19) ved Gesten Station, ca. 1959-1970. (F137, Gesten Sognearkiv)',
         translation: 'Luftfoto af Otto Søes’ Købmandsgård og Gesten Station lige overfor (Gesten Sognearkiv F137). Den store murstensbygning i midten rummede købmandsbutikken i stuen og Poul og Karens lejlighed ovenpå på 1. sal.'
       },
       highlights: [
-        { label: 'Købmandsgården (Tværgade 19) — Otto Søes’ butik i stuen og Poul og Karens lejlighed på 1. sal', x: 28, y: 50, w: 26, h: 21 },
+        { label: 'Købmandsgården (Tværgade 19) - Otto Søes’ butik i stuen og Poul og Karens lejlighed på 1. sal', x: 28, y: 50, w: 26, h: 21 },
         { label: 'Gesten Station lige på den anden side af pladsen', x: 52, y: 65, w: 36, h: 30 }
       ],
       archiveUrl: 'https://arkiv.dk/vis/7352582',
-      citation: 'ca. 1959–1970 · Gesten Sognearkiv (F137)'
+      citation: 'ca. 1959-1970 · Gesten Sognearkiv (F137)'
     },
     {
       id: 'archive_kolding_helligkorsgade_1960',
@@ -2652,7 +2652,7 @@ window.ARCHIVE_DATA = (() => {
       branch: 'root',
       grade: 'A',
       peopleIds: ['poul_larsen', 'karen_horlyk'],
-      summary: 'Julefoto fra Kolding Folkeblad af Helligkorsgade i december 1960 — fem år før Føtex åbnede på gaden og forandrede vilkårene for de små købmænd og kiosker i midtbyen.',
+      summary: 'Julefoto fra Kolding Folkeblad af Helligkorsgade i december 1960 - fem år før Føtex åbnede på gaden og forandrede vilkårene for de små købmænd og kiosker i midtbyen.',
       parsedText: {
         original: 'Helligkorsgade, Kolding. Juleudsmykning 1960. Til højre Østergades udmunding. Fotograf: Kolding Folkeblad. (B15339, Kolding Stadsarkiv)',
         translation: 'Julebelysning i Helligkorsgade i december 1960 (Kolding Folkeblad, Kolding Stadsarkiv B15339), hovedstrøget i Kolding lige før Føtex kom til i 1965.'
@@ -2673,13 +2673,13 @@ window.ARCHIVE_DATA = (() => {
       branch: 'root',
       grade: 'A',
       peopleIds: ['poul_larsen', 'karen_horlyk', 'sisters_lis_jytte'],
-      summary: 'Mælkemand i Kolding med hestevogn fuld af mælkekasser i 1968 — et levende billede til Lenas erindring i familiebogen om at løbe ud fra Poul og Karens kiosk for at give mælkehestene et stykke gammelt franskbrød.',
+      summary: 'Mælkemand i Kolding med hestevogn fuld af mælkekasser i 1968 - et levende billede til Lenas erindring i familiebogen om at løbe ud fra Poul og Karens kiosk for at give mælkehestene et stykke gammelt franskbrød.',
       parsedText: {
         original: 'Kolding. Mælkemand med hestevogn, 1968 (Dreyersvej / Borthigsgade). (B35711, Kolding Stadsarkiv)',
-        translation: 'En mælkemand i Kolding ved sin hestevogn i 1968 (Kolding Stadsarkiv B35711) — præcis som de daglige morgenleveringer uden for Sct. Jørgens Gade 33, som barnebarnet Lena husker.'
+        translation: 'En mælkemand i Kolding ved sin hestevogn i 1968 (Kolding Stadsarkiv B35711) - præcis som de daglige morgenleveringer uden for Sct. Jørgens Gade 33, som barnebarnet Lena husker.'
       },
       highlights: [
-        { label: 'Mælkevognens hest — som fik gammelt franskbrød på morgenruten', x: 18, y: 17, w: 37, h: 68 },
+        { label: 'Mælkevognens hest - som fik gammelt franskbrød på morgenruten', x: 18, y: 17, w: 37, h: 68 },
         { label: 'Mælkekasser og mælkemand på morgenrute i Kolding', x: 48, y: 11, w: 35, h: 60 }
       ],
       archiveUrl: 'https://arkiv.dk/vis/2228217',
@@ -2817,7 +2817,7 @@ window.ARCHIVE_DATA = (() => {
       branch: 'horlyk',
       grade: 'D',
       title: 'Et adelsbrev i Aarhus',
-      body: 'I slægtsbogen Slægten Ytzen fra 1955 fortæller P. K. Hofmannsen, at Hinrich Jütsen (Jude) fik et adelsbrev i Aarhus den 12. april 1400. Kilderne har et hul på omtrent 110 år frem til slægtsleddet i 1520’erne. Forbindelsen er derfor usikker og har kildegrad D.',
+      body: 'I slægtsbogen Slægten Ytzen fra 1955 fortæller P. K. Hofmannsen, at [[hinrich_jutsen_1400|Hinrich Jütsen (Jude)]] fik et adelsbrev i Aarhus den 12. april 1400. Kilderne har et hul på omtrent 110 år frem til slægtsleddet i 1520’erne. Forbindelsen er derfor usikker og har kildegrad D.',
       peopleIds: ['hinrich_jutsen_1400', 'hans_jutzen_1530'],
       artifactFile: null
     },
@@ -2828,7 +2828,7 @@ window.ARCHIVE_DATA = (() => {
       branch: 'horlyk',
       grade: 'C',
       title: 'Langmose i Halk Sogn',
-      body: 'Knud Hansen erhvervede Langmose i Halk Sogn ved Lillebælt og giftede sig med Maren Fallesdatter fra Årø. Tre generationer af selvejere i familien kom til at bo på gården.',
+      body: '[[knud_hansen_1580|Knud Hansen]] erhvervede Langmose i Halk Sogn ved Lillebælt og giftede sig med [[maren_fallesdatter|Maren Fallesdatter]] fra Årø. Tre generationer af selvejere i familien kom til at bo på gården.',
       peopleIds: ['knud_hansen_1580', 'maren_fallesdatter', 'hans_knudsen_1550'],
       artifactFile: null
     },
@@ -2839,7 +2839,10 @@ window.ARCHIVE_DATA = (() => {
       branch: 'horlyk',
       grade: 'A',
       title: 'Den ældste vielse i kirkebøgerne',
-      body: 'Den 19. februar 1661 blev frimand Simon Knudsen fra Langmose viet til Ingeborg Hansdatter Boysen fra Tange i Halk Kirke. Det er den ældste bevarede kirkebogsindførsel i vores samling, syv generationer før Karen.',
+      paragraphs: [
+        'Følger man [[kirsten_laudsdatter|Kirstens]] mødre tilbage, når man til Halk syd for Haderslev og til en af de ældste bevarede sider i sognets kirkebog. Her står [[simon_knudsen_ytzen|Simon Knudsen]] fra Langmose og [[ingeborg_hansdatter_boysen|Ingeborg Hansdatter]]. De blev trolovet den 13. december 1660 og viet den 19. februar 1661.',
+        'Det er den ældste vielse i træet, som vi har set i en kirkebog. Simon og Ingeborg levede syv slægtled før Karen.'
+      ],
       peopleIds: ['simon_knudsen_ytzen', 'ingeborg_hansdatter_boysen'],
       artifactFile: 'scans/halk_1660_p7.jpg',
       thumb: 'story/halk-1661.jpg'
@@ -2851,7 +2854,7 @@ window.ARCHIVE_DATA = (() => {
       branch: 'horlyk',
       grade: 'A',
       title: 'Frederik 3. stadfæster Langmoses rettigheder',
-      body: 'Den 21. november 1663 stadfæstede Frederik 3. Simon Knudsens gamle privilegier som frimand på Langmose, Halkvej 140. Over døren til den hvide hovedbygning står der stadig »LANGMOSE«.',
+      body: 'Den 21. november 1663 stadfæstede Frederik 3. [[simon_knudsen_ytzen|Simon Knudsens]] gamle privilegier som frimand på Langmose, Halkvej 140. Over døren til den hvide hovedbygning står der stadig »LANGMOSE«.',
       peopleIds: ['simon_knudsen_ytzen'],
       artifactFile: 'story/archive/halk-langmose.jpg'
     },
@@ -2862,7 +2865,7 @@ window.ARCHIVE_DATA = (() => {
       branch: 'horlyk',
       grade: 'A',
       title: 'Simon Ytzens lysestager i Halk Kirke',
-      body: 'I 1675 skænkede frimand Simon Knudsen (Ytzen) et par alterstager i messing til Halk Kirke. På stagerne står »Simon Ytzen Langmos 1675«. De står stadig på kirkens alter, syv generationer efter Simon og helt frem til i dag.',
+      body: 'I 1675 skænkede frimand [[simon_knudsen_ytzen|Simon Knudsen (Ytzen)]] et par alterstager i messing til Halk Kirke. På stagerne står »Simon Ytzen Langmos 1675«. De står stadig på kirkens alter, syv generationer efter Simon og helt frem til i dag.',
       peopleIds: ['simon_knudsen_ytzen', 'ingeborg_hansdatter_boysen'],
       artifactFile: 'story/archive/halk-kirke-interior-1925.jpg'
     },
@@ -2873,29 +2876,29 @@ window.ARCHIVE_DATA = (() => {
       branch: 'jensen',
       grade: 'B',
       title: 'En falmet dåbsindførsel fra Pilgård',
-      body: 'Den 7. maj 1690 fik Christen Christensen fra Pilgård en datter døbt i Sønder Nissum ved de vestjyske klitter. Barnets navn er falmet på siden. Ved Marens vielse i august 1714 står der, at hun var Christens datter.',
+      body: 'Den 7. maj 1690 fik [[christen_christensen_pilgaard|Christen Christensen]] fra Pilgård en datter døbt i Sønder Nissum ved de vestjyske klitter. Barnets navn er falmet på siden. Ved [[maren_christensdatter_pilgaard|Marens]] vielse i august 1714 står der, at hun var Christens datter.',
       peopleIds: ['maren_christensdatter_pilgaard', 'christen_christensen_pilgaard'],
       artifactFile: 'scans/sondernissum_1684_p13.jpg'
     },
     {
       id: 'story_1709_starup',
       year: 1707,
-      yearDisplay: '1707–1758',
+      yearDisplay: '1707-1758',
       branch: 'horlyk',
       grade: 'A',
       title: 'Sønder Starup Kirke ved Haderslev Fjord',
-      body: 'Sønder Starup Kirke ligger helt ud til Haderslev Fjord. Fem opslag i kirkebogen fortæller om Dorothea Jørgensdatters liv i Lunding fra 1707 til 1758, Lucia Maria Schølers dåb i Vandling i 1714 og Nis Nissens forældre i Brorsbøl.',
+      body: 'Sønder Starup Kirke ligger helt ud til Haderslev Fjord. Fem opslag i kirkebogen fortæller om [[dorothea_jorgensdatter|Dorothea Jørgensdatters]] liv i Lunding fra 1707 til 1758, [[lucia_maria_scholer|Lucia Maria Schølers]] dåb i Vandling i 1714 og Nis Nissens forældre i Brorsbøl.',
       peopleIds: ['dorothea_jorgensdatter', 'niels_sorensen_lunding', 'lucia_maria_scholer'],
       artifactFile: 'story/archive/sstarup-kirke-haderslev.jpg'
     },
     {
       id: 'story_1709',
       year: 1709,
-      yearDisplay: '1707–1709',
+      yearDisplay: '1707-1709',
       branch: 'horlyk',
       grade: 'A',
       title: 'Doeret står fadder i Lunding',
-      body: 'Dorothea (Doret) Jørgensdatter blev gift med Niels Sørensen i Sønder Starup den 21. juni 1707. En »Doret Nilses« blev begravet i april 1708. På blad 15 står vores Doeret Nilses dog som gudmor i Lunding den 6. oktober 1709.',
+      body: '[[dorothea_jorgensdatter|Dorothea (Doret) Jørgensdatter]] blev gift med [[niels_sorensen_lunding|Niels Sørensen]] i Sønder Starup den 21. juni 1707. En »Doret Nilses« blev begravet i april 1708. På blad 15 står vores Doeret Nilses dog som gudmor i Lunding den 6. oktober 1709.',
       peopleIds: ['dorothea_jorgensdatter', 'niels_sorensen_lunding'],
       artifactFile: 'scans/sstarup_1709_p15.jpg'
     },
@@ -2906,18 +2909,18 @@ window.ARCHIVE_DATA = (() => {
       branch: 'horlyk',
       grade: 'A',
       title: 'Smedens datter i Vandling',
-      body: 'I 1714 fik smeden Friedrich (Johansen) Schøler og Boel Nielsdatter datteren Lucia Maria døbt i Sønder Starup. To år senere fik de døbt sønnen Nicolaj. Da Nicolaj døde i Øsby i 1771, skrev præsten faderens fulde navn med Johansen.',
+      body: 'I 1714 fik smeden [[friedrich_scholer|Friedrich (Johansen) Schøler]] og [[boel_nielsdatter_lunding|Boel Nielsdatter]] datteren [[lucia_maria_scholer|Lucia Maria]] døbt i Sønder Starup. To år senere fik de døbt sønnen Nicolaj. Da Nicolaj døde i Øsby i 1771, skrev præsten faderens fulde navn med Johansen.',
       peopleIds: ['lucia_maria_scholer', 'friedrich_scholer', 'boel_nielsdatter_lunding'],
       artifactFile: 'scans/sstarup_1714F_p20.jpg'
     },
     {
       id: 'story_1717',
       year: 1717,
-      yearDisplay: '1716–1717',
+      yearDisplay: '1716-1717',
       branch: 'horlyk',
       grade: 'A',
       title: 'Enke og gift igen i Lunding',
-      body: 'Niels Sørensen døde i februar 1716, otte måneder efter sønnen Søren Nielsen Ravns dåb. Den 29. juni 1717 giftede enken Doret Nielses sig med Knud Pedersen. Hun boede i Lunding, til hun blev begravet i april 1758, 81 år gammel.',
+      body: '[[niels_sorensen_lunding|Niels Sørensen]] døde i februar 1716, otte måneder efter sønnen [[soren_nielsen_ravn|Søren Nielsen Ravns]] dåb. Den 29. juni 1717 giftede enken [[dorothea_jorgensdatter|Doret Nielses]] sig med Knud Pedersen. Hun boede i Lunding, til hun blev begravet i april 1758, 81 år gammel.',
       peopleIds: ['dorothea_jorgensdatter', 'niels_sorensen_lunding', 'soren_nielsen_ravn'],
       artifactFile: 'scans/sstarup_1717V_p25.jpg'
     },
@@ -2928,7 +2931,7 @@ window.ARCHIVE_DATA = (() => {
       branch: 'schjonnemann',
       grade: 'A',
       title: 'Kongelig vielsesbevilling i Skartved',
-      body: 'Den 6. august 1744 blev husmand Anders Jensen gift med Mette Jensdatter i Sønder Bjert. De havde fået kongelig bevilling den 31. juli. Fire måneder senere, anden juledag, fik de sønnen Jens Andreassen døbt.',
+      body: 'Den 6. august 1744 blev husmand [[andreas_jensen_sbjert|Anders Jensen]] gift med [[mette_jensdatter_sbjert|Mette Jensdatter]] i Sønder Bjert. De havde fået kongelig bevilling den 31. juli. Fire måneder senere, anden juledag, fik de sønnen [[jens_andreassen_1744|Jens Andreassen]] døbt.',
       peopleIds: ['andreas_jensen_sbjert', 'mette_jensdatter_sbjert', 'jens_andreassen_1744'],
       artifactFile: 'scans/sbjert_1699V_p56.jpg'
     },
@@ -2939,7 +2942,7 @@ window.ARCHIVE_DATA = (() => {
       branch: 'jensen',
       grade: 'A',
       title: 'Tre generationer på samme side i Ulfborg',
-      body: 'Da Mette Kirstine Andersdatter blev døbt i Ulfkjær den 4. juli 1750, nævnte præsten både hendes morfar Henrich Poulsen og »Mormoderen« i samme indførsel.',
+      body: 'Da [[mette_kirstine_andersdatter|Mette Kirstine Andersdatter]] blev døbt i Ulfkjær den 4. juli 1750, nævnte præsten både hendes morfar [[henrich_poulsen_ulfkaer|Henrich Poulsen]] og »Mormoderen« i samme indførsel.',
       peopleIds: ['mette_kirstine_andersdatter', 'henrich_poulsen_ulfkaer', 'kirsten_henriksdatter'],
       artifactFile: 'scans/ulfborg_1708F_p27.jpg'
     },
@@ -2950,7 +2953,7 @@ window.ARCHIVE_DATA = (() => {
       branch: 'schjonnemann',
       grade: 'A',
       title: 'To navne for samme far i Hejls',
-      body: 'På samme opslag i kirkebogen for Hejls skrev præsten først »Claus Hartvig« ved den ældste søn Jochums begravelse i marts 1759. Tre måneder senere skrev han »Claus Hansen og Mette Clauses« ved datteren Catharinas dåb.',
+      body: 'På samme opslag i kirkebogen for Hejls skrev præsten først »[[claus_hartvig|Claus Hartvig]]« ved den ældste søn Jochums begravelse i marts 1759. Tre måneder senere skrev han »Claus Hansen og [[mette_hansdatter_hejls|Mette Clauses]]« ved datteren [[catharina_hartvig_1759|Catharinas]] dåb.',
       peopleIds: ['catharina_hartvig_1759', 'claus_hartvig', 'mette_hansdatter_hejls'],
       artifactFile: 'scans/hejls_1739_p23.jpg'
     },
@@ -2961,7 +2964,7 @@ window.ARCHIVE_DATA = (() => {
       branch: 'horlyk',
       grade: 'A',
       title: 'Halvfems år i Råd',
-      body: 'Gårdmand og deputeret Hans Nissen Fallesen døde i Råd i Øsby Sogn den 19. oktober 1771, 90 år og en måned gammel. Sønnen Lauritz overtog gården og blev sandemand.',
+      body: 'Gårdmand og deputeret [[hans_nissen_fallesen|Hans Nissen Fallesen]] døde i Råd i Øsby Sogn den 19. oktober 1771, 90 år og en måned gammel. Sønnen [[lauritz_hansen_fallsen|Lauritz]] overtog gården og blev sandemand.',
       peopleIds: ['hans_nissen_fallesen', 'lauritz_hansen_fallsen'],
       artifactFile: 'scans/osby_1764D_p9.jpg'
     },
@@ -2972,7 +2975,7 @@ window.ARCHIVE_DATA = (() => {
       branch: 'horlyk',
       grade: 'A',
       title: 'Fire forældre nævnt ved en vielse i Hammelev',
-      body: 'Den 15. august 1807 blev Nis Nissen fra Brorsbøl viet til Lucia Maria Ravn i Hammelev. Præsten skrev begge forældrepars fulde navne. Dermed kan vi følge Nis tilbage til Starup og Lucia Maria til sandemand Niels Ravns familie.',
+      body: 'Den 15. august 1807 blev [[nis_nissen_brorsbol|Nis Nissen]] fra Brorsbøl viet til [[lucia_maria_ravn|Lucia Maria Ravn]] i Hammelev. Præsten skrev begge forældrepars fulde navne. Dermed kan vi følge Nis tilbage til Starup og Lucia Maria til sandemand Niels Ravns familie.',
       peopleIds: ['nis_nissen_brorsbol', 'lucia_maria_ravn', 'nis_jorgensen_brorsbol', 'trine_kirstine_pedersdatter'],
       artifactFile: 'scans/hammelev_1807V_nis.jpg'
     },
@@ -2983,7 +2986,7 @@ window.ARCHIVE_DATA = (() => {
       branch: 'larsen',
       grade: 'A',
       title: 'Hvilken Lars blev døbt i Kølstrup?',
-      body: 'Den 20. november 1808 fik Povel Hansen og Maria Larsdatter fra Ladby sønnen Lars døbt i Kølstrup på Fyn. Ved hans død i 1895 gentog præsten den nøjagtige fødselsdato. Sådan kan vi skelne ham fra en navnebror født i 1807.',
+      body: 'Den 20. november 1808 fik [[povel_hansen_1774|Povel Hansen]] og [[maria_larsdatter_1786|Maria Larsdatter]] fra Ladby sønnen [[lars_povelsen_1807|Lars]] døbt i Kølstrup på Fyn. Ved hans død i 1895 gentog præsten den nøjagtige fødselsdato. Sådan kan vi skelne ham fra en navnebror født i 1807.',
       peopleIds: ['lars_povelsen_1807', 'povel_hansen_1774', 'maria_larsdatter_1786'],
       artifactFile: 'scans/kolstrup_1808F_lars.jpg'
     },
@@ -2994,8 +2997,14 @@ window.ARCHIVE_DATA = (() => {
       branch: 'schjonnemann',
       grade: 'A',
       title: 'Et navn med mange stavemåder',
-      body: 'Schjønnemann, Schønemann, Schönnemann og Skjønnemand. Præsterne stavede navnet forskelligt. Ved Peder Lauritzen Skjønnemands dåb i Dalby den 16. november 1811 står efternavnet understreget.',
-      peopleIds: ['peder_lauritzen_skionnemand', 'lauritz_jensen_skionnemand', 'mette_hansdatter_hartwig'],
+      paragraphs: [
+        'Pouls mor bar et navn, som præsterne aldrig blev enige om. Schjønnemann, Schønemann, Schönnemann og Skjønnemand er alle den samme familie. Det tidligste sted, vi selv har læst navnet, er i kirkebogen fra Dalby lige syd for Kolding. Her blev [[peder_lauritzen_skionnemand|Peder Lauritsen Skjønnemand]] døbt den 16. november 1811, med efternavnet understreget.',
+        'Peders forældre var gårdmand [[lauritz_jensen_skionnemand|Lauritz Jensen]] og [[mette_hansdatter_hartwig|Mette Hansdatter]] i Tved. Hendes far var sognefoged. Lauritz’ egne forældre blev gift i 1772, og hans morforældre allerede i 1745. Men Peder blev ikke gårdmand. Han flyttede til Jordrup og levede som daglejer, og det samme gjorde hans søn [[niels_christian_schonemann|Niels Christian]].'
+      ],
+      photos: [
+        { src: 'story/archive/dalby-kirke-1950.jpg', caption: 'Dalby Kirke syd for Kolding, hvor Lauritz og Mette blev viet i 1802 og Peder døbt i 1811. Kolding Stadsarkiv (B13226).' }
+      ],
+      peopleIds: ['peder_lauritzen_skionnemand', 'lauritz_jensen_skionnemand', 'mette_hansdatter_hartwig', 'niels_christian_schonemann'],
       artifactFile: 'scans/dalby_1762F_p45.jpg',
       thumb: 'story/daab-peder-1811.jpg'
     },
@@ -3006,8 +3015,14 @@ window.ARCHIVE_DATA = (() => {
       branch: 'horlyk',
       grade: 'A',
       title: 'To dødsfald i Hammelev med fem måneders mellemrum',
-      body: 'Da Cathrine Marie døde i juli 1816, nævnte præsten hendes mor Dorthe Sophie Christensdatter og skrev, at sønnen Christians børn alle blev kaldt Hørlyk. På modsatte side i kirkebogen står Nis Nissens død i december. Han blev 50 år og efterlod sig blandt andre den lille Trine Kirstine.',
-      peopleIds: ['cathrine_marie_christensdatter', 'dorthe_sophie_christensdatter', 'nis_nissen_brorsbol'],
+      paragraphs: [
+        'Hørlyk-slægten havde været bønder i Hammelev Sogn i flere generationer. De trykte lokalhistorier fører den tilbage til [[niels_hansen_hammelev|Niels Hansen]], født 1731, som var sandemand, altså en af de edsvorne mænd ved retten. Hans søn [[christen_nielsen_1759|Christian Nielsen]] druknede den 18. august 1819.',
+        'Da Christians mor [[cathrine_marie_christensdatter|Cathrine Marie]] døde i juli 1816, nævnte præsten hendes mor [[dorthe_sophie_christensdatter|Dorthe Sophie Christensdatter]] og skrev, at sønnen Christians børn alle blev kaldt Hørlyk. Lige nedenunder nævnte han Christians bror [[hans_nielsen_hammelev|Hans Nielsen]]. Bøgerne følger familien endnu to led tilbage, til Thomas Nielsen Hørlyk og hans kone Sara i Styding. På modsatte side i kirkebogen står [[nis_nissen_brorsbol|Nis Nissens]] død i december - han blev 50 år og efterlod sig blandt andre lille Trine Kirstine.'
+      ],
+      photos: [
+        { src: 'story/archive/hammelev-kirke-1930.jpg', caption: 'Hammelev Bygade og Hammelev Kirke omkring 1930 - slægterne Hørlyk og Ravns sogn gennem to hundrede år. Vojens Lokalarkiv (B12087).' }
+      ],
+      peopleIds: ['cathrine_marie_christensdatter', 'dorthe_sophie_christensdatter', 'nis_nissen_brorsbol', 'hans_nielsen_hammelev'],
       artifactFile: 'scans/hammelev_1816D_cathrine.jpg'
     },
     {
@@ -3017,7 +3032,7 @@ window.ARCHIVE_DATA = (() => {
       branch: 'schjonnemann',
       grade: 'A',
       title: 'Kathrine Hansens dødsindførsel i Taps',
-      body: 'Catharina Clausdatter Hartvig døde i Løghuse den 17. maj 1829. Præsten angav hendes alder til 70½ år. På en halv side nævnte han forældrene Claus Hartvig og Mette Hansdatter fra Hejls og datteren Mette, der var gift med Lauritz Jensen Schønemann i Tved.',
+      body: '[[catharina_hartvig_1759|Catharina Clausdatter Hartvig]] døde i Løghuse den 17. maj 1829. Præsten angav hendes alder til 70½ år. På en halv side nævnte han forældrene [[claus_hartvig|Claus Hartvig]] og Mette Hansdatter fra Hejls og datteren [[mette_hansdatter_hartwig|Mette]], der var gift med Lauritz Jensen Schønemann i Tved.',
       peopleIds: ['catharina_hartvig_1759', 'claus_hartvig', 'mette_hansdatter_hartwig'],
       artifactFile: 'scans/taps_1829D_catharina.jpg'
     },
@@ -3028,18 +3043,24 @@ window.ARCHIVE_DATA = (() => {
       branch: 'larsen',
       grade: 'A',
       title: 'Fire bryllupper på ni år',
-      body: 'Skrædder og husmand Lars Povlsen fra Ladby blev gift fire gange fra 1829 til 1838. Hans fjerde hustru var hans 30-årige husbestyrerinde Kirstine Hansdatter. 83 år senere giftede hans oldebarn Carl Gustav sig også med sin husbestyrerinde.',
+      paragraphs: [
+        '[[lars_povelsen_1807|Lars Poulsen]] var husmand og skrædder i Ladby på Fyn, og han havde haft sin del af livets omskiftelser. Han blev gift fire gange: i 1829, 1834, 1836 og 1838. Den sidste gang var det med sin husbestyrerinde, [[kirstine_hansdatter_1808|Kirstine Hansdatter]].',
+        'Begge var 30 år, og fire måneder senere kom [[mette_cathrine_larsen|Mette Cathrine]]. Godt firs år efter gjorde Lars’ oldebarn Carl Gustav det samme og giftede sig med sin husbestyrerinde.'
+      ],
+      photos: [
+        { src: 'story/archive/kolstrup-kirke-1930.jpg', caption: 'Kølstrup Kirke på Fyn omkring 1930-1935 - sognekirken for Lars Poulsen og Poul Larsen i Ladby. Kølstrup Lokalarkiv (B133).' }
+      ],
       peopleIds: ['lars_povelsen_1807', 'kirstine_hansdatter_1808', 'mette_cathrine_larsen'],
       artifactFile: 'scans/kolstrup_1895D_lars.jpg'
     },
     {
       id: 'story_1847',
       year: 1847,
-      yearDisplay: '1847–1871',
+      yearDisplay: '1847-1871',
       branch: 'jensen',
       grade: 'A',
       title: 'Guldbjerg på Knakkervej 30',
-      body: 'I Klinkby Lokalarkiv (A943) står tømrer og gårdmand Jens Pedersen Nerup som ejer af Guldbjerg i Vandborg i 24 år. Gården på Knakkervej 30, matrikel 26a, blev malet i 1946. Her blev tvillingerne Christen og Niels født.',
+      body: 'I Klinkby Lokalarkiv (A943) står tømrer og gårdmand [[jens_pedersen_nerup|Jens Pedersen Nerup]] som ejer af Guldbjerg i Vandborg i 24 år. Gården på Knakkervej 30, matrikel 26a, blev malet i 1946 af J. D. Flansmose. Her blev tvillingerne Christen og Niels født.',
       peopleIds: ['jens_pedersen_nerup', 'ane_marie_simonsdatter', 'christen_guldberg_jensen'],
       artifactFile: 'story/archive/vandborg-guldbjerg-1950.jpg'
     },
@@ -3050,10 +3071,24 @@ window.ARCHIVE_DATA = (() => {
       branch: 'jensen',
       grade: 'A',
       title: 'Tvillingerne på Guldberg',
-      body: 'Tvillingerne Christen og Niels blev født på Guldberg i Vandborg den 15. december 1856 og hjemmedøbt samme dag. En lille note i margen fortæller, at Niels døde, før han fyldte to. Christen blev murer og førte navnet Guldberg videre.',
-      peopleIds: ['christen_guldberg_jensen', 'niels_guldberg_jensen', 'jens_pedersen_nerup'],
+      paragraphs: [
+        'Den 15. december 1856 kom der tvillinger på gården Guldberg i Vandborg - i dag Knakkervej 30, matrikel 26a, som [[jens_pedersen_nerup|Jens Pedersen Nerup]] ejede fra 1847 til 1871. Drengene fik navnene Christen og Niels, og de blev hjemmedøbt samme dag. Først palmesøndag året efter blev de båret i kirke. Ude i margenen ved Niels har præsten siden skrevet: »Død i Nov 1858«.',
+        '[[christen_guldberg_jensen|Christen]] voksede op, blev murer og tog senere gårdens navn til sig som Guldberg. I 1885 giftede han sig i Fjaltring med [[marie_kirstine_pedersen|Marie Kirstine Pedersen]], som var født i Sønder Nissum kun tre uger før ham.'
+      ],
+      peopleIds: ['christen_guldberg_jensen', 'niels_guldberg_jensen', 'jens_pedersen_nerup', 'marie_kirstine_pedersen'],
       artifactFile: 'scans/vandborg_1856_christen.jpg',
       thumb: 'story/tvillinger-1856.jpg'
+    },
+    {
+      id: 'story_1866',
+      year: 1866,
+      yearDisplay: '1866',
+      branch: 'larsen',
+      grade: 'A',
+      title: 'Poul Larsen fødes i Ladby',
+      body: 'Pouls farfar hed også [[paul_larsen_1866|Poul Larsen]]. Han blev født den 4. januar 1866 i Ladby på Fyn. Hans mor, [[mette_cathrine_larsen|Mette Cathrine Larsen]], var 26 år og ugift. Som far opgav hun karlen [[jens_nielsen_1866|Jens Nielsen]], men hvor han var, vidste præsten ikke. Blandt fadderne stod husmand [[lars_povelsen_1807|Lars Povlsen]] fra Ladby - sandsynligvis Mette Cathrines egen far.',
+      peopleIds: ['paul_larsen_1866', 'mette_cathrine_larsen', 'jens_nielsen_1866', 'lars_povelsen_1807'],
+      artifactFile: 'scans/kolstrup_1864F_p6.jpg'
     },
     {
       id: 'story_1868',
@@ -3062,7 +3097,7 @@ window.ARCHIVE_DATA = (() => {
       branch: 'jensen',
       grade: 'A',
       title: '»3. Lorenz Peter i Ulborg«',
-      body: 'Tømreren Lorentz Peter Pedersen blev født i Jyndevad ved det, der i dag er den dansk-tyske grænse. Han drog 180 kilometer nordpå til Ulfborg og Sønder Nissum. Ved moderens død i Burkal i 1868 skrev præsten, at Lorentz Peter boede i »Ulborg«. Moderen hed Anna Catharina Klingenberg.',
+      body: 'Tømreren [[lorentz_peter_pedersen|Lorentz Peter Pedersen]] blev født i Jyndevad ved det, der i dag er den dansk-tyske grænse. Han drog 180 kilometer nordpå til Ulfborg og Sønder Nissum. Ved moderen [[anna_catharina_klingenberg|Anna Catharina Klingenbergs]] død i Burkal i 1868 skrev præsten, at Lorentz Peter boede i »Ulborg«.',
       peopleIds: ['anna_catharina_klingenberg', 'lorentz_peter_pedersen', 'mariane_ulfkjaer'],
       artifactFile: 'scans/burkal_1863D_p15.jpg'
     },
@@ -3073,7 +3108,15 @@ window.ARCHIVE_DATA = (() => {
       branch: 'larsen',
       grade: 'A',
       title: 'Kusken og attesten fra Sverige',
-      body: 'Den fynske kusk Poul Larsen mødte Mathilde Gustavsdotter fra Kräcklinge i Närke i Sverige ved Haderslev. Med en attest fra hendes svenske sognepræst blev de viet den 24. oktober 1891 i Åstrup Kirke. Samme dag fik de sønnen Carl Gustav døbt.',
+      paragraphs: [
+        'Den unge [[paul_larsen_1866|Poul Larsen]] rejste fra Fyn til Sønderjylland og blev kusk ved Haderslev. Her mødte han [[mathilde_gustavsdatter|Mathilde Gustavsdotter]] fra Kräcklinge i Närke i Sverige - godt 500 kilometer fra Kolding i lige linje.',
+        'Den 14. september 1891 fik de [[carl_gustav_larsen|Carl Gustav]]. To uger senere skrev præsten i Kräcklinge under på Mathildes papirer, og den 24. oktober blev hun og Poul viet i Åstrup Kirke. Samme dag blev deres søn døbt. Senere fik de et lille landbrug i Ødis syd for Kolding.'
+      ],
+      photos: [
+        { src: 'story/archive/kracklinge-kyrka-1937.jpg', caption: 'Klokkestablen fra 1640’erne ved Kräcklinge kyrka i Närke - Mathilde Gustavsdotters hjemsogn i Sverige. Foto: Bertil Waldén, 1937.' },
+        { src: 'story/archive/aastrup-kirke-1905.jpg', caption: 'Åstrup Kirke ved Haderslev omkring 1900-1910, hvor Poul og Mathilde blev viet og Carl Gustav døbt. Historie Haderslev (B13261).' },
+        { src: 'story/archive/odis-kirke-1920.jpg', caption: 'Ødis Kirke omkring 1920 - sognet hvor farfar Poul Larsen og Mathilde havde deres lille landbrug. Vamdrup Lokalarkiv (B30688).' }
+      ],
       peopleIds: ['paul_larsen_1866', 'mathilde_gustavsdatter', 'carl_gustav_larsen'],
       artifactFile: 'scans/aastrup_1871V_p151.jpg',
       thumb: 'story/vielse-1891.jpg'
@@ -3085,47 +3128,67 @@ window.ARCHIVE_DATA = (() => {
       branch: 'horlyk',
       grade: 'A',
       title: '»Königl. Domäne Horlyk« ved Hammelev',
-      body: 'På et postkort stemplet i 1899, mens området var under preussisk styre, ses domænegården Hørlyk ved Hammelev og Vojens. Det er herfra, familien har sit navn.',
+      body: 'På et postkort stemplet den 18. marts 1899, mens området var under preussisk styre, ses domænegården Hørlyk ved Hammelev og Vojens. Det er herfra, familien har sit navn.',
       peopleIds: ['laurids_horlyk_1880', 'laurits_horlyk_1853', 'cathrine_marie_christensdatter'],
       artifactFile: 'story/archive/horlyk-domaenegaard-1899.jpg'
     },
     {
       id: 'story_1900_jernhyt',
       year: 1900,
-      yearDisplay: '1880–1906',
+      yearDisplay: '1880-1906',
       branch: 'horlyk',
       grade: 'A',
       title: 'Jernhyt og Hammelev under Preussen',
-      body: 'Laurids Hørlyk, født i 1880, og søsteren Augusta, født i 1889, voksede op blandt stråtækte huse i Jernhyt, mens Haderslev Amt hørte under det tyske kejserrige. I 1906, seks år efter landsbybilledet, rejste den unge murer Laurids nordpå over grænsen og bosatte sig i Kolding.',
-      peopleIds: ['laurids_horlyk_1880', 'augusta_horlyk', 'laurits_horlyk_1853'],
+      paragraphs: [
+        'Da Karens far, [[laurids_horlyk_1880|Lauritz]], blev født i Jernhyt den 13. februar 1880, hørte Haderslev-egnen til Tyskland. Sådan havde det været siden krigen i 1864, og sådan blev det ved til 1920. Lauritz var søn af gårdmand [[laurits_horlyk_1853|Laurids Hørlyk]] og [[maren_iversen_1854|Maren Iversen]], og her voksede han op sammen med søsteren [[augusta_horlyk|Augusta]].',
+        'I 1906 slog den unge murer Lauritz sig ned i Kolding, nord for grænsen. Hvorfor ved vi ikke.'
+      ],
+      photos: [
+        { src: 'story/wave3/1897-4-detail.jpg', full: 'story/wave3/1897-4.jpg', caption: 'Dannevirke, 23. marts 1897, PDF-side 4. Lauritz Hørlyck i Jernhyt annoncerer auktion den 31. marts.' },
+        { src: 'story/wave3/1902-3-detail.jpg', full: 'story/wave3/1902-3.jpg', caption: 'Kolding Folkeblad, 1. maj 1902, PDF-side 3. En Lauritz Hørlyck står først blandt murerlærlingene under Svendeprøver.' }
+      ],
+      peopleIds: ['laurids_horlyk_1880', 'augusta_horlyk', 'laurits_horlyk_1853', 'maren_iversen_1854'],
       artifactFile: 'story/archive/jernhyt-1900.jpg'
     },
     {
       id: 'story_1901',
       year: 1901,
-      yearDisplay: '1901',
+      yearDisplay: '1890-1901',
       branch: 'schjonnemann',
       grade: 'A',
-      title: 'Johanne fra Veerst og Stagelund',
-      body: 'Johanne (Hanne) Jensdatter døde i Brakker den 9. juni 1901, 72 år gammel. Pastor Kampmann i Egtved nævnte fødestedet Veerst, forældrene Jens Iversen og Malene Andersdatter og hendes afdøde mand Jens Pedersen Stagelund. Han havde været husmand og købmand længe før Pouls tid i kiosken.',
-      peopleIds: ['johanne_jensdatter_1829', 'jens_pedersen_1826'],
+      title: 'Egtved, Brakker og høkeren i familien',
+      paragraphs: [
+        '[[andreas_peter_schonemann|Andreas Peter Schjønnemann]] blev gift med [[maren_jensen_1864|Maren Jensen]] fra Vollund ved Egtved, og [[anna_johanne_schjonnemann|Anna Johanne]] kom til verden anden juledag 1890 på Bølling Mark. Marens far, [[jens_pedersen_1826|Jens Pedersen Stagelund]], var husmand, men i folketællingen 1860 står han også som høker - han solgte småvarer ved siden af landbruget. Da Anna Johannes søn Poul næsten hundrede år senere åbnede kiosk, var han ikke den første i slægten bag en disk.',
+        'Hans enke, [[johanne_jensdatter_1829|Johanne (»Hanne«) Jensdatter]], som sandsynligvis var datter af smeden i Veerst, døde som husejerske i Brakker den 9. juni 1901, 72 år gammel, og blev begravet på Egtved Kirkegård.'
+      ],
+      photos: [
+        { src: 'story/archive/egtved-kirke-1920.jpg', caption: 'Egtved Kirke og den gamle præstegård omkring 1920 - her blev Maren (1864) og Anna Johanne (1890) døbt, og her ligger »Hanne« begravet. Egtved Lokalarkiv (B142).' },
+        { src: 'story/archive/brakker-1925.jpg', caption: 'Partier fra Brakker i 1920’erne - landsbyen hvor Johanne (»Hanne«) Jensdatter boede til sin død i 1901. Øster Starup Lokalarkiv (B367).' }
+      ],
+      peopleIds: ['johanne_jensdatter_1829', 'jens_pedersen_1826', 'maren_jensen_1864', 'anna_johanne_schjonnemann'],
       artifactFile: 'scans/egtved_1901D_johanne.jpg'
     },
     {
       id: 'story_1911',
       year: 1911,
-      yearDisplay: '1911',
+      yearDisplay: '1911-1914',
       branch: 'jensen',
       grade: 'A',
-      title: 'Murerfamilien i Øse',
-      body: 'Arbejdet førte Christen Guldberg Jensen og Marie Kirstine fra Lemvig til Dybe, Fanø, Esbjerg og Vinding, inden de slog sig ned i Øse. I folketællingen 1911 står hans fødselsdato og fødested, 15. december 1856 i Vandborg. I husstanden finder vi også Jensine Marie, Petrea, Jens og Valdemar.',
-      peopleIds: ['christen_guldberg_jensen', 'marie_kirstine_pedersen', 'jensine_marie_jensen'],
+      title: 'Murerfamilien fra Vesterhavet til Øse',
+      paragraphs: [
+        'Murerfamilien [[christen_guldberg_jensen|Christen Guldberg Jensen]] og [[marie_kirstine_pedersen|Marie Kirstine]] blev aldrig længe det samme sted. Man kan følge dem på børnenes fødesteder: Lemvig i 1886, Dybe i 1889, Fanø i 1892 og Esbjerg i 1895 og 1898. I 1901 boede de i Vinding ved Vejle, og ti år senere i Øse øst for Varde.',
+        'Barnet fra Dybe var [[jensine_marie_jensen|Jensine Marie]], Karens mor. Den 8. maj 1914 blev hun gift i Øse Kirke med murersvenden [[laurids_horlyk_1880|Lauritz Hørlyk]] fra Kolding. Deres ældste datter fik navnet Erna Guldberg.'
+      ],
+      photos: [
+        { src: 'story/archive/ose-kirke-1900.jpg', caption: 'Øse Kirke og den gamle skole omkring 1900 - her stod Lauritz Hørlyk og Jensine Marie brud den 8. maj 1914. Øse Sognearkiv (B3215).' }
+      ],
+      peopleIds: ['christen_guldberg_jensen', 'marie_kirstine_pedersen', 'jensine_marie_jensen', 'laurids_horlyk_1880'],
       artifactFile: 'scans/ft1911_ose_guldberg.jpg'
     },
     {
       id: 'story_1912_sydbaner',
       year: 1912,
-      yearDisplay: '1911–1912',
+      yearDisplay: '1911-1912',
       branch: 'schjonnemann',
       grade: 'A',
       title: 'Kolding Sydbaner åbner i Vonsild',
@@ -3140,29 +3203,42 @@ window.ARCHIVE_DATA = (() => {
       branch: 'larsen',
       grade: 'A',
       title: 'Fra Hvidsminde til bryllup i Bramdrup Kirke',
-      body: 'Kusken Carl Gustav Larsen og Anna Johanne Schjønnemann arbejdede begge på herregården Hvidsminde i Nørre Bramdrup. De blev viet i Bramdrup Kirke den 2. november 1916 og flyttede siden ind til Kolding.',
+      body: 'Kusken [[carl_gustav_larsen|Carl Gustav Larsen]] og [[anna_johanne_schjonnemann|Anna Johanne Schjønnemann]] arbejdede begge på herregården Hvidsminde i Nørre Bramdrup. De blev viet i Bramdrup Kirke den 2. november 1916 og flyttede siden ind til Kolding.',
       peopleIds: ['carl_gustav_larsen', 'anna_johanne_schjonnemann', 'poul_larsen'],
       artifactFile: 'story/archive/bramdrup-kirke-1914.jpg'
     },
     {
       id: 'story_1916_dyrehave',
       year: 1916,
-      yearDisplay: '1916–1917',
+      yearDisplay: '1916-1917',
       branch: 'larsen',
       grade: 'A',
       title: 'Dengang Dyrehavegårdsvej var en grusvej',
-      body: 'I 1916 var Dyrehavegårdsvej i Kolding endnu en grusvej med træer langs vejen. I november samme år blev Carl Gustav Larsen gift med Anna Johanne Schjønnemann i Bramdrup. I oktober året efter blev deres søn Poul Andreas født i nr. 33.',
+      body: 'I 1916 var Dyrehavegårdsvej i Kolding endnu en grusvej med træer langs vejen. I november samme år blev [[carl_gustav_larsen|Carl Gustav Larsen]] gift med [[anna_johanne_schjonnemann|Anna Johanne Schjønnemann]] i Bramdrup. I oktober året efter blev deres søn [[poul_larsen|Poul Andreas]] født i nr. 33.',
       peopleIds: ['poul_larsen', 'carl_gustav_larsen', 'anna_johanne_schjonnemann'],
       artifactFile: 'story/archive/kolding-dyrehavegaardsvej-1916.jpg'
     },
     {
       id: 'story_1917',
       year: 1917,
-      yearDisplay: '1917–1919',
+      yearDisplay: '1917-1919',
       branch: 'root',
       grade: 'A',
       title: 'Poul på Dyrehavegårdsvej og Karen i Ågade',
-      body: 'I Kolding mødtes de fire slægtsgrene. Poul Andreas Larsen blev født på Dyrehavegårdsvej 33 den 14. oktober 1917. Nitten måneder senere kom Karen Marie Hørlyk til verden i Ågade 3. Hendes far, mureren, kaldte hende »Kanne«. Det navn fulgte hende hele livet.',
+      paragraphs: [
+        '[[poul_larsen|Poul]] blev født den 14. oktober 1917 på Dyrehavegårdsvej 33. Ved dåben den 11. november stod hans mor selv ved døbefonten, og med som faddere var farfar og farmor fra Ødis samt købmand Kristian Schønnemann fra Vonsild, som sandsynligvis var hans morbror.',
+        'Nitten måneder senere, den 12. maj 1919, kom [[karen_horlyk|Karen Marie Hørlyk]] til verden i Ågade 3, døbt i Sct. Nicolai Kirke med murer Kristian Jensen fra Agtrup - sandsynligvis hendes morfar - som fadder. Hendes far [[laurids_horlyk_1880|Lauritz]] var murersvend, og det var ham, der gav hende det kælenavn, hun beholdt hele livet. Karen holdt af at læse Karen Blixens noveller, og Blixen var selv blevet kaldt »Tanne« som barn.'
+      ],
+      quote: {
+        text: 'Jeg husker, at mor blev kaldt »Kanne« fra barnsben, af sin far, den gamle murermester i Ågade.',
+        by: 'Jytte, datter'
+      },
+      photos: [
+        { src: 'story/archive/kolding-sct-nicolai-1915.jpg', caption: 'Sct. Nicolai Kirke i Kolding, 1915 - her blev både Poul, Karen, Erna, Åge og Laurits døbt. Kolding Stadsarkiv (B17433).' },
+        { src: 'story/daab-karen-1919.jpg', full: 'scans/sn_1914F_girls_p187.jpg', caption: 'Karen i kirkebogen for Skt. Nikolaj Sogn, 1919, nr. 61, med mureren fra Agtrup som fadder.' },
+        { src: 'story/archive/kolding-map-1911-17.jpg', caption: 'Kort over Kolding i begyndelsen af 1900-tallet med Slotssøen, åen og havnen.' },
+        { src: 'story/wave3/1917-4-detail.jpg', full: 'story/wave3/1917-4.jpg', caption: 'Kolding Socialdemokrat, 29. december 1917, PDF-side 4. Maren Hørlyks dødsannonce for sin mand Lauritz, 64 år - passer på Karens farfar.' }
+      ],
       peopleIds: ['poul_larsen', 'karen_horlyk', 'carl_gustav_larsen', 'laurids_horlyk_1880'],
       artifactFile: 'scans/sn_1914F_p132.jpg',
       thumb: 'story/daab-poul-1917.jpg'
@@ -3170,11 +3246,11 @@ window.ARCHIVE_DATA = (() => {
     {
       id: 'story_1919_aagade',
       year: 1919,
-      yearDisplay: '1914–1940',
+      yearDisplay: '1914-1940',
       branch: 'horlyk',
       grade: 'A',
       title: 'Murerens gade langs banen',
-      body: 'Ifølge Kolding Stadsarkiv byggede murermester Chr. Jensen husrækken i Ågade omkring 1914–1918 »for at holde arbejde til de bedste svende«. Langs gaden løb Kolding Sydbaners spor. I det hvide gavlhus i nr. 3 voksede murer Laurids Hørlyks og Jensine Maries seks børn op.',
+      body: 'Ifølge Kolding Stadsarkiv byggede murermester Chr. Jensen husrækken i Ågade omkring 1914-1918 »for at holde arbejde til de bedste svende«. Langs gaden løb Kolding Sydbaners spor. I det hvide gavlhus i nr. 3 voksede murer [[laurids_horlyk_1880|Laurids Hørlyks]] og [[jensine_marie_jensen|Jensine Maries]] seks børn op.',
       peopleIds: ['laurids_horlyk_1880', 'jensine_marie_jensen', 'karen_horlyk', 'erna_horlyk'],
       artifactFile: 'story/archive/kolding-aagade-1914.jpg'
     },
@@ -3184,8 +3260,14 @@ window.ARCHIVE_DATA = (() => {
       yearDisplay: '1921',
       branch: 'horlyk',
       grade: 'A',
-      title: 'To husstande i Ågade 3',
-      body: 'I februar 1921 havde faster Augusta butik i stueetagen i Ågade 3. Hendes bror Lauritz boede på anden sal med Marie, Erna, Aage og lille Karen. På Langelinie i en anden del af byen giftede enkemanden Carl Gustav sig i september med sin husbestyrerinde Anne Marie.',
+      title: 'To husstande i Ågade 3 og fire slægter i Kolding',
+      paragraphs: [
+        'I 1921 fyldte familien godt i huset i Ågade 3. [[laurids_horlyk_1880|Lauritz]], [[jensine_marie_jensen|Marie]] og de tre ældste børn, [[erna_horlyk|Erna]], [[aage_horlyk|Åge]] og [[karen_horlyk|Karen]], boede på 2. sal. Nede i stuen boede Lauritz’ søster [[augusta_horlyk|Augusta]], som var handlende. Siden kom [[ejgil_horlyk|Eigil]], [[elna_horlyk|Elna]] og til sidst [[bent_horlyk|Bent]].',
+        'Poul og Karen havde fire bedsteforældrepar, og ingen af dem hørte oprindelig til i Kolding. Byen voksede, og der var brug for folk, der kunne køre med heste, mure og bestille noget. En efter en kom de fra Sverige og Fyn, fra gårdene omkring Egtved, fra Sønderjylland og fra klitterne ved Vesterhavet.'
+      ],
+      photos: [
+        { src: 'story/archive/kolding-akseltorv-1922.jpg', caption: 'Akseltorv i Kolding omkring 1920 - den voksende købstad, som trak alle fire slægter til sig. Kolding Stadsarkiv (B21284).' }
+      ],
       peopleIds: ['laurids_horlyk_1880', 'jensine_marie_jensen', 'augusta_horlyk', 'karen_horlyk'],
       artifactFile: 'scans/ft1921_aagade3.jpg',
       thumb: 'story/aagade-1921.jpg'
@@ -3193,22 +3275,29 @@ window.ARCHIVE_DATA = (() => {
     {
       id: 'story_1923_langelinie',
       year: 1923,
-      yearDisplay: '1921–1929',
+      yearDisplay: '1921-1940',
       branch: 'larsen',
       grade: 'A',
-      title: 'Fra Langelinie til Borgergade i Kolding',
-      body: 'Efter Anna Johannes tidlige død boede Carl Gustav på Langelinie med treårige Poul. I september 1921 giftede han sig med husbestyrerinden Anne Marie Fredslund. I 1923 blev sønnen Laurits født på Langelinie 12. Siden flyttede familien rundt om hjørnet til Borgergade 10.',
-      peopleIds: ['carl_gustav_larsen', 'anne_marie_fredslund', 'poul_larsen', 'laurits_larsen_1923'],
+      title: 'Fra Langelinie til Borgergade 10',
+      paragraphs: [
+        'Få år efter Pouls dåb var [[anna_johanne_schjonnemann|Anna Johanne]] væk. Da folketællingen blev skrevet i begyndelsen af 1921, var [[carl_gustav_larsen|Carl Gustav]] enkemand på Langelinie, og Poul var tre år. En husbestyrerinde på 25, [[anne_marie_fredslund|Anne Marie Fredslund]], passede hjemmet. Den 9. september samme år blev hun og Carl Gustav gift, og Poul fik med tiden tre mindre søskende: [[laurits_larsen_1923|Laurits]], Helga og Lydia.',
+        'Familien flyttede til Borgergade 10, hvor Carl Gustav stod i vejviseren fra 1929. Poul blev barber. I november 1940 boede tre generationer i ejendommen: Poul på 23, hans far og hans farfar, den gamle [[paul_larsen_1866|Poul Larsen]] på 74. Familiens bog husker Carl Gustav på 1. sal i Borgergade med en lille undulat og »husbestyrerinden« Andrea, mens broderen Laurids boede ovenpå med sin kone Ida og deres to drenge.'
+      ],
+      photos: [
+        { src: 'story/archive/kolding-borgergade-1940.jpg', caption: 'Borgergade i Kolding omkring 1935-1945, hvor tre generationer af familien Larsen boede i nr. 10. Kolding Stadsarkiv (B2511).' },
+        { src: 'story/portrait.jpg', caption: 'Atelierfotoet fra Borgergade-siden i familiebogen. Vi ved endnu ikke, hvem familien på billedet er.' }
+      ],
+      peopleIds: ['carl_gustav_larsen', 'anne_marie_fredslund', 'poul_larsen', 'laurits_larsen_1923', 'paul_larsen_1866'],
       artifactFile: 'story/archive/kolding-langelinie-1937.jpg'
     },
     {
       id: 'story_1935_barber',
       year: 1935,
-      yearDisplay: 'ca. 1935–1940',
+      yearDisplay: 'ca. 1935-1940',
       branch: 'larsen',
       grade: 'A',
       title: 'Den unge frisør Poul i Kolding',
-      body: 'Mens Karen stod bag disken i en lille chokoladebutik i Munkegade, kom Poul i lære som barber i Kolding. I byens herresaloner var der spejle med udskårne rammer af valnøddetræ, læderstole med vippefunktion og varme håndklæder.',
+      body: 'Mens [[karen_horlyk|Karen]] stod bag disken i en lille chokoladebutik i Munkegade, kom [[poul_larsen|Poul]] i lære som barber i Kolding. I byens herresaloner var der spejle med udskårne rammer af valnøddetræ, læderstole med vippefunktion og varme håndklæder.',
       peopleIds: ['poul_larsen', 'karen_horlyk'],
       artifactFile: 'story/archive/kolding-barbersalon-1935.jpg'
     },
@@ -3219,73 +3308,122 @@ window.ARCHIVE_DATA = (() => {
       branch: 'root',
       grade: 'A',
       title: 'Kysset under trappen',
-      body: 'Karen arbejdede i en lille chokoladebutik i Munkegade, og Poul klippede hår i nærheden. En aften kom Karens yngste bror Bent forbi trappen i Ågade 3 og så dem kysse under den. Han var endnu ikke fyldt ti.',
+      paragraphs: [
+        'I Munkegade i Kolding lå en lille chokoladeforretning, og bag disken stod [[karen_horlyk|Karen Marie Hørlyk]]. Ikke langt derfra klippede [[poul_larsen|Poul Andreas Larsen]] hår i en herresalon. Han blev forelsket i den unge pige med chokoladerne.',
+        'Karen boede hos sine forældre i Ågade sammen med sine søskende. En aften kom hendes yngste lillebror, [[bent_horlyk|Bent]], forbi trappen i ejendommen. Under den stod Poul og Karen og kyssede. Bent kan højst have været ti år, og det er ham, der har fortalt historien videre.'
+      ],
+      quote: {
+        text: 'Kyssene førte til ægteskab og to piger, Lis og Jytte.',
+        by: 'Familiens bog'
+      },
+      photos: [
+        { src: 'story/archive/kolding-munkegade-1930.jpg', caption: 'Munkegade i Kolding omkring 1930, set mod Klostergade. Kolding Stadsarkiv (B2983).' },
+        { src: 'story/gathering.jpg', caption: 'Familiebogens første billede. Familien foreslår, at Karen Marie, hendes søster Erna og Poul er blandt de seks. Udateret og uden navne.' }
+      ],
       peopleIds: ['poul_larsen', 'karen_horlyk', 'bent_horlyk'],
       artifactFile: 'story/archive/kolding-aagade-3.jpg'
     },
     {
+      id: 'story_1941_kaermindevej',
+      year: 1941,
+      yearDisplay: '1941-1946',
+      branch: 'root',
+      grade: 'A',
+      title: 'Bryllup i Immanuelskirken og Kærmindevej',
+      body: '[[poul_larsen|Poul]] og [[karen_horlyk|Karen]] blev viet i Immanuelskirken i Kolding den 14. december 1941. Familien boede på Kærmindevej 21. [[sisters_lis_jytte|Lis]] blev født den 21. april 1942, og [[sisters_lis_jytte|Jytte]] kom til, mens de stadig boede i byen.',
+      photos: [
+        { src: 'story/wave3/1943-72-detail.jpg', full: 'story/wave3/1943-72.jpg', caption: 'Kolding Vejviser 1943, PDF-side 72. Farfar Poul i Borgergade 10 og barber Poul A. Larsen på Kærmindevej 21 står lige under hinanden.' }
+      ],
+      peopleIds: ['poul_larsen', 'karen_horlyk', 'sisters_lis_jytte'],
+      artifactFile: 'story/archive/kolding-kaermindevej-1941.jpg'
+    },
+    {
       id: 'story_1943_erna',
       year: 1944,
-      yearDisplay: '1943–1944',
+      yearDisplay: '1943-1944',
       branch: 'horlyk',
       grade: 'A',
       title: 'Søstrene Hørlyk hos fotografen i Kolding',
-      body: 'Fotograferne Knudsen og Jochumsen tog i 1944 et portræt af Karens storesøster Erna Guldberg Hørlyk fra Ågade (B9143). Et portræt fra 1943 (B9142) kan forestille Elna, der står på samme adresse i vejviseren. To andre Hørlyck-portrætter fra 1941 kan være af forældrene. Familien har endnu ikke bekræftet dem.',
+      body: 'I Kolding Stadsarkiv er der bevaret atelierportrætter fra 1943-1944 taget hos Knudsen og Jochumsen: et navngivet portræt af Karens storesøster [[erna_horlyk|Erna Guldberg Hørlyk]] fra 1944 (B9143) og et ungdomsportræt fra 1943 (B9142), som efter vejviseren sandsynligvis viser søsteren [[elna_horlyk|Elna]]. To andre Hørlyck-portrætter fra 1941 kan være af forældrene og afventer familiens bekræftelse.',
+      photos: [
+        { src: 'story/wave3/1943-52-detail.jpg', full: 'story/wave3/1943-52.jpg', caption: 'Kolding Vejviser 1943, PDF-side 52. Karens søstre Elna og Erna står begge som husassistenter i Ågade 3.' }
+      ],
       peopleIds: ['erna_horlyk', 'elna_horlyk', 'laurids_horlyk_1880', 'jensine_marie_jensen'],
       artifactFile: 'story/archive/erna-horlyk-1944.jpg'
     },
     {
       id: 'story_1948',
       year: 1948,
-      yearDisplay: '1948–1955',
+      yearDisplay: '1948-1955',
       branch: 'root',
       grade: 'C',
       title: 'Frisørsalonen i Gesten',
-      body: 'Poul og Karen blev gift i Kolding den 14. december 1941. De boede på Kærmindevej, da Lis og Jytte kom til verden. Familien flyttede siden via Sørvad til Gesten. Her åbnede Poul sin egen frisørsalon på Hovedgaden med forkromede stole, en høj kakkelovn og et akvarium.',
+      body: 'Familien rykkede teltpælene op fra Kolding, først til Sørvad og siden til Gesten. Her fik [[poul_larsen|Poul]] sin egen frisørsalon i hovedgaden. På billedet i bogen ses en høj kakkelovn, forkromede stålrørsstole til kunderne, hårvandsflasker og et akvarium.',
+      photos: [
+        { src: 'story/archive/gesten-hovedgaden-frisor-1950s.jpg', caption: 'Hovedgaden i Gesten i 1950’erne med både købmandsforretning og herre- og damefrisør. Gesten Sognearkiv (B25).' },
+        { src: 'story/sisters.jpg', caption: 'Søstrene Jytte og Lis, begge født Larsen. Portrættet står i afsnittet om Gesten i familiebogen.' }
+      ],
       peopleIds: ['poul_larsen', 'karen_horlyk', 'sisters_lis_jytte'],
       artifactFile: 'story/barber.jpg'
     },
     {
       id: 'story_1952_soes',
       year: 1952,
-      yearDisplay: '1952–1953',
+      yearDisplay: '1952-1953',
       branch: 'root',
       grade: 'A',
       title: 'På første sal hos købmand Otto Søes',
-      body: 'Mens Poul klippede hår på Hovedgaden i Gesten, boede familien på første sal over købmand Otto Søes’ butik i Tværgade 19. Karen hjalp til i huset hos familien Søes. De kaldte hende »Lasse«, og venskabet varede livet ud.',
+      body: 'I Gesten boede familien i en lejlighed på 1. sal over familien Søes’ købmandsbutik i Tværgade 19, og [[karen_horlyk|Karen]] hjalp til hjemme hos familien. Det var Søes’erne, der fandt på at kalde hende »Lasse« efter efternavnet Larsen. Venskabet med dem og med »Ras« og hendes familie holdt hele livet, også efter at Poul og Karen var flyttet tilbage til storbyen Kolding.',
+      photos: [
+        { src: 'story/archive/gesten-soes-butik-1960.jpg', caption: 'Luftfoto af Otto Søes’ røde købmandsgård ved Gesten Station: butikken i stueetagen og Poul og Karens lejlighed lige ovenpå på 1. sal. Gesten Sognearkiv (F137).' }
+      ],
       peopleIds: ['poul_larsen', 'karen_horlyk', 'sisters_lis_jytte'],
       artifactFile: 'story/archive/gesten-soes-1952.jpg'
     },
     {
       id: 'story_1955',
       year: 1955,
-      yearDisplay: '1955–1985',
+      yearDisplay: '1955-1985',
       branch: 'root',
       grade: 'A',
       title: 'Kiosken i Sct. Jørgens Gade',
-      body: 'Ifølge én af familiens beretninger åbnede Poul og Karen kiosken den 6. december 1955. Andre steder nævner bogen 1956–57 eller 1959. Vejviseren for 1958–59 viser Poul som kioskejer i Sct. Jørgens Gade 33 på hjørnet af Vesterbrogade. I kælderen solgte de aviser, ugeblade og chokolade. Kunderne kunne tippe og ringe fra telefonboksen. De skotske terriere Skot og Daisy hørte også til i kiosken.',
+      paragraphs: [
+        'Ifølge én af familiens beretninger åbnede [[poul_larsen|Poul]] og [[karen_horlyk|Karen]] den 6. december 1955 deres kiosk i en kælder på hjørnet af Sct. Jørgens Gade 33 og Vesterbrogade. De solgte aviser, ugeblade, chokolade, tobak og lykønskningskort. Man kunne aflevere sin tipskupon, og man kunne ringe fra en indbygget telefonboks med drejeskive - på væggen udenfor boksen hang et tælleapparat, så samtalen kunne gøres op og betales.',
+        'De første år boede alle fire i en lille lejlighed på 2. sal under kvisten. Senere flyttede Poul og Karen ned bag butikken: to bittesmå stuer, et køkken med gasblus og et toilet med »verdens mindste håndvask«. Bagved lå en lille gård med blomster og solskin, hvor de kunne holde pause, og børnebørnene kunne lege. Rundt om dem lå et helt kvarter af små butikker: købmand Sørensen skråt overfor, Adsbøls brødudsalg på hjørnet og fru Andersens blomster længere henne. I 1985, efter næsten tredive år, lukkede de butikken og gik på pension.'
+      ],
+      quote: {
+        text: 'Var det en hanhund, hed den Skot og var det en hunhund, hed den Daisy.',
+        by: 'Lena, barnebarn, om mormor og morfars skotskterriere'
+      },
+      photos: [
+        { src: 'story/archive/kolding-map-1950.jpg', caption: 'Kort over Kolding Købstad, 1950 - få år før kiosken åbnede.' },
+        { src: 'story/wave3/1958_59-167-detail.jpg', full: 'story/wave3/1958_59-167.jpg', caption: 'Kolding Vejviser 1958-59, PDF-side 167: kioskejer Poul A. Larsen i Sct. Jørgensgade 33.' },
+        { src: 'story/wave3/1963_64-78-detail.jpg', full: 'story/wave3/1963_64-78.jpg', caption: 'Kolding Vejviser 1963-64, PDF-side 78: Sct. Jørgensgades Kiosk, telefon 4371.' },
+        { src: 'story/wave3/1963_64-265-detail.jpg', full: 'story/wave3/1963_64-265.jpg', caption: 'Kolding Vejviser 1963-64, PDF-side 265: begge døtre står under nr. 33 - Jytte som medhjælper og Lis som tandtekniker.' },
+        { src: 'story/table.jpg', caption: 'Kaffebord ved vinduet i familiebogen.' }
+      ],
       peopleIds: ['poul_larsen', 'karen_horlyk', 'sisters_lis_jytte'],
       artifactFile: 'story/kiosk.jpg'
     },
     {
       id: 'story_1965_fotex',
       year: 1965,
-      yearDisplay: '1965–1977',
+      yearDisplay: '1965-1977',
       branch: 'root',
       grade: 'A',
       title: 'På hemmeligt kaffeindkøb i Føtex',
-      body: 'Da Føtex åbnede i Bruuns gamle tobaksfabrik i Helligkorsgade i 1965, holdt Karen længe fast i købmand Sørensens friskmalede kaffe. Til sidst vandt Føtex på prisen. Men hun ville stadig ikke gå forbi Sørensens butik med en hvid Føtex-pose i hånden.',
+      body: 'I 1965 åbnede Føtex i Helligkorsgade i S. W. Bruuns gamle tobaksfabrikkers bygninger. [[karen_horlyk|Karen]] holdt længe fast i den friskmalede kaffe hos købmand Sørensen, men til sidst blev prisforskellen for stor. En bærepose fra Føtex ville hun dog aldrig vise sig med på gaden - købmanden måtte ikke se, at hun havde været ham utro med kaffen.',
       peopleIds: ['karen_horlyk', 'poul_larsen'],
       artifactFile: 'story/archive/kolding-fotex-1977.jpg'
     },
     {
       id: 'story_1968_milk',
       year: 1968,
-      yearDisplay: '1955–1968',
+      yearDisplay: '1955-1968',
       branch: 'root',
       grade: 'A',
       title: 'Franskbrød til mælkehesten',
-      body: 'Helt op i slutningen af 1960’erne kom mælken med hestevogn gennem Koldings gader. Når barnebarnet Lena havde overnattet bag kiosken i Sct. Jørgens Gade 33, løb hun ud om morgenen med et stykke gammelt franskbrød til mælkemandens hest.',
+      body: 'Mælken kom stadig med hestevogn gennem Koldings gader helt op i slutningen af 1960’erne. Når barnebarnet Lena havde sovet hos mormor og morfar bag kiosken i Sct. Jørgens Gade 33, var hun med ude om morgenen for at give mælkemandens hest et stykke gammelt franskbrød.',
       peopleIds: ['poul_larsen', 'karen_horlyk', 'sisters_lis_jytte'],
       artifactFile: 'story/archive/kolding-maelkemand-1968.jpg'
     },
@@ -3296,20 +3434,28 @@ window.ARCHIVE_DATA = (() => {
       branch: 'root',
       grade: 'A',
       title: 'Butikkerne på hjørnet af Sct. Jørgens Gade',
-      body: 'På et fotografi fra 1970’erne i Kolding Stadsarkiv ser vi ned ad Sct. Jørgens Gade mod Kolding By- og Amtssygehus. Til venstre på hjørnet af Vesterbrogade hænger Poul og Karens lodrette KIOSK-skilt. På den anden side af krydset lå bageren og isbutikken, og skråt overfor lå købmanden.',
+      body: 'På et fotografi fra 1970’erne i Kolding Stadsarkiv ser vi ned ad Sct. Jørgens Gade mod Kolding By- og Amtssygehus. Til venstre på hjørnet af Vesterbrogade hænger [[poul_larsen|Poul]] og [[karen_horlyk|Karens]] lodrette KIOSK-skilt. På den anden side af krydset lå bageren og isbutikken, og skråt overfor lå købmanden.',
       peopleIds: ['poul_larsen', 'karen_horlyk', 'sisters_lis_jytte'],
       artifactFile: 'story/sct-joergens-gade-1970s.jpg'
     },
     {
       id: 'story_2018',
       year: 2018,
-      yearDisplay: '1988–2020',
+      yearDisplay: '1988-2020',
       branch: 'root',
       grade: 'A',
       title: 'Næsten hundrede år',
-      body: 'Poul døde i december 1988, 71 år gammel. Karen levede næsten 30 år længere. Hun døde den 13. juli 2018, 99 år gammel. I familien spøgte man med, at hun lige akkurat slap for at give Koldings borgmester hånden på sin 100-års fødselsdag.',
+      paragraphs: [
+        '[[poul_larsen|Poul]] døde den 21. december 1988 efter perioder med sygdom. Han blev 71 år. [[karen_horlyk|Karen]] levede næsten tredive år mere. Hun overlevede de fleste af sine veninder, naboer og kunder og alle sine søskende undtagen [[bent_horlyk|Bent]], drengen fra trappen. Den 13. juli 2018 døde hun, 99 år gammel og mæt af dage. Familien havde hende mistænkt for selv at have valgt tidspunktet.',
+        '[[sisters_lis_jytte|Lis]] blev tandtekniker, gift med Erik Petersen og mor til Lena; hun døde den 13. august 2020. [[sisters_lis_jytte|Jytte]] blev gift med Ole Mathiesen, og deres førstefødte er Jan. Sammen med Pia Hørlyk Brogaard satte Jytte, Ole, Lena og Jan sig ned og fortalte, hvad de huskede - det blev til bogen, som fortællingerne her bygger på.',
+        'Fra Langmose til Sct. Jørgens Gade er der knap tre hundrede år. De fleste undervejs var bønder, daglejere, tjenestefolk og håndværkere, og de efterlod sig ikke meget mere end nogle linjer i en kirkebog. Poul og Karen efterlod sig også en kiosk, et par skotskterriere og en historie om et kys.'
+      ],
+      quote: {
+        text: 'Hun ville så absolut ikke have hverken besøg eller håndtryk eller lykønskningskort af borgmesteren i Kolding.',
+        by: 'Familiens bog'
+      },
       peopleIds: ['poul_larsen', 'karen_horlyk', 'sisters_lis_jytte'],
-      artifactFile: 'story/table.jpg'
+      artifactFile: 'story/woman.jpg'
     }
   ];
 

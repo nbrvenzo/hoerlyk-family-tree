@@ -57,12 +57,12 @@
   const DEATH_HINDSE_1821 = scan('Dødsfald for Hindse Larsen, Kølstrup 1821, nr. 9', 449062, 80673666);
   const BAPTISM_LUCIA_1714 = scan('Dåb af Lucia Maria Schøler, Sønder Starup 1714 (s. 20)', 722232, 97350827);
   const GODMOTHER_DORET_1709 = scan('Doeret Nilses i Lunding nævnt som gudmor 6. oktober 1709, Sdr. Starup (blad 22v, s. 15)', 722232, 97350822);
-  const DEATH_NIELS_SORENSEN_1716 = scan('Niels Sørensens begravelse og Nicolaj Schølers dåb, Sdr. Starup 1716–17 (s. 24)', 722232, 97350831);
+  const DEATH_NIELS_SORENSEN_1716 = scan('Niels Sørensens begravelse og Nicolaj Schølers dåb, Sdr. Starup 1716-17 (s. 24)', 722232, 97350831);
   const WEDDING_DORET_KNUD_1717 = scan('Enken Doret Nielses gifter sig igen med Knud Pedersen, Sdr. Starup 1717 (s. 25)', 722232, 97350832);
   const DEATH_DORET_1758 = scan('Begravelse af enken Doret Knuds, 81 år, Sdr. Starup 1758 (s. 72)', 722232, 97350879);
   const BETROTHAL_NIS_1807 = scan('Nis Nissen og Lucia Maria Ravns trolovelse 18. april 1807, nr. 4, Hammelev (blad 5, s. 3)', 201602, 38207382);
   const WEDDING_NIS_1807 = scan('Nis Nissen og Lucia Maria Ravns vielse 15. august 1807, nr. 5, med forældrenes navne, Hammelev (blad 239, s. 70)', 201602, 38207449);
-  const DEATH_NIS_1816 = scan('Nis Nissens død 21. december 1816, nr. 11. Født 8. marts 1766. Forældrene er nævnt. Hammelev (blad 310–311, s. 157)', 201599, 38206341);
+  const DEATH_NIS_1816 = scan('Nis Nissens død 21. december 1816, nr. 11. Født 8. marts 1766. Forældrene er nævnt. Hammelev (blad 310-311, s. 157)', 201599, 38206341);
   const DEATH_CATHRINE_1816 = scan('Cathrine Marie Nielses’ død 27. juli 1816, nr. 7. Christian Pedersen og Dorthe Sophie Christensdatter er nævnt. Hammelev (blad 309, s. 156)', 201599, 38206340);
   const DEATH_CATHARINA_1829 = scan('Kathrine Hansen, også kaldt Catharina Clausdatter Hartvig, død 17. maj 1829, nr. 5. Claus Hartvig og Mette Hansdatter er nævnt. Taps (blad 118, s. 119)', 202660, 38419123);
   const DEATH_JOHANNE_1901 = scan('Johanne Jensens død 9. juni 1901. Veerst, Jens Iversen, Malene Andersdatter og Jens Pedersen Stagelund er nævnt. Egtved (blad 176, s. 177)', 161213, 27084547);
@@ -94,8 +94,8 @@
     census('Folketællingen 1850, Ladby', 'B1193, linje 407'),
     census('Folketællingen 1860, Ladby', 'B1195, linje 548')
   ];
-  const LEJRSKOV_WEDDINGS = web('Vielser i Lejrskov og Jordrup 1726–1814', 'http://horsboel.dk/kirkebog/Lejrskov_og_Jordrup_vie_1726_1814.pdf', 'Afskrift');
-  const LEJRSKOV_CONFIRMATIONS = web('Konfirmationer i Lejrskov og Jordrup 1741–1814', 'http://horsboel.dk/kirkebog/Lejrskov_og_Jordrup_kon_1741_1814.pdf', 'Afskrift');
+  const LEJRSKOV_WEDDINGS = web('Vielser i Lejrskov og Jordrup 1726-1814', 'http://horsboel.dk/kirkebog/Lejrskov_og_Jordrup_vie_1726_1814.pdf', 'Afskrift');
+  const LEJRSKOV_CONFIRMATIONS = web('Konfirmationer i Lejrskov og Jordrup 1741-1814', 'http://horsboel.dk/kirkebog/Lejrskov_og_Jordrup_kon_1741_1814.pdf', 'Afskrift');
   const DALBY_FORUM = web('Skjønnemann fra Dalby', 'https://forum.slaegt.dk/index.php/topic,11678.0.html', 'Slægtsforskere citerer kirkebøgerne');
 
   // ---------------------------------------------------------------------------
@@ -115,18 +115,18 @@
       grade: 'A', role: 'Christian Nielsens bror på gård nr. 6 i Hammelev',
       fatherId: 'niels_hansen_hammelev', motherId: 'cathrine_marie_christensdatter',
       notes: 'Da Cathrine Marie døde i 1816, nævnte præsten først sønnen Christian og hans børn, der blev kaldt Hørlyk. Derefter nævnte han sønnen Hans Nielsen. Han står også som en af Niels Hansens sønner i den trykte afskrift af faderens dødsindførsel fra 1805. Vi kender ikke hans fødselsår.',
-      source: 'Hammelev 1816, døde nr. 7, blad 309–310 · Gamle slægter i Hammelev, PDF-side 194–195',
+      source: 'Hammelev 1816, døde nr. 7, blad 309-310 · Gamle slægter i Hammelev, PDF-side 194-195',
       scans: [{ file: 'scans/hammelev_1816D_cathrine.jpg', label: 'Hammelev 1816, nr. 7. Hans Nielsen nævnes nederst til højre som søn nr. 2.' }],
-      links: [DEATH_CATHRINE_1816, BOOK_HAMMELEV('194–195')]
+      links: [DEATH_CATHRINE_1816, BOOK_HAMMELEV('194-195')]
     },
     // Hørlyk line, two earlier generations above Niels Hansen (Gen 8 & 9)
-    { id: 'hans_thamesen', name: 'Hans Thamesen', shortName: 'Hans Thamesen', sex: 'M', gen: 8, ancestor: true, branch: 'horlyk', birthYear: 1693, birthDisplay: 'ca. 1693', deathYear: 1764, deathDisplay: '1764', placeId: 'hammelev', grade: 'C', role: 'Ladegaard, Hammelev', fatherId: 'thomas_nielsen_horlyk', motherId: 'sara_styding', notes: `Boede i Ladegaard og var far til sandemand Niels Hansen. Navnet skrives også Hans Thomasen og Hans Thomsen. ${FROM_BOOKS}`, source: 'Gamle slægter i Ladegaard, PDF-side 94', links: [BOOK_LADEGAARD('93–94')] },
-    { id: 'ingeborg_jorgensdatter', name: 'Ingeborg Jørgensdatter', shortName: 'Ingeborg Jørgensd.', sex: 'F', gen: 8, ancestor: true, branch: 'horlyk', birthYear: 1700, birthYearEstimated: true, birthDisplay: '', placeId: 'hammelev', grade: 'C', role: 'Ladegaard, Hammelev', fatherId: null, motherId: null, notes: `Gift med Hans Thamesen. Bogen kalder hende Ingeborg på PDF-side 94 og Bodil på den foregående side. I svigerdatterens dødsindførsel i 1816 står der Ingeborg Hanses. ${FROM_BOOKS}`, source: 'Gamle slægter i Ladegaard, PDF-side 93–94', links: [BOOK_LADEGAARD('93–94')] },
-    { id: 'thomas_nielsen_horlyk', name: 'Thomas Nielsen Hørlyk', shortName: 'Thomas N. Hørlyk', sex: 'M', gen: 9, ancestor: true, branch: 'horlyk', birthYear: 1660, birthYearEstimated: true, birthDisplay: '', placeId: 'styding', grade: 'C', role: 'Styding, Hammelev', fatherId: null, motherId: null, notes: `Den tidligste kendte bærer af navnet Hørlyk i denne gren af slægten. ${FROM_BOOKS}`, source: 'Gamle slægter i Ladegaard, PDF-side 94', links: [BOOK_LADEGAARD('93–94')] },
-    { id: 'sara_styding', name: 'Sara', shortName: 'Sara', sex: 'F', gen: 9, ancestor: true, branch: 'horlyk', birthYear: 1665, birthYearEstimated: true, birthDisplay: '', placeId: 'styding', grade: 'C', role: 'Styding, Hammelev', fatherId: null, motherId: null, notes: `Gift med Thomas Nielsen Hørlyk. Bogen gengiver hendes navn som Sara Thomases i omtalen af sønnens død. Vi kender ikke hendes fødenavn. ${FROM_BOOKS}`, source: 'Gamle slægter i Ladegaard, PDF-side 94', links: [BOOK_LADEGAARD('93–94')] },
+    { id: 'hans_thamesen', name: 'Hans Thamesen', shortName: 'Hans Thamesen', sex: 'M', gen: 8, ancestor: true, branch: 'horlyk', birthYear: 1693, birthDisplay: 'ca. 1693', deathYear: 1764, deathDisplay: '1764', placeId: 'hammelev', grade: 'C', role: 'Ladegaard, Hammelev', fatherId: 'thomas_nielsen_horlyk', motherId: 'sara_styding', notes: `Boede i Ladegaard og var far til sandemand Niels Hansen. Navnet skrives også Hans Thomasen og Hans Thomsen. ${FROM_BOOKS}`, source: 'Gamle slægter i Ladegaard, PDF-side 94', links: [BOOK_LADEGAARD('93-94')] },
+    { id: 'ingeborg_jorgensdatter', name: 'Ingeborg Jørgensdatter', shortName: 'Ingeborg Jørgensd.', sex: 'F', gen: 8, ancestor: true, branch: 'horlyk', birthYear: 1700, birthYearEstimated: true, birthDisplay: '', placeId: 'hammelev', grade: 'C', role: 'Ladegaard, Hammelev', fatherId: null, motherId: null, notes: `Gift med Hans Thamesen. Bogen kalder hende Ingeborg på PDF-side 94 og Bodil på den foregående side. I svigerdatterens dødsindførsel i 1816 står der Ingeborg Hanses. ${FROM_BOOKS}`, source: 'Gamle slægter i Ladegaard, PDF-side 93-94', links: [BOOK_LADEGAARD('93-94')] },
+    { id: 'thomas_nielsen_horlyk', name: 'Thomas Nielsen Hørlyk', shortName: 'Thomas N. Hørlyk', sex: 'M', gen: 9, ancestor: true, branch: 'horlyk', birthYear: 1660, birthYearEstimated: true, birthDisplay: '', placeId: 'styding', grade: 'C', role: 'Styding, Hammelev', fatherId: null, motherId: null, notes: `Den tidligste kendte bærer af navnet Hørlyk i denne gren af slægten. ${FROM_BOOKS}`, source: 'Gamle slægter i Ladegaard, PDF-side 94', links: [BOOK_LADEGAARD('93-94')] },
+    { id: 'sara_styding', name: 'Sara', shortName: 'Sara', sex: 'F', gen: 9, ancestor: true, branch: 'horlyk', birthYear: 1665, birthYearEstimated: true, birthDisplay: '', placeId: 'styding', grade: 'C', role: 'Styding, Hammelev', fatherId: null, motherId: null, notes: `Gift med Thomas Nielsen Hørlyk. Bogen gengiver hendes navn som Sara Thomases i omtalen af sønnens død. Vi kender ikke hendes fødenavn. ${FROM_BOOKS}`, source: 'Gamle slægter i Ladegaard, PDF-side 94', links: [BOOK_LADEGAARD('93-94')] },
 
     // Additional collateral siblings documented by Claude
-    { id: 'julius_horlyk_1892', name: 'Julius Hørlyk', shortName: 'Julius', sex: 'M', gen: 3, ancestor: false, branch: 'horlyk', birthYear: 1892, birthDisplay: '1892', placeId: 'hammelev', grade: 'C', role: 'Laurids Hørlyks bror', fatherId: 'laurits_horlyk_1853', motherId: 'maren_iversen_1854', notes: 'I Gamle slægter i Ladegaard nævnes han blandt Laurits Hørlyk og Maren Iversens børn. Kolding Vejviser nævner i 1920’erne en snedker ved navn Julius Hørlyck.', source: 'Gamle slægter i Ladegaard, PDF-side 271', links: [BOOK_LADEGAARD('270–271')] },
+    { id: 'julius_horlyk_1892', name: 'Julius Hørlyk', shortName: 'Julius', sex: 'M', gen: 3, ancestor: false, branch: 'horlyk', birthYear: 1892, birthDisplay: '1892', placeId: 'hammelev', grade: 'C', role: 'Laurids Hørlyks bror', fatherId: 'laurits_horlyk_1853', motherId: 'maren_iversen_1854', notes: 'I Gamle slægter i Ladegaard nævnes han blandt Laurits Hørlyk og Maren Iversens børn. Kolding Vejviser nævner i 1920’erne en snedker ved navn Julius Hørlyck.', source: 'Gamle slægter i Ladegaard, PDF-side 271', links: [BOOK_LADEGAARD('270-271')] },
     { id: 'christian_schjonnemann_1893', name: 'Christian Schjønnemann', shortName: 'Christian', sex: 'M', gen: 3, ancestor: false, branch: 'schjonnemann', birthYear: 1893, birthDisplay: '19. juli 1893', placeId: 'ostarup', grade: 'B', role: 'Anna Johannes bror', fatherId: 'andreas_peter_schonemann', motherId: 'maren_jensen_1864', notes: 'Boede i 1901 hos forældrene sammen med Anna Johanne. Han er sandsynligvis den købmand Kristian Schönnemann fra Vonsild, der var fadder til Poul Andreas Larsen i 1917.', source: 'Afskrift af folketællingen 1901', links: [CENSUS_1901, BIRTH_POUL_1917] },
     { id: 'mariane_jensen_1886', name: 'Mariane Jensen', shortName: 'Mariane', sex: 'F', gen: 3, ancestor: false, branch: 'jensen', birthYear: 1886, birthDisplay: '5. juni 1886', placeId: 'lemvig', grade: 'B', role: 'Jensine Maries storesøster', fatherId: 'christen_guldberg_jensen', motherId: 'marie_kirstine_pedersen', notes: 'Født i Lemvig. I 1901 boede hun hos forældrene i Vinding ved Vejle.', source: 'Afskrift af folketællingen 1901', links: [CENSUS_1901_VINDING] },
     { id: 'peder_schjonnemann_1864', name: 'Peder Schjønnemann', shortName: 'Peder', sex: 'M', gen: 4, ancestor: false, branch: 'schjonnemann', birthYear: 1864, birthDisplay: 'ca. 1864', placeId: 'ostarup', grade: 'B', role: 'Andreas Peters bror', fatherId: 'niels_christian_schonemann', motherId: 'karen_marie_nielsen_1834', notes: 'Var seks år og boede hjemme i Ågård i 1870.', source: 'Afskrift af folketællingen 1870', links: [CENSUS_1870_AAGAARD] },
@@ -142,13 +142,13 @@
     sisters_lis_jytte: {
       findings: [
         { text: 'Familien har identificeret Jytte og Lis på portrættet i kapitlet om Gesten. Billedet er udateret.' },
-        { text: 'Lis står i Kolding Vejviser 1959–60 og 1963–64. I gadefortegnelsen for 1963–64 står der »Tandtekniker Lis H Larsen« under Sct. Jørgensgade 33.' },
+        { text: 'Lis står i Kolding Vejviser 1959-60 og 1963-64. I gadefortegnelsen for 1963-64 står der »Tandtekniker Lis H Larsen« under Sct. Jørgensgade 33.' },
         { text: 'Ved Lis’ fødsel står der, at hendes forældre blev viet 14. december 1941 i Immanuelskirken i Kolding.' }
       ],
       links: [
         web('Dødsannonce for Lis, 2020', 'https://afdoede.dk/minde/200413/lis-hoerlyk-petersen'),
-        web('Kolding Vejviser, 1959–60', 'https://slaegtsbibliotek.dk/2023/938232.pdf'),
-        web('Kolding Vejviser, 1963–64', 'https://slaegtsbibliotek.dk/2024/941522.pdf')
+        web('Kolding Vejviser, 1959-60', 'https://slaegtsbibliotek.dk/2023/938232.pdf'),
+        web('Kolding Vejviser, 1963-64', 'https://slaegtsbibliotek.dk/2024/941522.pdf')
       ]
     },
     erik_petersen: {
@@ -157,7 +157,7 @@
     poul_larsen: {
       findings: [
         { text: 'Kolding Vejviser 1943 nævner barber Poul A. Larsen på Kærmindevej 21.' },
-        { text: 'Familiebogen angiver både 6. december 1955 og 1959 som åbningsdato for kiosken. Kolding Vejviser 1958–59 nævner Poul som kioskejer i nr. 33. Den præcise åbningsdato er stadig usikker.' }
+        { text: 'Familiebogen angiver både 6. december 1955 og 1959 som åbningsdato for kiosken. Kolding Vejviser 1958-59 nævner Poul som kioskejer i nr. 33. Den præcise åbningsdato er stadig usikker.' }
       ],
       links: [BIRTH_POUL_1917, CENSUS_1940_BORGERGADE, web('Kolding Vejviser, 1943', 'https://slaegtsbibliotek.dk/2023/938283.pdf')]
     },
@@ -209,7 +209,7 @@
     },
     augusta_horlyk: {
       findings: [{ text: 'I folketællingen 1921 for Ågade 3 står 16. januar, men årstallet er rettet og kan læses som 1888 eller 1889. Gamle slægter i Ladegaard angiver 1889.' }],
-      links: [BOOK_LADEGAARD('270–271')]
+      links: [BOOK_LADEGAARD('270-271')]
     },
     jensine_marie_jensen: {
       findings: [
@@ -232,7 +232,7 @@
     olof_gustaf_petersson: { links: [WEDDING_AASTRUP_1891, BIRTH_CARL_1891] },
     maja_kajsa_svensdotter: { links: [WEDDING_AASTRUP_1891, BIRTH_CARL_1891] },
     jens_nielsen_1866: { links: [BIRTH_POUL_1866, WEDDING_AASTRUP_1891] },
-    mette_cathrine_larsen: { findings: [{ text: 'Døbt 28. marts 1839. Hun boede hos forældrene i Ladby ved folketællingerne 1845–60.' }], links: [BIRTH_METTE_1839, BIRTH_POUL_1866, ...LADBY_LATER] },
+    mette_cathrine_larsen: { findings: [{ text: 'Døbt 28. marts 1839. Hun boede hos forældrene i Ladby ved folketællingerne 1845-60.' }], links: [BIRTH_METTE_1839, BIRTH_POUL_1866, ...LADBY_LATER] },
     lars_povelsen_1807: {
       findings: [
         { text: 'Drengen fra Hunslev, født 4. januar 1807, var en anden Lars Povelsen. Lars fra Ladby døde 21. april 1895, 86 år gammel. Kirkebogen for Kølstrup (Link-Lives 11-2903981) angiver 20. november 1808 som fødselsdato. Det er den Lars, der havde Povel Hansen og Maria Larsdatter som forældre.' },
@@ -247,7 +247,7 @@
         scan('Tredje vielse, Kølstrup, december 1836', 449070, 80673869),
         scan('Kølstrup begravelser fra 1809', 539219, 84788194),
         DEATH_POVEL_HANSEN_1814,
-        web('Kølstrup fødsler, 1814–1823', 'https://www.virgo-fyn.dk/index.php/kirkeboger-odense-amt/bjerge-herred/336-kolstrup-1814-1823-fodte', 'Afskrift'),
+        web('Kølstrup fødsler, 1814-1823', 'https://www.virgo-fyn.dk/index.php/kirkeboger-odense-amt/bjerge-herred/336-kolstrup-1814-1823-fodte', 'Afskrift'),
         ...LADBY_LATER
       ]
     },
@@ -275,7 +275,7 @@
       links: [BIRTH_JENS_1826, BIRTH_MAREN_1864, DEATH_JOHANNE_1901]
     },
     johanne_jensdatter_1829: {
-      findings: [{ text: 'Fødslen i Veerst i 1829 (nr. 1), folketællingerne 1860 og 1870 og dødsindførslen i Egtved 9. juni 1901 stemmer overens. I den sidste står »Født i Veerst, Datter af Gaardmand Jens Iversen og Hustru Malene Andersdatter. Enke efter Jens Pedersen Stagelund af Egtved Skov.« (blad 176, opslag 177, 11-3317754–757).' }],
+      findings: [{ text: 'Fødslen i Veerst i 1829 (nr. 1), folketællingerne 1860 og 1870 og dødsindførslen i Egtved 9. juni 1901 stemmer overens. I den sidste står »Født i Veerst, Datter af Gaardmand Jens Iversen og Hustru Malene Andersdatter. Enke efter Jens Pedersen Stagelund af Egtved Skov.« (blad 176, opslag 177, 11-3317754-757).' }],
       links: [BIRTH_JOHANNE_1829, BIRTH_MAREN_1864, DEATH_JOHANNE_1901]
     },
     niels_christian_schonemann: { findings: [{ text: 'Daglejer i Ågård i 1870.' }], links: [CENSUS_1870_AAGAARD, ...JORDRUP_LATER] },
@@ -295,7 +295,7 @@
     mette_hansdatter_hartwig: { findings: [{ text: 'Ved vielsen i 1802 nævnes forældrene, sognefoged Hans Hansen og Catharina Clausdatter fra Tved.' }], links: [WEDDING_DALBY_1802, BIRTH_PEDER_1811] },
     hans_hansen_1755: { links: [WEDDING_DALBY_1802] },
     catharina_hartvig_1759: {
-      findings: [{ text: 'Ved dåben 4. juni 1759 i Hejls står »Claus Hansen og Mette Clauses« (hejls_1739_p23.jpg). På den modstående side nævnes »Claus Hartvigs ældste Søn Jochum« ved begravelsen 4. marts 1759. Catharinas dødsindførsel 17. maj 1829 i Taps (nr. 5, blad 118, opslag 119, 11-6558065–068) knytter faderen Claus Hansen Hartvig til moderen Mette Hansdatter, ægtemanden Hans Hansen og datteren Mette Hansdatter, gift med Lauritz Jensen Schønemann i Tved.' }],
+      findings: [{ text: 'Ved dåben 4. juni 1759 i Hejls står »Claus Hansen og Mette Clauses« (hejls_1739_p23.jpg). På den modstående side nævnes »Claus Hartvigs ældste Søn Jochum« ved begravelsen 4. marts 1759. Catharinas dødsindførsel 17. maj 1829 i Taps (nr. 5, blad 118, opslag 119, 11-6558065-068) knytter faderen Claus Hansen Hartvig til moderen Mette Hansdatter, ægtemanden Hans Hansen og datteren Mette Hansdatter, gift med Lauritz Jensen Schønemann i Tved.' }],
       links: [WEDDING_DALBY_1802, DEATH_CATHARINA_1829]
     },
     claus_hartvig: { links: [DEATH_CATHARINA_1829] },
@@ -308,33 +308,33 @@
     karen_hansdatter_almind: { findings: [{ text: 'Ifølge andre slægtsforskere blev hun gift med Lauritz Jespersen 14. januar 1745 i Vonsild.' }], links: [DALBY_FORUM] },
 
     // Hørlyk (Sønderjylland & Slægten Ytzen)
-    laurits_horlyk_1853: { findings: [{ text: 'Gårdmand på Hørlyksminde i Over Jernhyt. I Kolding Vejviser 1922–24 står Maren som hans enke. Dødsannoncen for Lauritz Hørlyk i Kolding Socialdemokrat 29. december 1917 nævner en hustru ved navn Maren og en alder på 64 år. Begge dele passer, men annoncen angiver ingen adresse.' }], links: [BIRTH_LAURIDS_1880, BOOK_LADEGAARD('270–271')] },
-    maren_iversen_1854: { findings: [{ text: 'I vejviserne 1922–24 står hun som enke på Stejlbjergvej 11 i Kolding.' }], links: [BIRTH_LAURIDS_1880, BOOK_LADEGAARD('198, 270–271')] },
-    laurids_hansen_horlyk: { findings: [{ text: 'Gift med Trine Kirstine Nissen 21. oktober 1837.' }], links: [BOOK_HAMMELEV('194–195')] },
-    trine_kirstine_nissen: { links: [BOOK_HAMMELEV('176–178, 194–195')] },
-    lorents_iversen: { links: [BOOK_LADEGAARD('198, 270–271')] },
-    maren_andreasdatter_falk: { links: [BOOK_LADEGAARD('198, 270–271')] },
+    laurits_horlyk_1853: { findings: [{ text: 'Gårdmand på Hørlyksminde i Over Jernhyt. I Kolding Vejviser 1922-24 står Maren som hans enke. Dødsannoncen for Lauritz Hørlyk i Kolding Socialdemokrat 29. december 1917 nævner en hustru ved navn Maren og en alder på 64 år. Begge dele passer, men annoncen angiver ingen adresse.' }], links: [BIRTH_LAURIDS_1880, BOOK_LADEGAARD('270-271')] },
+    maren_iversen_1854: { findings: [{ text: 'I vejviserne 1922-24 står hun som enke på Stejlbjergvej 11 i Kolding.' }], links: [BIRTH_LAURIDS_1880, BOOK_LADEGAARD('198, 270-271')] },
+    laurids_hansen_horlyk: { findings: [{ text: 'Gift med Trine Kirstine Nissen 21. oktober 1837.' }], links: [BOOK_HAMMELEV('194-195')] },
+    trine_kirstine_nissen: { links: [BOOK_HAMMELEV('176-178, 194-195')] },
+    lorents_iversen: { links: [BOOK_LADEGAARD('198, 270-271')] },
+    maren_andreasdatter_falk: { links: [BOOK_LADEGAARD('198, 270-271')] },
     paul_iversen_1766: { links: [BOOK_LADEGAARD('198, 206')] },
     iver_iversen_1724: { links: [BOOK_LADEGAARD('206')] },
     anne_margrethe_paulsdatter: { links: [BOOK_LADEGAARD('206')] },
     maren_christensdatter_gram: { links: [BOOK_LADEGAARD('198')] },
-    andreas_jordansen_falk: { links: [BOOK_LADEGAARD('198, 270–271')] },
-    karen_pedersdatter_klausen: { links: [BOOK_LADEGAARD('198, 270–271')] },
-    jordan_andersen_1751: { links: [BOOK_LADEGAARD('198, 270–271')] },
-    maren_jeppesdatter_1744: { links: [BOOK_LADEGAARD('198, 270–271')] },
-    christen_nielsen_1759: { findings: [{ text: 'Gift med Kirsten Laudsdatter Fallesen 7. august 1792.' }], links: [BOOK_HAMMELEV('194–195')] },
-    kirsten_laudsdatter: { findings: [{ text: 'Hun blev 81 år og døde i 1844.' }], links: [BOOK_HAMMELEV('194–195')] },
+    andreas_jordansen_falk: { links: [BOOK_LADEGAARD('198, 270-271')] },
+    karen_pedersdatter_klausen: { links: [BOOK_LADEGAARD('198, 270-271')] },
+    jordan_andersen_1751: { links: [BOOK_LADEGAARD('198, 270-271')] },
+    maren_jeppesdatter_1744: { links: [BOOK_LADEGAARD('198, 270-271')] },
+    christen_nielsen_1759: { findings: [{ text: 'Gift med Kirsten Laudsdatter Fallesen 7. august 1792.' }], links: [BOOK_HAMMELEV('194-195')] },
+    kirsten_laudsdatter: { findings: [{ text: 'Hun blev 81 år og døde i 1844.' }], links: [BOOK_HAMMELEV('194-195')] },
     nis_nissen_brorsbol: {
-      findings: [{ text: 'Kirkebogen i Hammelev bekræfter datoerne 8. marts 1766 og 21. december 1816 og nævner forældrene Nis Jørgensen og Trine Kirstine Pedersdatter fra Brorsbøl. Se trolovelsen 18. april 1807 (nr. 4, blad 5, opslag 3), vielsen 15. august 1807 (nr. 5, blad 239, opslag 70) og dødsfaldet (nr. 11, blad 310–311, opslag 157).' }],
-      links: [WEDDING_NIS_1807, BETROTHAL_NIS_1807, DEATH_NIS_1816, BOOK_HAMMELEV('176–178')]
+      findings: [{ text: 'Kirkebogen i Hammelev bekræfter datoerne 8. marts 1766 og 21. december 1816 og nævner forældrene Nis Jørgensen og Trine Kirstine Pedersdatter fra Brorsbøl. Se trolovelsen 18. april 1807 (nr. 4, blad 5, opslag 3), vielsen 15. august 1807 (nr. 5, blad 239, opslag 70) og dødsfaldet (nr. 11, blad 310-311, opslag 157).' }],
+      links: [WEDDING_NIS_1807, BETROTHAL_NIS_1807, DEATH_NIS_1816, BOOK_HAMMELEV('176-178')]
     },
-    lucia_maria_ravn: { links: [WEDDING_NIS_1807, DEATH_NIS_1816, BOOK_HAMMELEV('176–178')] },
+    lucia_maria_ravn: { links: [WEDDING_NIS_1807, DEATH_NIS_1816, BOOK_HAMMELEV('176-178')] },
     nis_jorgensen_brorsbol: { links: [WEDDING_NIS_1807, DEATH_NIS_1816] },
     trine_kirstine_pedersdatter: { links: [WEDDING_NIS_1807, DEATH_NIS_1816] },
-    niels_sorensen_ravn: { links: [BOOK_HAMMELEV('176–178')] },
+    niels_sorensen_ravn: { links: [BOOK_HAMMELEV('176-178')] },
     soren_nielsen_ravn: {
       findings: [{ text: 'Den Doret Nilses, der blev begravet 15. april 1708, var en navnesøster. I Sønder Starup står Doeret Nilses gudmor 6. oktober 1709 (opslag 15). Niels Sørensen giftede sig ikke igen og blev begravet 19. februar 1716 (opslag 24). Enken Doret Nielses blev gift med Knud Pedersen 29. juni 1717 (opslag 25) og begravet som Doret Knuds 18. april 1758, 81 år gammel (opslag 72).' }],
-      links: [BOOK_HAMMELEV('176–178'), GODMOTHER_DORET_1709, DEATH_NIELS_SORENSEN_1716, WEDDING_DORET_KNUD_1717, DEATH_DORET_1758]
+      links: [BOOK_HAMMELEV('176-178'), GODMOTHER_DORET_1709, DEATH_NIELS_SORENSEN_1716, WEDDING_DORET_KNUD_1717, DEATH_DORET_1758]
     },
     niels_sorensen_lunding: {
       findings: [{ text: 'Datteren Anne blev begravet 25. marts 1708. Et barn var dødfødt 25. september 1712. Datteren Bert blev døbt 29. september 1713 og sønnen Søren 23. juni 1715. Niels Sørensen blev begravet 19. februar 1716 (bsid=722232, opslag 24).' }],
@@ -356,14 +356,14 @@
     lauritz_hansen_fallsen: { findings: [{ text: 'Ved dåben i 1720 nævnes moderen ikke. Ved faderens begravelse i 1771 nævnes sønnen Lauritz på gården i Råd.' }] },
     niels_hansen_hammelev: {
       set: { fatherId: 'hans_thamesen', motherId: 'ingeborg_jorgensdatter', edgeGrade: 'C' },
-      findings: [{ text: 'Gift med Cathrine Marie Christensdatter 6. oktober 1758. Ved hendes død 27. juli 1816 (nr. 7, blad 309–310) står der »Niels Hansen, Hans Thomsens og Ingeborg Hanses Søn af Ladegaard«. Her nævnes sønnerne Christian og Hans Nielsen. Ordene »alle kaldet Hørlyk« gælder Christians børn.' }],
-      links: [DEATH_CATHRINE_1816, BOOK_HAMMELEV('194–195'), BOOK_LADEGAARD('93–94')]
+      findings: [{ text: 'Gift med Cathrine Marie Christensdatter 6. oktober 1758. Ved hendes død 27. juli 1816 (nr. 7, blad 309-310) står der »Niels Hansen, Hans Thomsens og Ingeborg Hanses Søn af Ladegaard«. Her nævnes sønnerne Christian og Hans Nielsen. Ordene »alle kaldet Hørlyk« gælder Christians børn.' }],
+      links: [DEATH_CATHRINE_1816, BOOK_HAMMELEV('194-195'), BOOK_LADEGAARD('93-94')]
     },
     cathrine_marie_christensdatter: {
-      findings: [{ text: 'Ved hendes død i Hammelev 27. juli 1816 står der, at hun blev født i foråret 1737 og blev 79 år. Forældrene var »Sandemanden Christian Pedersen og Dorthe Sophie Christens Dr.« (nr. 7, blad 309–310, opslag 156–157, 11-6589269–271).' }],
-      links: [DEATH_CATHRINE_1816, DEATH_NIS_1816, BOOK_HAMMELEV('194–195')]
+      findings: [{ text: 'Ved hendes død i Hammelev 27. juli 1816 står der, at hun blev født i foråret 1737 og blev 79 år. Forældrene var »Sandemanden Christian Pedersen og Dorthe Sophie Christens Dr.« (nr. 7, blad 309-310, opslag 156-157, 11-6589269-271).' }],
+      links: [DEATH_CATHRINE_1816, DEATH_NIS_1816, BOOK_HAMMELEV('194-195')]
     },
-    christian_petersen_hammelev: { links: [DEATH_CATHRINE_1816, BOOK_HAMMELEV('194–195')] },
+    christian_petersen_hammelev: { links: [DEATH_CATHRINE_1816, BOOK_HAMMELEV('194-195')] },
     dorthe_sophie_christensdatter: { links: [DEATH_CATHRINE_1816] },
 
     // Jensen (West Jutland & Burkal)
@@ -382,7 +382,7 @@
         BIRTH_JENSINE_1889,
         WEDDING_OESE_1914,
         census('Folketællingen 1870, Guldberg, Vandborg', 'D4236, linje 414'),
-        web('Gårde i Vandborg, 1787–1834', 'http://vandborghistorie.dk/wp-content/uploads/2013/02/EjendomsOgFormueudviklingenVandborg1787_1834.pdf', 'Lokalhistorisk undersøgelse')
+        web('Gårde i Vandborg, 1787-1834', 'http://vandborghistorie.dk/wp-content/uploads/2013/02/EjendomsOgFormueudviklingenVandborg1787_1834.pdf', 'Lokalhistorisk undersøgelse')
       ]
     },
     marie_kirstine_pedersen: {
