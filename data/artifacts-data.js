@@ -1428,7 +1428,7 @@ window.ARCHIVE_DATA = (() => {
       id: 'photo_karen_lis_2012',
       src: 'story/karen-lis-2012.jpg',
       thumb: 'story/karen-lis-2012.jpg',
-      title: 'Karen Marie Hørlyk og Lis i 2012',
+      title: 'Karen Marie Hørlyk med døtrene Jytte og Lis i 2012',
       dateDisplay: '2012',
       year: 2012,
       kind: 'photo',
@@ -1438,7 +1438,7 @@ window.ARCHIVE_DATA = (() => {
       grade: 'A',
       peopleIds: ['karen_horlyk', 'sisters_lis_jytte'],
       citation: 'Familiefoto fra 2012',
-      summary: 'Familiefoto fra 2012 med Karen Marie Hørlyk i midten (93 år) i samtale omkring bordet sammen med datteren Lis og familien.'
+      summary: 'Familiefoto fra 2012 med Karen Marie Hørlyk i midten (93 år) i samtale omkring bordet med døtrene Jytte i forgrunden og Lis til højre for Karen.'
     },
 
     // =========================================================================
@@ -3471,7 +3471,7 @@ window.ARCHIVE_DATA = (() => {
         by: 'Familiens bog'
       },
       photos: [
-        { src: 'story/karen-lis-2012.jpg', caption: 'Karen Marie Hørlyk (93 år) og datteren Lis samlet med familien i 2012.' }
+        { src: 'story/karen-lis-2012.jpg', caption: 'Karen Marie Hørlyk (93 år) i midten med døtrene Jytte i forgrunden og Lis til højre for Karen i 2012.' }
       ],
       peopleIds: ['poul_larsen', 'karen_horlyk', 'sisters_lis_jytte'],
       artifactFile: 'story/woman.jpg'
