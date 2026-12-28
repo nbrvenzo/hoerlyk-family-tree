@@ -70,6 +70,7 @@ window.ARTIFACTS_VIEW = (() => {
     photo_sct_joergens_gade_1970s: 'lg',
     photo_barber: 'lg',
     photo_woman: 'lg',
+    photo_karen_lis_2012: 'lg',
     photo_sisters: 'lg',
     archive_halk_langmose: 'lg',
     archive_kolding_aagade_1914: 'lg',
