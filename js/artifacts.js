@@ -63,6 +63,65 @@ window.ARTIFACTS_VIEW = (() => {
     return list;
   }
 
+  // Curated gallery importance tiers for varied mosaic sizing with minimal gaps
+  const TILE_SIZE_MAP = {
+    // Large 2x2 centerpiece artifacts
+    photo_kiosk: 'lg',
+    photo_sct_joergens_gade_1970s: 'lg',
+    photo_barber: 'lg',
+    photo_woman: 'lg',
+    photo_sisters: 'lg',
+    archive_halk_langmose: 'lg',
+    archive_kolding_aagade_1914: 'lg',
+    archive_gesten_soes_aerial_1960: 'lg',
+    archive_vandborg_guldbjerg: 'lg',
+    archive_kolding_fotex_1977: 'lg',
+
+    // Wide 2x1 panoramic photos, key censuses, and cropped church-book lines
+    halk_1660_p7: 'wide',
+    dalby_1762F_p45: 'wide',
+    vandborg_1856_christen: 'wide',
+    aastrup_1871V_p151: 'wide',
+    sn_1914F_p132: 'wide',
+    sn_1914F_girls_p187: 'wide',
+    ft1921_aagade3: 'wide',
+    ft1940_borgergade_p78: 'wide',
+    ft1940_aagade_p6: 'wide',
+    photo_gathering: 'wide',
+    photo_table: 'wide',
+    photo_portrait: 'wide',
+    archive_kolding_maelkemand_1968: 'wide',
+    archive_gesten_soes_1952: 'wide',
+    archive_kolding_barbersalon_1935: 'wide',
+    archive_kolding_aagade_3: 'wide',
+    archive_halk_kirke_interior: 'wide',
+    archive_horlyk_domaenegaard_1899: 'wide',
+    archive_kolding_borgergade_1940: 'wide',
+    archive_jernhyt_1900: 'wide',
+
+    // Tall 1x2 portraits and vertical key folios
+    archive_erna_horlyk_1944: 'tall',
+    archive_elna_horlyk_1943: 'tall',
+    archive_horlyck_1941_man: 'tall',
+    archive_horlyck_1941_fru: 'tall',
+    archive_anna_horlyk_1943: 'tall',
+    archive_gesten_otto_soes_1965: 'tall',
+    archive_kolding_langelinie_1937: 'tall',
+    archive_bramdrup_kirke_1914: 'tall',
+    archive_hammelev_kirke: 'tall',
+    archive_kolstrup_kirke: 'tall',
+    archive_egtved_kirke: 'tall',
+    hammelev_1816D_cathrine: 'tall',
+    hammelev_1816D_nis: 'tall',
+    taps_1829D_catharina: 'tall',
+    kk_1940F_girls_p43: 'tall'
+  };
+
+  function tileSizeClass(a) {
+    const tier = TILE_SIZE_MAP[a.id];
+    return tier ? ` is-${tier}` : '';
+  }
+
   function branchColor(branchId) {
     return (app.data.branches[branchId] || app.data.branches.root).color;
   }
@@ -80,6 +139,7 @@ window.ARTIFACTS_VIEW = (() => {
     const branches = ['larsen', 'schjonnemann', 'horlyk', 'jensen'];
 
     const colMin = Math.round(168 * (galleryScale / 100));
+    const rowHeight = Math.round(204 * (galleryScale / 100));
 
     root.innerHTML = `
       <div class="archive-shell">
@@ -112,9 +172,9 @@ window.ARTIFACTS_VIEW = (() => {
         ${items.length === 0 ? `
           <div class="archive-empty">Ingen kilder passer til de valgte filtre.</div>
         ` : mode === 'gallery' ? `
-          <div class="artifact-gallery" style="--tile-min:${colMin}px">
+          <div class="artifact-gallery" style="--tile-min:${colMin}px;--tile-row:${rowHeight}px">
             ${items.map(a => `
-              <button type="button" class="artifact-tile" data-artifact-id="${escapeHtml(a.id)}" aria-label="${escapeHtml(a.title)}, ${escapeHtml(a.dateDisplay)}, ${escapeHtml(a.parish)}">
+              <button type="button" class="artifact-tile${tileSizeClass(a)}" data-artifact-id="${escapeHtml(a.id)}" aria-label="${escapeHtml(a.title)}, ${escapeHtml(a.dateDisplay)}, ${escapeHtml(a.parish)}">
                 <span class="artifact-paper">
                   <img src="${escapeHtml(a.thumb)}" alt="${escapeHtml(a.title)}" loading="lazy" />
                 </span>

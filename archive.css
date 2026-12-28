@@ -143,8 +143,10 @@ body.is-archive-paper .topbar {
 .artifact-gallery {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(var(--tile-min, 168px), 1fr));
-  gap: 38px 28px;
-  align-items: end;
+  grid-auto-rows: var(--tile-row, 204px);
+  grid-auto-flow: dense;
+  gap: 18px 16px;
+  align-items: stretch;
 }
 
 .artifact-tile {
@@ -155,17 +157,31 @@ body.is-archive-paper .topbar {
   cursor: pointer;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 10px;
+  gap: 8px;
+  height: 100%;
+  min-height: 0;
   color: inherit;
+}
+
+.artifact-tile.is-lg {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.artifact-tile.is-wide {
+  grid-column: span 2;
+}
+
+.artifact-tile.is-tall {
+  grid-row: span 2;
 }
 
 .artifact-paper {
   position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  max-width: 100%;
+  display: block;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
   background: #ffffff;
   border-radius: 2px;
   border: 1px solid transparent;
@@ -179,19 +195,24 @@ body.is-archive-paper .topbar {
 .artifact-paper img {
   display: block;
   width: 100%;
-  height: auto;
-  max-height: 210px;
+  height: 100%;
   object-fit: cover;
+  object-position: center 25%;
   outline: 1px solid oklch(0 0 0 / 0.1);
   outline-offset: -1px;
 }
 
+.artifact-tile.is-wide .artifact-paper img {
+  object-position: center center;
+}
+
 .artifact-tile-caption {
+  flex: 0 0 auto;
   width: 100%;
   display: flex;
   flex-direction: column;
   gap: 2px;
-  opacity: 0.86;
+  opacity: 0.88;
   transition: opacity 160ms var(--ease-out);
 }
 
@@ -204,12 +225,19 @@ body.is-archive-paper .topbar {
 .artifact-tile-title {
   font-size: 0.8125rem;
   font-weight: 500;
-  line-height: 1.35;
+  line-height: 1.32;
   color: var(--ink-primary);
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   overflow: hidden;
+}
+
+.artifact-tile.is-lg .artifact-tile-title {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.25;
 }
 
 @media (hover: hover) {
@@ -1495,5 +1523,24 @@ body.is-archive-paper .topbar {
   .archive-search-input {
     width: 100%;
     font-size: 16px;
+  }
+
+  .artifact-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 176px;
+    gap: 14px 12px;
+  }
+
+  .artifact-tile.is-lg {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  .artifact-tile.is-wide {
+    grid-column: span 2;
+  }
+
+  .artifact-tile.is-tall {
+    grid-row: span 2;
   }
 }
