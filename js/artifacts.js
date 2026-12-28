@@ -307,7 +307,8 @@ window.ARTIFACTS_VIEW = (() => {
       if (y > maxY) maxY = y;
     };
 
-    const wedgeParts = [];
+    const baseWedgeParts = [];
+    const hitWedgeParts = [];
     const labelParts = [];
 
     for (const s of isolatedSlots) {
@@ -331,32 +332,29 @@ window.ARTIFACTS_VIEW = (() => {
       const isPath = !isHit && !isSoft && pathNodes.has(p.id);
       const col = branchColor(s.branch);
 
-      let fill = 'rgba(255,255,255,0.09)';
-      let fillOpacity = '1';
+      let fill = col;
+      let fillOpacity = '0.16';
       let stroke = '#1c1d20';
       let strokeW = '1';
       let cls = 'mini-fan-wedge';
 
       if (isHit) {
-        fill = col;
+        fillOpacity = '1';
         stroke = '#ffffff';
-        strokeW = '1.6';
+        strokeW = '1.5';
         cls += ' is-hit';
       } else if (isSoft) {
-        fill = col;
         fillOpacity = '0.75';
-        stroke = 'rgba(255,255,255,0.8)';
-        strokeW = '1.2';
+        stroke = 'rgba(255,255,255,0.85)';
+        strokeW = '1.25';
         cls += ' is-hit';
       } else if (isPath) {
-        fill = col;
         fillOpacity = '0.38';
-      } else {
-        fill = col;
-        fillOpacity = '0.16';
       }
 
-      wedgeParts.push(`<path class="${cls}" d="${d}" fill="${fill}" fill-opacity="${fillOpacity}" stroke="${stroke}" stroke-width="${strokeW}" data-insp-person="${escapeHtml(p.id)}" role="button" tabindex="0" aria-label="${escapeHtml(p.name)} (${p.gen}. generation)"><title>${escapeHtml(p.name)} (${p.gen}. generation)</title></path>`);
+      const pathMarkup = `<path class="${cls}" d="${d}" fill="${fill}" fill-opacity="${fillOpacity}" stroke="${stroke}" stroke-width="${strokeW}" stroke-linejoin="round" vector-effect="non-scaling-stroke" data-insp-person="${escapeHtml(p.id)}" role="button" tabindex="0" aria-label="${escapeHtml(p.name)} (${p.gen}. generation)"><title>${escapeHtml(p.name)} (${p.gen}. generation)</title></path>`;
+      if (isHit || isSoft) hitWedgeParts.push(pathMarkup);
+      else baseWedgeParts.push(pathMarkup);
 
       // Add a crisp short label on highlighted wedges when big enough to read cleanly
       if (isHit || isSoft) {
@@ -379,6 +377,7 @@ window.ARTIFACTS_VIEW = (() => {
     const hubD = `M${(cx - innerR).toFixed(1)},${cy.toFixed(1)} A${innerR},${innerR} 0 0 1 ${(cx + innerR).toFixed(1)},${cy.toFixed(1)} Z`;
     const hubFill = rootHit ? '#f6f5f0' : rootPath ? 'rgba(246,245,240,0.34)' : 'rgba(255,255,255,0.14)';
     const hubStroke = rootHit ? '#ffffff' : '#1c1d20';
+    const hubMarkup = `<path class="mini-fan-wedge${rootHit ? ' is-hit' : ''}" d="${hubD}" fill="${hubFill}" stroke="${hubStroke}" stroke-width="${rootHit ? '1.5' : '1'}" stroke-linejoin="round" vector-effect="non-scaling-stroke" data-insp-person="${escapeHtml(rootPerson.id)}" role="button" tabindex="0" aria-label="${escapeHtml(rootPerson.name)}"><title>${escapeHtml(rootPerson.name)}</title></path>`;
 
     const pad = 12;
     const vbX = (minX - pad).toFixed(1);
@@ -399,8 +398,10 @@ window.ARTIFACTS_VIEW = (() => {
         </div>
         <div class="inspector-minifan-card">
           <svg class="inspector-minifan-svg" viewBox="${vbX} ${vbY} ${vbW} ${vbH}" role="img" aria-label="Udsnit af viften for ${escapeHtml(branchLabel)}">
-            ${wedgeParts.join('')}
-            <path class="mini-fan-wedge${rootHit ? ' is-hit' : ''}" d="${hubD}" fill="${hubFill}" stroke="${hubStroke}" stroke-width="${rootHit ? '1.6' : '1'}" data-insp-person="${escapeHtml(rootPerson.id)}" role="button" tabindex="0" aria-label="${escapeHtml(rootPerson.name)}"><title>${escapeHtml(rootPerson.name)}</title></path>
+            ${baseWedgeParts.join('')}
+            ${rootHit ? '' : hubMarkup}
+            ${hitWedgeParts.join('')}
+            ${rootHit ? hubMarkup : ''}
             ${labelParts.join('')}
           </svg>
         </div>
