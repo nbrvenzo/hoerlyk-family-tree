@@ -50,10 +50,13 @@ window.ARTIFACTS_VIEW = (() => {
     });
     if (mode === 'index') {
       list.sort((a, b) => {
-        if (sortCol === 'year') return (a.year - b.year) * sortDir || a.title.localeCompare(b.title);
-        if (sortCol === 'parish') return a.parish.localeCompare(b.parish) * sortDir || (a.year - b.year);
-        if (sortCol === 'kind') return a.kindLabel.localeCompare(b.kindLabel) * sortDir || (a.year - b.year);
-        return a.title.localeCompare(b.title) * sortDir;
+        if (sortCol === 'year') {
+          if ((a.year == null) !== (b.year == null)) return a.year == null ? 1 : -1;
+          return (a.year - b.year) * sortDir || a.title.localeCompare(b.title, 'da-DK');
+        }
+        if (sortCol === 'parish') return a.parish.localeCompare(b.parish, 'da-DK') * sortDir || (a.year - b.year);
+        if (sortCol === 'kind') return a.kindLabel.localeCompare(b.kindLabel, 'da-DK') * sortDir || (a.year - b.year);
+        return a.title.localeCompare(b.title, 'da-DK') * sortDir;
       });
     }
     filteredList = list;
@@ -68,10 +71,10 @@ window.ARTIFACTS_VIEW = (() => {
     if (!root) return;
     const items = getFiltered();
     const kinds = [
-      { id: 'all', label: 'All' },
-      { id: 'parish', label: 'Parish registers' },
-      { id: 'census', label: 'Censuses' },
-      { id: 'photo', label: 'Photos' }
+      { id: 'all', label: 'Alle' },
+      { id: 'parish', label: 'Kirkebøger' },
+      { id: 'census', label: 'Folketællinger' },
+      { id: 'photo', label: 'Billeder' }
     ];
 
     const branches = ['larsen', 'schjonnemann', 'horlyk', 'jensen'];
@@ -81,13 +84,13 @@ window.ARTIFACTS_VIEW = (() => {
     root.innerHTML = `
       <div class="archive-shell">
         <div class="archive-toolbar">
-          <div class="archive-filter-row" role="group" aria-label="Filter artifacts by type">
+          <div class="archive-filter-row" role="group" aria-label="Filtrér efter kildetype">
             ${kinds.map(k => `
               <button type="button" class="archive-chip${kindFilter === k.id ? ' is-active' : ''}" data-kind="${k.id}" aria-pressed="${kindFilter === k.id}">${escapeHtml(k.label)}</button>
             `).join('')}
           </div>
           <div class="archive-toolbar-right">
-            <div class="archive-branch-row" role="group" aria-label="Filter artifacts by grandparent line">
+            <div class="archive-branch-row" role="group" aria-label="Filtrér arkivet efter slægtsgren">
               ${branches.map(b => {
                 const info = app.data.branches[b];
                 const active = branchFilter === b;
@@ -100,14 +103,14 @@ window.ARTIFACTS_VIEW = (() => {
               }).join('')}
             </div>
             <label class="archive-search-wrap">
-              <span class="sr-only">Filter artifacts</span>
-              <input type="search" id="artifactFilterInput" class="archive-search-input" placeholder="Filter records…" value="${escapeHtml(query)}" autocomplete="off" />
+              <span class="sr-only">Søg i arkivet</span>
+              <input type="search" id="artifactFilterInput" class="archive-search-input" placeholder="Søg i arkivet…" value="${escapeHtml(query)}" autocomplete="off" />
             </label>
           </div>
         </div>
 
         ${items.length === 0 ? `
-          <div class="archive-empty">No archival records match the current filter.</div>
+          <div class="archive-empty">Ingen kilder passer til de valgte filtre.</div>
         ` : mode === 'gallery' ? `
           <div class="artifact-gallery" style="--tile-min:${colMin}px">
             ${items.map(a => `
@@ -127,19 +130,19 @@ window.ARTIFACTS_VIEW = (() => {
             <table class="artifact-index-table">
               <thead>
                 <tr>
-                  <th scope="col" class="col-thumb"><span class="sr-only">Preview</span></th>
-                  <th scope="col"><button type="button" class="index-sort-btn${sortCol === 'year' ? ' is-sorted' : ''}" data-sort="year">Year ${sortCol === 'year' ? (sortDir > 0 ? '↑' : '↓') : ''}</button></th>
-                  <th scope="col"><button type="button" class="index-sort-btn${sortCol === 'title' ? ' is-sorted' : ''}" data-sort="title">Document ${sortCol === 'title' ? (sortDir > 0 ? '↑' : '↓') : ''}</button></th>
-                  <th scope="col"><button type="button" class="index-sort-btn${sortCol === 'parish' ? ' is-sorted' : ''}" data-sort="parish">Place ${sortCol === 'parish' ? (sortDir > 0 ? '↑' : '↓') : ''}</button></th>
+                  <th scope="col" class="col-thumb"><span class="sr-only">Forhåndsvisning</span></th>
+                  <th scope="col"><button type="button" class="index-sort-btn${sortCol === 'year' ? ' is-sorted' : ''}" data-sort="year">År ${sortCol === 'year' ? (sortDir > 0 ? '↑' : '↓') : ''}</button></th>
+                  <th scope="col"><button type="button" class="index-sort-btn${sortCol === 'title' ? ' is-sorted' : ''}" data-sort="title">Dokument ${sortCol === 'title' ? (sortDir > 0 ? '↑' : '↓') : ''}</button></th>
+                  <th scope="col"><button type="button" class="index-sort-btn${sortCol === 'parish' ? ' is-sorted' : ''}" data-sort="parish">Sted ${sortCol === 'parish' ? (sortDir > 0 ? '↑' : '↓') : ''}</button></th>
                   <th scope="col"><button type="button" class="index-sort-btn${sortCol === 'kind' ? ' is-sorted' : ''}" data-sort="kind">Type ${sortCol === 'kind' ? (sortDir > 0 ? '↑' : '↓') : ''}</button></th>
-                  <th scope="col">People</th>
+                  <th scope="col">Personer</th>
                 </tr>
               </thead>
               <tbody>
                 ${items.map(a => {
                   const people = a.peopleIds.map(id => byId.get(id)).filter(Boolean);
                   return `
-                    <tr class="artifact-index-row" data-artifact-id="${escapeHtml(a.id)}" tabindex="0" role="button" aria-label="Open ${escapeHtml(a.title)} (${escapeHtml(a.dateDisplay)})">
+                    <tr class="artifact-index-row" data-artifact-id="${escapeHtml(a.id)}" tabindex="0" role="button" aria-label="Åbn ${escapeHtml(a.title)} (${escapeHtml(a.dateDisplay)})">
                       <td class="col-thumb"><img class="index-thumb" src="${escapeHtml(a.thumb)}" alt="" loading="lazy" /></td>
                       <td class="col-year">${escapeHtml(a.dateDisplay)}</td>
                       <td class="col-title">
@@ -149,7 +152,7 @@ window.ARTIFACTS_VIEW = (() => {
                       <td class="col-parish">${escapeHtml(a.parish)}</td>
                       <td class="col-kind">${escapeHtml(a.kindLabel)}</td>
                       <td class="col-people">
-                        ${people.slice(0, 3).map(p => `<span class="index-person-pill"><span class="branch-dot" style="background:${branchColor(p.branch)}"></span>${escapeHtml(p.shortName)}</span>`).join('')}
+                        ${people.slice(0, 3).map(p => `<span class="index-person-pill"><span class="branch-dot" style="background:${branchColor(p.branch)}"></span>${escapeHtml(p.shortName)}${a.identification === 'proposed' ? ' (?)' : ''}</span>`).join('')}
                         ${people.length > 3 ? `<span class="index-more">+${people.length - 3}</span>` : ''}
                       </td>
                     </tr>
@@ -162,10 +165,10 @@ window.ARTIFACTS_VIEW = (() => {
       </div>
 
       ${mode === 'gallery' ? `
-        <div class="archive-zoom-pill" role="group" aria-label="Gallery thumbnail size">
-          <button type="button" class="archive-zoom-btn" id="artZoomOut" aria-label="Smaller thumbnails">−</button>
+        <div class="archive-zoom-pill" role="group" aria-label="Størrelse på miniaturebilleder">
+          <button type="button" class="archive-zoom-btn" id="artZoomOut" aria-label="Mindre miniaturebilleder">−</button>
           <span class="archive-zoom-readout">${galleryScale}%</span>
-          <button type="button" class="archive-zoom-btn" id="artZoomIn" aria-label="Larger thumbnails">+</button>
+          <button type="button" class="archive-zoom-btn" id="artZoomIn" aria-label="Større miniaturebilleder">+</button>
         </div>
       ` : ''}
     `;
@@ -730,7 +733,7 @@ window.ARTIFACTS_VIEW = (() => {
           <div class="inspector-counter">${counter}</div>
           <div class="inspector-top-actions">
             ${a.highlights.length && a.kind !== 'photo' ? `
-              <button type="button" class="inspector-icon-btn${showWordTrace ? ' is-active' : ''}" id="inspectorTraceToggle" aria-pressed="${showWordTrace}" aria-label="Trace handwritten words" title="Trace words (T)">
+              <button type="button" class="inspector-icon-btn${showWordTrace ? ' is-active' : ''}" id="inspectorTraceToggle" aria-pressed="${showWordTrace}" aria-label="Følg de håndskrevne ord" title="Følg ordene (T)">
                 <svg class="icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M3.5 13.5h11" />
                   <path d="M5 10.5c1.2-3 2.3-6 3.5-6s1.4 4.8 2.6 4.8c.9 0 1.4-2.2 2.4-2.2" />
@@ -738,7 +741,7 @@ window.ARTIFACTS_VIEW = (() => {
               </button>
             ` : ''}
             ${a.highlights.length ? `
-              <button type="button" class="inspector-icon-btn${showHighlights ? ' is-active' : ''}" id="inspectorHighlightToggle" aria-pressed="${showHighlights}" aria-label="Toggle highlights" title="Highlights (H)">
+              <button type="button" class="inspector-icon-btn${showHighlights ? ' is-active' : ''}" id="inspectorHighlightToggle" aria-pressed="${showHighlights}" aria-label="Vis eller skjul markeringer" title="Markeringer (H)">
                 <svg class="icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="3" y="4.5" width="12" height="9" rx="1.5" />
                   <path d="M6 8h6M6 10.5h4" />
@@ -746,19 +749,19 @@ window.ARTIFACTS_VIEW = (() => {
               </button>
             ` : ''}
             ${a.archiveUrl ? `
-              <a class="inspector-icon-btn" href="${escapeHtml(a.archiveUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Open source at ${archiveHostLabel} (opens in a new tab)" title="Open at ${archiveHostLabel}">
+              <a class="inspector-icon-btn" href="${escapeHtml(a.archiveUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Åbn kilden hos ${archiveHostLabel} (åbner i en ny fane)" title="Åbn hos ${archiveHostLabel}">
                 <svg class="icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M7 4h7v7M14 4 4.5 13.5" />
                 </svg>
               </a>
             ` : ''}
-            <button type="button" class="inspector-icon-btn${inspectorOpen ? ' is-active' : ''}" id="inspectorInfoToggle" aria-pressed="${inspectorOpen}" aria-label="Toggle document details" title="Details (I)">
+            <button type="button" class="inspector-icon-btn${inspectorOpen ? ' is-active' : ''}" id="inspectorInfoToggle" aria-pressed="${inspectorOpen}" aria-label="Vis eller skjul oplysninger" title="Oplysninger (I)">
               <svg class="icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="9" cy="9" r="6.5" />
                 <path d="M9 8.5v3.5M9 6h.01" />
               </svg>
             </button>
-            <button type="button" class="inspector-icon-btn" id="inspectorCloseBtn" aria-label="Close document viewer" title="Close (Esc)">
+            <button type="button" class="inspector-icon-btn" id="inspectorCloseBtn" aria-label="Luk dokumentvisningen" title="Luk (Esc)">
               <svg class="icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
                 <path d="M4.5 4.5l9 9M13.5 4.5l-9 9" />
               </svg>
@@ -769,10 +772,10 @@ window.ARTIFACTS_VIEW = (() => {
         <div class="inspector-body">
           <div class="inspector-stage" id="inspectorCanvas">
             ${list.length > 1 ? `
-              <button type="button" class="inspector-nav inspector-prev" id="inspectorPrev" aria-label="Previous document">
+              <button type="button" class="inspector-nav inspector-prev" id="inspectorPrev" aria-label="Forrige dokument">
                 <svg class="icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4.5 6.5 9l4.5 4.5"/></svg>
               </button>
-              <button type="button" class="inspector-nav inspector-next" id="inspectorNext" aria-label="Next document">
+              <button type="button" class="inspector-nav inspector-next" id="inspectorNext" aria-label="Næste dokument">
                 <svg class="icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5 11.5 9 7 13.5"/></svg>
               </button>
             ` : ''}
@@ -781,7 +784,7 @@ window.ARTIFACTS_VIEW = (() => {
               <img id="inspectorImg" class="inspector-img" src="${escapeHtml(a.src)}" alt="${escapeHtml(a.title)}" draggable="false" />
               <div id="inspectorTraceHost" class="inspector-trace-host"></div>
               ${a.highlights.map((h, idx) => `
-                <button type="button" class="inspector-highlight-pin" data-pin-idx="${idx}" style="left:${h.x}%;top:${h.y}%;width:${h.w}%;height:${h.h}%" aria-label="Zoom to passage: ${escapeHtml(h.label)}" title="${escapeHtml(h.label)}"></button>
+                <button type="button" class="inspector-highlight-pin" data-pin-idx="${idx}" style="left:${h.x}%;top:${h.y}%;width:${h.w}%;height:${h.h}%" aria-label="Forstør afsnit – ${escapeHtml(h.label)}" title="${escapeHtml(h.label)}"></button>
               `).join('')}
             </div>
 
@@ -795,34 +798,34 @@ window.ARTIFACTS_VIEW = (() => {
                   ${a.parish ? `<span>${escapeHtml(a.parish)}</span>` : ''}
                 </div>
               </div>
-              <div class="inspector-zoom-pill" role="group" aria-label="Document zoom">
-                <button type="button" class="inspector-zoom-btn" id="inspZoomOut" aria-label="Zoom out">−</button>
-                <button type="button" class="inspector-zoom-readout" id="inspectorZoomReadout" title="Reset zoom (0)">100%</button>
-                <button type="button" class="inspector-zoom-btn" id="inspZoomIn" aria-label="Zoom in">+</button>
+              <div class="inspector-zoom-pill" role="group" aria-label="Forstørrelse">
+                <button type="button" class="inspector-zoom-btn" id="inspZoomOut" aria-label="Zoom ud">−</button>
+                <button type="button" class="inspector-zoom-readout" id="inspectorZoomReadout" title="Nulstil zoom (0)">100%</button>
+                <button type="button" class="inspector-zoom-btn" id="inspZoomIn" aria-label="Zoom ind">+</button>
               </div>
             </div>
           </div>
 
           ${inspectorOpen ? `
-            <aside class="inspector-panel" aria-label="Document information">
+            <aside class="inspector-panel" aria-label="Oplysninger om dokumentet">
               ${showParsedText && a.parsedText ? `
                 <button type="button" class="inspector-back-btn" id="inspectorBackBtn">
                   <svg class="icon" style="width:14px;height:14px" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4.5 6.5 9l4.5 4.5"/></svg>
-                  <span>Back</span>
+                  <span>Tilbage</span>
                 </button>
                 <div class="inspector-parsed-head">
-                  <h2 class="inspector-panel-title">Transcription</h2>
-                  <span class="inspector-lang-pill">Original &amp; English</span>
+                  <h2 class="inspector-panel-title">Afskrift</h2>
+                  <span class="inspector-lang-pill">Original og forklaring</span>
                 </div>
                 ${a.parsedText.original ? `
                   <div class="inspector-parsed-block">
-                    <div class="inspector-parsed-label">Original text</div>
+                    <div class="inspector-parsed-label">Originaltekst</div>
                     <p class="inspector-parsed-verbatim">${escapeHtml(a.parsedText.original)}</p>
                   </div>
                 ` : ''}
                 ${a.parsedText.translation ? `
                   <div class="inspector-parsed-block">
-                    <div class="inspector-parsed-label">English reading</div>
+                    <div class="inspector-parsed-label">Forklaring på dansk</div>
                     <p class="inspector-parsed-prose">${escapeHtml(a.parsedText.translation).replace(/\n\n/g, '</p><p class="inspector-parsed-prose">')}</p>
                   </div>
                 ` : ''}
@@ -837,7 +840,7 @@ window.ARTIFACTS_VIEW = (() => {
 
                 ${a.highlights.length ? `
                   <div class="inspector-section">
-                    <div class="inspector-section-label">${a.kind === 'photo' ? 'Highlighted details' : 'Highlight passages'}</div>
+                    <div class="inspector-section-label">${a.kind === 'photo' ? 'Markerede oplysninger' : 'Markér afsnit'}</div>
                     <div class="inspector-callouts">
                       ${a.highlights.map((h, idx) => `
                         <button type="button" class="inspector-callout-btn${activeHighlightIdx === idx ? ' is-active' : ''}" data-callout-idx="${idx}" aria-pressed="${activeHighlightIdx === idx}">
@@ -854,7 +857,7 @@ window.ARTIFACTS_VIEW = (() => {
 
                 ${people.length ? `
                   <div class="inspector-section">
-                    <div class="inspector-section-label">People in this record</div>
+                    <div class="inspector-section-label">${a.identification === 'proposed' ? 'Muligvis på billedet' : 'Personer i kilden'}</div>
                     <div class="inspector-people-list">
                       ${people.map(p => `
                         <button type="button" class="inspector-person-btn" data-insp-person="${p.id}">
@@ -869,7 +872,7 @@ window.ARTIFACTS_VIEW = (() => {
                 ${a.parsedText ? `
                   <button type="button" class="inspector-parsed-preview" id="openParsedTextBtn">
                     <span class="inspector-parsed-preview-head">
-                      <span>${a.kind === 'photo' ? 'Archival caption & notes' : 'Read transcription'}</span>
+                      <span>${a.kind === 'photo' ? 'Billedtekst og noter' : 'Læs afskriften'}</span>
                       <span class="inspector-parsed-arrow" aria-hidden="true">›</span>
                     </span>
                     <span class="inspector-parsed-excerpt">${escapeHtml(a.parsedText.translation || a.parsedText.original)}</span>
@@ -1007,11 +1010,11 @@ window.ARTIFACTS_VIEW = (() => {
         id: 'adhoc',
         src: filePath,
         thumb: filePath,
-        title: fallbackCaption || 'Archival record',
+        title: fallbackCaption || 'Arkivmateriale',
         dateDisplay: '',
         year: 0,
         kind: 'parish',
-        kindLabel: 'Archival image',
+        kindLabel: 'Arkivbillede',
         parish: '',
         branch: 'root',
         grade: 'A',

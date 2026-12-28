@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="da">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Jytte &amp; Lis — Family Tree</title>
+  <title>Hørlycks stamtræ – Jytte og Lis</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23111315'/%3E%3Ccircle cx='11' cy='13' r='2.5' fill='%23345EC9'/%3E%3Ccircle cx='16' cy='10' r='2.5' fill='%232E7D4A'/%3E%3Ccircle cx='21' cy='13' r='2.5' fill='%23A82873'/%3E%3Ccircle cx='16' cy='21' r='2.5' fill='%23CE8418'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,17 +13,17 @@
   <link rel="stylesheet" href="archive.css" />
 </head>
 <body>
-  <a class="skip-link" href="#stage">Skip to visualization</a>
+  <a class="skip-link" href="#stage">Gå til slægtstræet</a>
 
   <!-- Top Navigation Chrome -->
   <header class="topbar" role="banner">
     <div class="topbar-left">
-      <button type="button" id="searchBtn" class="search-trigger" aria-label="Search ancestors and places (Shortcut: /)">
+      <button type="button" id="searchBtn" class="search-trigger" aria-label="Søg efter personer og steder (genvej /)">
         <svg class="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="9" cy="9" r="5.75" />
           <path d="M13.5 13.5 17 17" />
         </svg>
-        <span>Search</span>
+        <span>Søg</span>
       </button>
     </div>
 
@@ -37,23 +37,23 @@
               <path d="M2.5 6.2 5 8.6 9.5 3.6" />
             </svg>
           </span>
-          <span class="checkbox-label">Ancestors only</span>
+          <span class="checkbox-label">Kun aner</span>
           <span id="visibleCount" class="count-readout">195</span>
         </label>
       </div>
 
       <!-- Fan-specific controls (Fan view only) -->
       <div id="fanControls" class="context-control fan-controls" hidden>
-        <div class="segmented-control" role="group" aria-label="Fan wedge spacing">
-          <button type="button" class="segmented-btn is-active" data-fan-layout="compact" aria-pressed="true" title="Scale wedges proportionally to known ancestors so outer generations stay wide and clickable">Compact</button>
-          <button type="button" class="segmented-btn" data-fan-layout="strict" aria-pressed="false" title="Classic binary pedigree halving (each generation halves its parent’s angle)">Strict</button>
+        <div class="segmented-control" role="group" aria-label="Felternes bredde i aneviften">
+          <button type="button" class="segmented-btn is-active" data-fan-layout="compact" aria-pressed="true" title="Tilpas felterne efter antallet af kendte aner, så de yderste led er lettere at vælge">Kompakt</button>
+          <button type="button" class="segmented-btn" data-fan-layout="strict" aria-pressed="false" title="Del hvert felt i to lige store felter for personens forældre">Ens felter</button>
         </div>
-        <label class="select-wrap" aria-label="Generation depth">
+        <label class="select-wrap" aria-label="Antal generationer">
           <select id="fanDepthSelect" class="minimal-select">
-            <option value="15">15 generations</option>
-            <option value="10">10 generations</option>
-            <option value="7">7 generations</option>
-            <option value="5">5 generations</option>
+            <option value="15">15 generationer</option>
+            <option value="10">10 generationer</option>
+            <option value="7">7 generationer</option>
+            <option value="5">5 generationer</option>
           </select>
           <svg class="select-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M4.5 6.5 8 10l3.5-3.5" />
@@ -63,28 +63,28 @@
 
       <!-- Artifacts-specific controls (Artifacts view only) -->
       <div id="artifactsControls" class="context-control" hidden>
-        <div class="segmented-control" role="group" aria-label="Artifacts layout">
-          <button type="button" class="segmented-btn is-active" data-artifacts-mode="gallery" aria-pressed="true">Gallery</button>
-          <button type="button" class="segmented-btn" data-artifacts-mode="index" aria-pressed="false">Index</button>
+        <div class="segmented-control" role="group" aria-label="Visning af arkivet">
+          <button type="button" class="segmented-btn is-active" data-artifacts-mode="gallery" aria-pressed="true">Galleri</button>
+          <button type="button" class="segmented-btn" data-artifacts-mode="index" aria-pressed="false">Liste</button>
         </div>
       </div>
 
       <!-- Timeline-specific controls (Timeline view only) -->
       <div id="timelineControls" class="context-control" hidden>
-        <div class="segmented-control" role="group" aria-label="Timeline mode">
-          <button type="button" class="segmented-btn is-active" data-timeline-mode="stories" aria-pressed="true">Stories</button>
-          <button type="button" class="segmented-btn" data-timeline-mode="all" aria-pressed="false">All events</button>
+        <div class="segmented-control" role="group" aria-label="Visning af tidslinjen">
+          <button type="button" class="segmented-btn is-active" data-timeline-mode="stories" aria-pressed="true">Fortællinger</button>
+          <button type="button" class="segmented-btn" data-timeline-mode="all" aria-pressed="false">Alle begivenheder</button>
         </div>
       </div>
 
       <!-- View Switcher Tabs -->
-      <nav class="view-tabs" role="tablist" aria-label="Visualization views">
-        <button type="button" role="tab" id="tab-family" data-view="family" aria-selected="false" class="view-tab">Family</button>
-        <button type="button" role="tab" id="tab-tree" data-view="tree" aria-selected="false" class="view-tab">Tree</button>
-        <button type="button" role="tab" id="tab-places" data-view="places" aria-selected="false" class="view-tab">Places</button>
-        <button type="button" role="tab" id="tab-fan" data-view="fan" aria-selected="true" class="view-tab is-active">Fan</button>
-        <button type="button" role="tab" id="tab-artifacts" data-view="artifacts" aria-selected="false" class="view-tab">Artifacts</button>
-        <button type="button" role="tab" id="tab-timeline" data-view="timeline" aria-selected="false" class="view-tab">Timeline</button>
+      <nav class="view-tabs" role="tablist" aria-label="Visninger">
+        <button type="button" role="tab" id="tab-family" data-view="family" aria-selected="false" class="view-tab">Familie</button>
+        <button type="button" role="tab" id="tab-tree" data-view="tree" aria-selected="false" class="view-tab">Træ</button>
+        <button type="button" role="tab" id="tab-places" data-view="places" aria-selected="false" class="view-tab">Steder</button>
+        <button type="button" role="tab" id="tab-fan" data-view="fan" aria-selected="true" class="view-tab is-active">Vifte</button>
+        <button type="button" role="tab" id="tab-artifacts" data-view="artifacts" aria-selected="false" class="view-tab">Arkiv</button>
+        <button type="button" role="tab" id="tab-timeline" data-view="timeline" aria-selected="false" class="view-tab">Tidslinje</button>
         <button type="button" role="tab" id="tab-story" data-view="story" aria-selected="false" class="view-tab" lang="da">Historie</button>
         <span id="tabIndicator" class="tab-indicator" aria-hidden="true"></span>
       </nav>
@@ -93,30 +93,30 @@
 
   <!-- Main Visualization Stage -->
   <main id="stage" class="stage" tabindex="-1">
-    <svg id="vizSvg" class="viz-svg" role="img" aria-label="Interactive ancestor visualization starting from Jytte and Lis (née Larsen)"></svg>
+    <svg id="vizSvg" class="viz-svg" role="img" aria-label="Interaktivt slægtstræ med udgangspunkt i Jytte og Lis, født Larsen"></svg>
 
     <!-- Fan Focus Breadcrumb Bar (shown when drilled down on an ancestor) -->
-    <nav id="fanBreadcrumb" class="fan-breadcrumb" aria-label="Fan focus trail" hidden></nav>
+    <nav id="fanBreadcrumb" class="fan-breadcrumb" aria-label="Sti til den valgte person i aneviften" hidden></nav>
 
     <!-- Floating Zoom Toolbar -->
-    <div class="zoom-toolbar" role="group" aria-label="Zoom and view controls">
-      <button type="button" id="zoomOutBtn" class="zoom-btn" aria-label="Zoom out" title="Zoom out">
+    <div class="zoom-toolbar" role="group" aria-label="Zoom og visning">
+      <button type="button" id="zoomOutBtn" class="zoom-btn" aria-label="Zoom ud" title="Zoom ud">
         <svg class="icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
           <path d="M4.5 9h9" />
         </svg>
       </button>
-      <button type="button" id="zoomResetBtn" class="zoom-btn" aria-label="Reset view" title="Reset view">
+      <button type="button" id="zoomResetBtn" class="zoom-btn" aria-label="Nulstil visning" title="Nulstil visning">
         <svg class="icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M4.2 7.2A5.2 5.2 0 1 1 5.4 13" />
           <path d="M4.2 3.8v3.5h3.5" />
         </svg>
       </button>
-      <button type="button" id="zoomInBtn" class="zoom-btn" aria-label="Zoom in" title="Zoom in">
+      <button type="button" id="zoomInBtn" class="zoom-btn" aria-label="Zoom ind" title="Zoom ind">
         <svg class="icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
           <path d="M9 4.5v9M4.5 9h9" />
         </svg>
       </button>
-      <button type="button" id="fullscreenBtn" class="zoom-btn" aria-label="Toggle fullscreen" title="Fullscreen">
+      <button type="button" id="fullscreenBtn" class="zoom-btn" aria-label="Slå fuld skærm til eller fra" title="Fuld skærm">
         <svg class="icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M3.5 6.8V3.5h3.3M14.5 6.8V3.5h-3.3M3.5 11.2v3.3h3.3M14.5 11.2v3.3h-3.3" />
         </svg>
@@ -131,10 +131,10 @@
   </main>
 
   <!-- Archival Artifacts Light-Table & Index (js/artifacts.js, data/artifacts-data.js) -->
-  <section id="artifactsView" class="archive-view" aria-label="Archival artifacts" tabindex="-1" hidden></section>
+  <section id="artifactsView" class="archive-view" aria-label="Arkiv med dokumenter og billeder" tabindex="-1" hidden></section>
 
   <!-- Scrollable Editorial Timeline (js/timeline.js, data/artifacts-data.js) -->
-  <section id="timelineView" class="archive-view" aria-label="Chronological family timeline" tabindex="-1" hidden></section>
+  <section id="timelineView" class="archive-view" aria-label="Familiens tidslinje" tabindex="-1" hidden></section>
 
   <!-- Written family story in Danish (js/story.js, data/story-da.js) -->
   <section id="storyView" class="story-view" lang="da" aria-label="Familiens historie" tabindex="-1" hidden></section>
@@ -143,7 +143,7 @@
   <footer class="bottom-chrome" role="contentinfo">
     <div class="timeline-row">
       <div class="playback-group">
-        <button type="button" id="playBtn" class="play-btn" aria-label="Play timeline from 1400 to 2026" aria-pressed="false">
+        <button type="button" id="playBtn" class="play-btn" aria-label="Afspil tidslinjen fra 1400 til 2026" aria-pressed="false">
           <svg class="play-icon icon-play" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
             <polygon points="7.5,5.2 15.2,10 7.5,14.8" />
           </svg>
@@ -152,7 +152,7 @@
           </svg>
         </button>
         <div class="playback-meta">
-          <span id="playLabel" class="play-label">Play</span>
+          <span id="playLabel" class="play-label">Afspil</span>
           <span id="yearRangeLabel" class="year-readout">1400 – 2026</span>
         </div>
       </div>
@@ -163,28 +163,28 @@
           <div id="scrubberFill" class="scrubber-fill"></div>
           <div id="scrubberThumb" class="scrubber-thumb"></div>
         </div>
-        <label class="sr-only" for="yearSlider">Timeline cutoff year</label>
+        <label class="sr-only" for="yearSlider">Vis frem til år</label>
         <input type="range" id="yearSlider" class="year-slider" min="1400" max="2026" value="2026" step="1" />
       </div>
 
-      <button type="button" id="resetYearBtn" class="reset-year-btn" hidden>All</button>
+      <button type="button" id="resetYearBtn" class="reset-year-btn" hidden>Alle</button>
     </div>
 
     <div class="legend-row">
-      <div class="branch-filters" role="group" aria-label="Filter by grandparent line">
-        <button type="button" class="branch-pill" data-branch="larsen" aria-pressed="false" title="Paternal grandfather — Carl Gustav Larsen (Funen &amp; Sweden)">
+      <div class="branch-filters" role="group" aria-label="Filtrér efter slægtsgren">
+        <button type="button" class="branch-pill" data-branch="larsen" aria-pressed="false" title="Farfar — Carl Gustav Larsen (Fyn &amp; Sverige)">
           <span class="branch-dot" style="background: var(--branch-larsen)"></span>
           <span>Larsen</span>
         </button>
-        <button type="button" class="branch-pill" data-branch="schjonnemann" aria-pressed="false" title="Paternal grandmother — Anna Johanne Schjønnemann (East Jutland)">
+        <button type="button" class="branch-pill" data-branch="schjonnemann" aria-pressed="false" title="Farmor — Anna Johanne Schjønnemann (Østjylland)">
           <span class="branch-dot" style="background: var(--branch-schjonnemann)"></span>
           <span>Schjønnemann</span>
         </button>
-        <button type="button" class="branch-pill" data-branch="horlyk" aria-pressed="false" title="Maternal grandfather — Laurids Hørlyk (Sønderjylland &amp; Ytzen)">
+        <button type="button" class="branch-pill" data-branch="horlyk" aria-pressed="false" title="Morfar — Laurids Hørlyk (Sønderjylland &amp; Ytzen)">
           <span class="branch-dot" style="background: var(--branch-horlyk)"></span>
           <span>Hørlyk</span>
         </button>
-        <button type="button" class="branch-pill" data-branch="jensen" aria-pressed="false" title="Maternal grandmother — Jensine Marie Jensen (West Jutland &amp; Burkal)">
+        <button type="button" class="branch-pill" data-branch="jensen" aria-pressed="false" title="Mormor — Jensine Marie Jensen (Vestjylland &amp; Burkal)">
           <span class="branch-dot" style="background: var(--branch-jensen)"></span>
           <span>Jensen</span>
         </button>
@@ -197,34 +197,34 @@
             <path d="M1 7h6M10.5 7h6.5" />
             <path d="M1 11.5h1.5M5.5 11.5h1.5M10 11.5h1.5M14.5 11.5h1.5" />
           </svg>
-          <span>Legend</span>
+          <span>Forklaring</span>
         </button>
 
-        <div id="legendPopover" class="legend-popover" role="region" aria-label="Visual encoding legend" hidden>
+        <div id="legendPopover" class="legend-popover" role="region" aria-label="Tegnforklaring" hidden>
           <div class="legend-section">
-            <h3 class="legend-heading">Source strength</h3>
+            <h3 class="legend-heading">Hvor sikre er kilderne?</h3>
             <ul class="legend-list">
-              <li><span class="line-sample line-solid"></span><span><strong>Direct</strong> — Primary church book or census</span></li>
-              <li><span class="line-sample line-dashed"></span><span><strong>Probable</strong> — Multiple primary records align</span></li>
-              <li><span class="line-sample line-dotted"></span><span><strong>Published</strong> — Named regional monograph</span></li>
-              <li><span class="line-sample line-gap"></span><span><strong>Open</strong> — Archival gap or unverified</span></li>
+              <li><span class="line-sample line-solid"></span><span><strong>Dokumenteret</strong> — Kirkebog eller folketælling</span></li>
+              <li><span class="line-sample line-dashed"></span><span><strong>Sandsynligt</strong> — Flere primærkilder stemmer overens</span></li>
+              <li><span class="line-sample line-dotted"></span><span><strong>Udgivet</strong> — Navngivet lokalhistorisk værk</span></li>
+              <li><span class="line-sample line-gap"></span><span><strong>Uafklaret</strong> — Kilder mangler eller er endnu ikke efterprøvet</span></li>
             </ul>
           </div>
           <div class="legend-section">
-            <h3 class="legend-heading">Marks</h3>
+            <h3 class="legend-heading">Symboler</h3>
             <ul class="legend-list">
-              <li><span class="shape-sample shape-male"></span><span>Male</span></li>
-              <li><span class="shape-sample shape-female"></span><span>Female</span></li>
-              <li><span class="shape-sample shape-hatch"></span><span>Published monograph or open gap</span></li>
+              <li><span class="shape-sample shape-male"></span><span>Mand</span></li>
+              <li><span class="shape-sample shape-female"></span><span>Kvinde</span></li>
+              <li><span class="shape-sample shape-hatch"></span><span>Bygger på en bog eller er uafklaret</span></li>
             </ul>
           </div>
           <div class="legend-section">
-            <h3 class="legend-heading">Grandparent lines</h3>
+            <h3 class="legend-heading">Slægtsgrene</h3>
             <ul class="legend-list legend-list-compact">
-              <li><span class="branch-dot" style="background: var(--branch-larsen)"></span><span><strong>Larsen</strong> — Funen &amp; Kräcklinge, Sweden</span></li>
+              <li><span class="branch-dot" style="background: var(--branch-larsen)"></span><span><strong>Larsen</strong> — Fyn &amp; Kräcklinge, Sverige</span></li>
               <li><span class="branch-dot" style="background: var(--branch-schjonnemann)"></span><span><strong>Schjønnemann</strong> — Dalby, Sdr. Bjert &amp; Hejls</span></li>
-              <li><span class="branch-dot" style="background: var(--branch-horlyk)"></span><span><strong>Hørlyk</strong> — Sønderjylland (primary to 1661)</span></li>
-              <li><span class="branch-dot" style="background: var(--branch-jensen)"></span><span><strong>Jensen</strong> — West Jutland &amp; Burkal</span></li>
+              <li><span class="branch-dot" style="background: var(--branch-horlyk)"></span><span><strong>Hørlyk</strong> — Sønderjylland (primærkilder tilbage til 1661)</span></li>
+              <li><span class="branch-dot" style="background: var(--branch-jensen)"></span><span><strong>Jensen</strong> — Vestjylland &amp; Burkal</span></li>
             </ul>
           </div>
         </div>
@@ -232,16 +232,16 @@
 
       <div id="rightHint" class="right-hint">
         <span class="hatch-chip" aria-hidden="true"></span>
-        <span>In research</span>
+        <span>Under undersøgelse</span>
       </div>
     </div>
   </footer>
 
   <!-- Right Slide-Over Profile / Place Drawer -->
-  <aside id="detailDrawer" class="detail-drawer" role="region" aria-label="Ancestor details" hidden>
+  <aside id="detailDrawer" class="detail-drawer" role="region" aria-label="Personoplysninger" hidden>
     <div class="drawer-header">
       <div id="drawerEyebrow" class="drawer-eyebrow"></div>
-      <button type="button" id="closeDrawerBtn" class="icon-close-btn" aria-label="Close panel">
+      <button type="button" id="closeDrawerBtn" class="icon-close-btn" aria-label="Luk panelet">
         <svg class="icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
           <path d="M4.5 4.5l9 9M13.5 4.5l-9 9" />
         </svg>
@@ -251,23 +251,23 @@
   </aside>
 
   <!-- Command Palette Search Modal -->
-  <dialog id="searchDialog" class="search-dialog" aria-label="Search family tree">
+  <dialog id="searchDialog" class="search-dialog" aria-label="Søg i slægtstræet">
     <div class="search-dialog-inner">
       <div class="search-input-row">
         <svg class="icon search-input-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="9" cy="9" r="5.75" />
           <path d="M13.5 13.5 17 17" />
         </svg>
-        <label class="sr-only" for="searchInput">Search by name, parish, year, or occupation</label>
-        <input id="searchInput" type="search" class="search-input" placeholder="Search by name, parish, year, occupation, or deed…" autocomplete="off" />
-        <button type="button" id="closeSearchBtn" class="esc-badge" aria-label="Close search">Esc</button>
+        <label class="sr-only" for="searchInput">Søg efter navn, sogn, årstal eller erhverv</label>
+        <input id="searchInput" type="search" class="search-input" placeholder="Søg efter navn, sogn, årstal, erhverv eller begivenhed…" autocomplete="off" />
+        <button type="button" id="closeSearchBtn" class="esc-badge" aria-label="Luk søgning">Esc</button>
       </div>
-      <div id="searchResults" class="search-results" role="listbox" aria-label="Matching people and places"></div>
+      <div id="searchResults" class="search-results" role="listbox" aria-label="Personer og steder, der passer til søgningen"></div>
     </div>
   </dialog>
 
   <!-- Dark Museum Archival Document Inspector -->
-  <dialog id="artifactDialog" class="artifact-dialog" aria-label="Archival document viewer"></dialog>
+  <dialog id="artifactDialog" class="artifact-dialog" aria-label="Dokumentvisning"></dialog>
 
   <script src="data/map-europe.js"></script>
   <script src="data/family-data.js"></script>

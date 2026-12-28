@@ -1,6 +1,8 @@
 # Jytte & Lis — Family Tree (Primary to 1661 · Monograph to 1400)
 
-Interactive seven-view genealogy visualizer starting from the two sisters **Jytte Mathiesen (née Larsen)** and **Lis Hørlyk Petersen (née Larsen)**, tracing all four grandparent lineages across **15 generations (195 direct ancestors · 226 documented relatives · 48 plotted parishes · 67 archived primary parish & census scans)** across Denmark, Schleswig, and Sweden. All links before Simon Knudsen’s 1661 Halk marriage rest on named regional monographs (*Slægten Ytzen*, including its documented 1410–1520 gap `[D]`).
+[Open the family tree](https://hoerlyck-stamtrae.pages.dev/) · [Læs familiens historie](https://hoerlyck-stamtrae.pages.dev/#historie)
+
+Interactive seven-view genealogy visualizer starting from the two sisters **Jytte Mathiesen (née Larsen)** and **Lis Hørlyk Petersen (née Larsen)**, tracing all four grandparent lineages across **15 generations (195 direct ancestors · 227 documented relatives · 48 plotted parishes · 67 archived primary parish & census scans)** across Denmark, Schleswig, and Sweden. All links before Simon Knudsen’s 1661 Halk marriage rest on named regional monographs (*Slægten Ytzen*, including its documented 1410–1520 gap `[D]`).
 
 ## Four Grandparent Branches
 
@@ -41,6 +43,31 @@ open index.html
 python3 -m http.server 8765
 # Visit http://127.0.0.1:8765/
 ```
+
+## Publish to Cloudflare Pages
+
+The public site uses Cloudflare Pages Direct Upload. Pushing to GitHub alone leaves the live site unchanged. To publish the committed version of `main`, run these commands from the repository root with Git, Node.js and the project owner's Cloudflare login.
+
+```bash
+npx wrangler@4 whoami
+# If needed, sign in with npx wrangler@4 login
+```
+
+Check that the account owns the `hoerlyck-stamtrae` project. The following command exports only website assets to a fresh directory, excluding research drafts, Git metadata and untracked files.
+
+```bash
+(
+  set -e
+  release=$(mktemp -d)
+  commit=$(git rev-parse main)
+  git archive -o "$release/site.tar" "$commit" -- index.html styles.css story.css archive.css js data story scans
+  mkdir "$release/site"
+  tar -xf "$release/site.tar" -C "$release/site"
+  npx wrangler@4 pages deploy "$release/site" --project-name hoerlyck-stamtrae --branch main --commit-hash "$commit"
+)
+```
+
+After deployment, open [the kiosk chapter](https://hoerlyck-stamtrae.pages.dev/#historie/kiosken) and select a directory excerpt to check that the full scan loads.
 
 ## Sources & Evidence Grading
 

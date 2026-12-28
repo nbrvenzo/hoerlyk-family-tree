@@ -42,7 +42,7 @@ window.FAMILY_STORY = (() => {
           { fig: 'story/archive/kolding-aagade-3.jpg', width: 1280, height: 921, alt: 'Ejendommen Ågade 3 i Kolding fotograferet 1960–1965 med Solgården i baggrunden', caption: 'Ågade 3 i Kolding — huset hvor Karen voksede op, og hvor Bent så dem under trappen. Kolding Stadsarkiv (B2496, 1960–1965).' },
           { quote: 'Kyssene førte til ægteskab og to piger, Lis og Jytte.', by: 'Familiens bog' },
           { p: 'De to under trappen var begge født i Kolding, men deres familier var kommet dertil fra hver sin kant: fra Sverige og Fyn, fra gårdene omkring Egtved, fra det Sønderjylland, der dengang var tysk, og fra klitterne ved Vesterhavet. For at forstå, hvordan de endte under den samme trappe, må vi et stykke tilbage.' },
-          { fig: 'story/gathering.jpg', width: 1100, height: 680, alt: 'Seks voksne i pænt tøj står tæt sammen i en stue', caption: 'Billedet fra bogens første side. Der står ikke, hvem de seks er. Kan du sætte navne på?' }
+          { fig: 'story/gathering.jpg', width: 1100, height: 680, alt: 'Tre mænd og tre kvinder står tæt mellem to vinduer med et lille portræt på væggen', caption: 'Familiebogens første billede. Familien foreslår, at Karen Marie, hendes søster Erna og Poul er blandt de seks. Billedet er udateret og uden navne.' }
         ],
         certainty: 'Mødet i Munkegade og kysset er Bents erindring, som den er gengivet i familiens bog. Hvornår det skete, står der ikke. Bent er født i august 1931, og Lis kom til verden i april 1942, så det må være før det.',
         sources: [
@@ -186,7 +186,7 @@ window.FAMILY_STORY = (() => {
           { p: 'Da Karens far, Lauritz, blev født i Jernhyt den 13. februar 1880, hørte Haderslev-egnen til Tyskland. Sådan havde det været siden krigen i 1864, og sådan blev det ved til 1920. Lauritz var søn af gårdmand [[laurits_horlyk_1853|Laurids Hørlyk]] og [[maren_iversen_1854|Maren Iversen]]. I 1906 slog han sig ned i Kolding, nord for grænsen. Hvorfor ved vi ikke.' },
           { fig: 'story/archive/jernhyt-1900.jpg', width: 1280, height: 726, alt: 'Stråtækt købmandsforretning, hestevogn og smedie i Jernhyt omkring år 1900', caption: 'Jernhyt i år 1900 — landsbyen hvor Lauritz Hørlyk blev født i 1880. Lokalhistorisk Arkiv for Vojens-området (B6354).' },
           { fig: 'story/wave3/1897-4-detail.jpg', full: 'story/wave3/1897-4.jpg', width: 620, height: 340, alt: 'Auktion over indbo, dyr og hø hos Lauritz Hørlyck i Jernhyt', caption: 'Dannevirke, 23. marts 1897, PDF-side 4. Lauritz Hørlyck i Jernhyt annoncerer en auktion den 31. marts. Navn og sted peger på Karens farfar, men annoncen oplyser ingen alder.' },
-          { p: 'Hans slægt havde været bønder i Hammelev Sogn i flere generationer. De trykte lokalhistorier fører den tilbage til [[niels_hansen_hammelev|Niels Hansen]], født 1731, som var sandemand, altså en af de edsvorne mænd ved retten. Hans søn [[christen_nielsen_1759|Christian Nielsen]] druknede den 18. august 1819. Bøgerne følger familien endnu to led tilbage, til Thomas Nielsen Hørlyk og hans kone, Sara, i Styding.' },
+          { p: 'Hans slægt havde været bønder i Hammelev Sogn i flere generationer. De trykte lokalhistorier fører den tilbage til [[niels_hansen_hammelev|Niels Hansen]], født 1731, som var sandemand, altså en af de edsvorne mænd ved retten. Hans søn [[christen_nielsen_1759|Christian Nielsen]] druknede den 18. august 1819. Da Christians mor døde tre år tidligere, skrev præsten, at Christians børn alle blev kaldt Hørlyk. Lige nedenunder nævnte han Christians bror [[hans_nielsen_hammelev|Hans Nielsen]]. Bøgerne følger familien endnu to led tilbage, til Thomas Nielsen Hørlyk og hans kone, Sara, i Styding.' },
           { fig: 'story/wave3/1917-4-detail.jpg', full: 'story/wave3/1917-4.jpg', width: 570, height: 490, alt: 'Maren Hørlyk meddeler, at hendes mand Lauritz er død, 64 år gammel', caption: 'Kolding Socialdemokrat, 29. december 1917, PDF-side 4. Både alderen og hustruens navn passer på Karens farfar. Dødsannoncen oplyser hverken adresse eller dødsdato.' },
           { fig: 'story/archive/hammelev-kirke-1930.jpg', width: 857, height: 1280, portrait: true, alt: 'Postkort med to motiver fra Hammelev Bygade og Hammelev Kirke omkring 1930', caption: 'Hammelev Bygade og Hammelev Kirke omkring 1930 — slægterne Hørlyk og Ravns sogn gennem tohundrede år. Lokalhistorisk Arkiv for Vojens-området (B12087).' },
           { fig: 'story/archive/horlyk-domaenegaard-1899.jpg', width: 1280, height: 832, alt: 'Postkort med fire motiver fra domænegården Hørlyk ved Vojens, poststemplet 18. marts 1899', caption: '”Königl. Domäne Horlyk b. Woyens” — postkort fra 1899 med domænegården Hørlyk nær Hammelev. Foto: Andreas Andersen Juul, Museum Sønderjylland (B78345).' },
@@ -199,6 +199,7 @@ window.FAMILY_STORY = (() => {
         ],
         certainty: 'Lauritz’ fødsel og forældre er sikre. Leddene mellem hans far og Thomas i Styding bygger mest på to trykte lokalhistorier, der citerer kirkebøgerne. Linjen til Simon og Ingeborg støttes af scannede kirkebøger. Træet går endnu længere tilbage, til år 1400, men det bygger på en slægtsbog med et hul på over hundrede år og er ikke bevist. Derfor stopper fortællingen her.',
         sources: [
+          ao('Cathrine Marie Nielses’ død, Hammelev 1816, nr. 7', 201599, 38206340),
           ao('Lauritz’ fødsel, Hammelev 1880, nr. 4', 201603, 38207590),
           text('Folketælling 1921, Ågade 3: tilflyttet Kolding 1906'),
           web('Gamle slægter i Hammelev (PDF side 176–178 og 194–195)', 'https://slaegtsbibliotek.dk/2025/944254.pdf'),
@@ -237,10 +238,10 @@ window.FAMILY_STORY = (() => {
       {
         id: 'gesten',
         title: 'Salonen i Gesten',
-        when: 'Kolding, Sørvad og Gesten, 1942–1955',
+        when: 'Kolding, Sørvad og Gesten, 1941–1955',
         branch: 'root',
         blocks: [
-          { p: 'Tilbage til de to under trappen. Poul og Karen begyndte deres liv sammen på Kærmindevej i Kolding. Lis blev født den 21. april 1942, og Jytte kom til, mens de stadig boede i byen.' },
+          { p: 'Tilbage til de to under trappen. Poul og Karen blev viet i Immanuelskirken i Kolding den 14. december 1941. Det står i kirkebogen ved Lis’ fødsel. Familien boede på Kærmindevej. Lis blev født den 21. april 1942, og Jytte kom til, mens de stadig boede i byen.' },
           { fig: 'story/wave3/1943-72-detail.jpg', full: 'story/wave3/1943-72.jpg', width: 710, height: 230, alt: 'Poul, Rentier, Borgergade 10 og Poul A, Barber, Kærmindevej 21', caption: 'Kolding Vejviser 1943, PDF-side 72. Farfar og barnebarn står lige under hinanden. Den ældre Poul bor stadig i Borgergade 10. Barber Poul A Larsen er flyttet til Kærmindevej 21.' },
           { fig: 'story/archive/kolding-kaermindevej-1941.jpg', width: 1280, height: 854, alt: 'Huset Fremtiden på Kærmindevej 16 i Kolding fotograferet december 1941', caption: 'Huset Fremtiden på Kærmindevej 16, december 1941. Poul stod i vejviseren under nr. 21 i 1943. Kolding Stadsarkiv (B2558).' },
           { p: 'Så rykkede familien teltpælene op, først til Sørvad og siden til Gesten. Her fik Poul sin egen frisørsalon i hovedgaden. På billedet i bogen ses en høj ovn, stålrørsstole til kunderne og et akvarium.' },
@@ -249,11 +250,13 @@ window.FAMILY_STORY = (() => {
           { p: 'De boede i en lejlighed på 1. sal over familien Søes’ købmandsbutik, og Karen hjalp til hjemme hos familien. Det var Søes’erne, der fandt på at kalde hende ”Lasse” efter efternavnet Larsen. Venskabet med dem og med ”Ras” og hendes familie holdt hele livet, også efter at Poul og Karen var flyttet til storbyen Kolding.' },
           { fig: 'story/archive/gesten-soes-1952.jpg', width: 1280, height: 810, wide: true, alt: 'Købmand Otto Søes og personale i hvide kitler bag disken i Købmandsgården i Gesten 1952–1953', caption: 'Inde i købmand Otto Søes’ butik (Købmandsgården, Tværgade 19 i Gesten) i 1952–1953 — netop mens Poul, Karen, Lis og Jytte boede ovenpå. Gesten Sognearkiv (B127).' },
           { fig: 'story/archive/gesten-soes-butik-1960.jpg', width: 1280, height: 1229, alt: 'Luftfoto af Købmandsgården i Gesten ved Gesten Station med butik i stuen og lejlighed på 1. sal', caption: 'Luftfoto af Otto Søes’ røde købmandsgård ved Gesten Station: butikken lå i stueetagen og Poul og Karens lejlighed lige ovenpå på 1. sal. Gesten Sognearkiv (F137).' },
-          { fig: 'story/sisters.jpg', width: 1000, height: 1200, portrait: true, alt: 'Portræt af to unge kvinder med hovederne tæt sammen', caption: 'To unge kvinder i familiens bog. Siden har ingen billedtekst.' }
+          { fig: 'story/sisters.jpg', width: 1000, height: 1200, portrait: true, alt: 'Jytte og Lis med hovederne tæt sammen på et atelierportræt', caption: 'Søstrene Jytte og Lis, begge født Larsen. Familien har genkendt dem på det udaterede portræt fra afsnittet om Gesten.' }
         ],
         certainty: 'Det meste er familiens egne erindringer fra bogen. Vejviserne bekræfter, at barber Poul Larsen boede på Kærmindevej fra 1943 til 1946. Gesten Sognearkiv bekræfter købmand Otto Søes (1910–2000) og hans butik i 1952–1953.',
         sources: [
           BOOK,
+          text('Kolding Kristkirkes Sogn, fødte piger 1942, nr. 49. Lis’ fødselsindførsel nævner forældrenes vielse.'),
+          text('Familien har identificeret Jytte og Lis på portrættet fra bogen.'),
           web('Kolding Vejviser 1943, PDF-side 72 — Kærmindevej og Borgergade', 'https://slaegtsbibliotek.dk/2023/938283.pdf#page=72'),
           web('Mindeside for Lis Hørlyk Petersen', 'https://afdoede.dk/minde/200413/lis-hoerlyk-petersen'),
           web('Gesten Sognearkiv — Købmand Otto Søes med personale 1952–1953 (B127)', 'https://arkiv.dk/vis/5815812'),
@@ -300,12 +303,13 @@ window.FAMILY_STORY = (() => {
           { quote: 'Hun ville så absolut ikke have hverken besøg eller håndtryk eller lykønskningskort af borgmesteren i Kolding.', by: 'Familiens bog' },
           { p: 'Lis blev tandtekniker. Hun blev gift med Erik Petersen, og de fik Lena. Lis døde den 13. august 2020. Jytte blev gift med Ole Mathiesen, og deres førstefødte er Jan. Sammen med Pia Hørlyk Brogaard satte Jytte, Ole, Lena og Jan sig ned og fortalte, hvad de huskede. Det blev til bogen, som denne historie bygger på.' },
           { fig: 'story/wave3/1963_64-265-detail.jpg', full: 'story/wave3/1963_64-265.jpg', width: 700, height: 300, alt: 'Jytte Hørlyck Larsen, kioskejer Poul A Larsen og tandtekniker Lis H Larsen', caption: 'Kolding Vejviser 1963–64, PDF-side 265. Under nr. 33 står begge døtre sammen med Poul. Jytte står som medhjælper og Lis som tandtekniker.' },
-          { fig: 'story/woman.jpg', width: 1200, height: 900, alt: 'Kvinde med hånden mod kinden, fotograferet udendørs', caption: 'Fra familiens bog, uden navn.' },
+          { fig: 'story/woman.jpg', width: 1200, height: 900, alt: 'Karen Marie Hørlyk sidder udendørs med hånden mod kinden', caption: 'Karen Marie Hørlyk, mor til Jytte og Lis. Familien har genkendt hende på portrættet fra familiebogens sidste kapitel.' },
           { p: 'Fra Langmose til Sct. Jørgens Gade er der knap tre hundrede år. De fleste undervejs var bønder, daglejere, tjenestefolk og håndværkere, og de efterlod sig ikke meget mere end nogle linjer i en kirkebog. Poul og Karen efterlod sig også en kiosk, et par skotskterriere og en historie om et kys.' }
         ],
         certainty: 'Datoerne står i familiens bog og på mindesiden for Lis. Bogen skriver, at Poul blev 72, men hans fødsels- og dødsdag giver 71.',
         sources: [
           BOOK,
+          text('Familien har identificeret Karen Marie på udendørsportrættet.'),
           web('Mindeside for Lis Hørlyk Petersen', 'https://afdoede.dk/minde/200413/lis-hoerlyk-petersen'),
           web('Kolding Vejviser 1963–64, PDF-side 265 — Lis som tandtekniker', 'https://slaegtsbibliotek.dk/2024/941522.pdf#page=265')
         ]
@@ -317,8 +321,7 @@ window.FAMILY_STORY = (() => {
       items: [
         'Er de to portrætter fra 1941 i Kolding Stadsarkiv (B9144 og B9145, Knudsen og Jochumsen) af Lauritz og Jensine Marie Hørlyk — og er portrættet fra 1943 (B9142) af Elna?',
         'Hvem er familien på det gamle atelierfoto fra Borgergade-siden?',
-        'Hvem er de andre på bogens billeder?',
-        'Hvornår blev Poul og Karen gift?',
+        'Hvem står på gruppebilledet på bogens første side, fra venstre mod højre? Er Poul med, eller er det Karen og hendes fem søskende? Kan nogen genkende stuen?',
         'Hvornår døde Pouls mor, Anna Johanne, og hvad fik Poul fortalt om hende?',
         'Var ”husbestyrerinden” Andrea en anden end Anne Marie?',
         'Hvornår boede familien i Sørvad og Gesten?'

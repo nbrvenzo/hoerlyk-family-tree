@@ -48,10 +48,10 @@ window.TIMELINE_VIEW = (() => {
           year: p.birthYear,
           dateLabel: p.birthDisplay || String(p.birthYear),
           type: 'birth',
-          typeLabel: 'Birth',
+          typeLabel: 'Fødsel',
           branch: p.branch,
           grade: p.grade,
-          title: `${p.name} born`,
+          title: `${p.name} bliver født`,
           place: placeName,
           detail: p.role || p.notes || '',
           peopleIds: [p.id],
@@ -67,7 +67,7 @@ window.TIMELINE_VIEW = (() => {
           year: deedYear,
           dateLabel: yMatch ? yMatch[1] : (p.birthDisplay || String(deedYear)),
           type: 'deed',
-          typeLabel: 'Historical note',
+          typeLabel: 'Historisk note',
           branch: p.branch,
           grade: p.grade,
           title: p.name,
@@ -79,24 +79,24 @@ window.TIMELINE_VIEW = (() => {
       }
 
       if (p.deathYear) {
-        const deathScan = (p.scans || []).find(s => /death|burial|obituary|D_/i.test(s.label + s.file))?.file || leadScan;
+        const deathScan = (p.scans || []).find(s => /død|begrav|bisætt|dødsannonce|death|burial|obituary|D_/i.test(s.label + s.file))?.file || leadScan;
         events.push({
           id: `d_${p.id}`,
           year: p.deathYear,
           dateLabel: p.deathDisplay || String(p.deathYear),
           type: 'death',
-          typeLabel: 'Death',
+          typeLabel: 'Dødsfald',
           branch: p.branch,
           grade: p.grade,
-          title: `${p.name} died`,
+          title: `${p.name} dør`,
           place: placeName,
-          detail: p.role || (p.birthYear ? `Born ${p.birthDisplay || p.birthYear}` : ''),
+          detail: p.role || (p.birthYear ? `Født ${p.birthDisplay || p.birthYear}` : ''),
           peopleIds: [p.id],
           artifactFile: deathScan
         });
       }
     }
-    events.sort((a, b) => a.year - b.year || a.title.localeCompare(b.title));
+    events.sort((a, b) => a.year - b.year || a.title.localeCompare(b.title, 'da-DK'));
     allEventsCache = events;
     return events;
   }
@@ -122,7 +122,7 @@ window.TIMELINE_VIEW = (() => {
   function renderStories() {
     const stories = window.ARCHIVE_DATA.TIMELINE_STORIES.filter(s => !branchFilter || s.branch === branchFilter || s.branch === 'root');
     if (!stories.length) {
-      return '<div class="archive-empty">No stories match this grandparent line.</div>';
+      return '<div class="archive-empty">Der er ingen fortællinger om denne slægtsgren.</div>';
     }
     return `
       <div class="tl-stream tl-stream-stories">
@@ -137,7 +137,7 @@ window.TIMELINE_VIEW = (() => {
               <div class="tl-axis-col">
                 <span class="tl-dot" style="background:${b.color}" aria-hidden="true"></span>
                 ${thumb ? `
-                  <button type="button" class="tl-thumb-btn" data-tl-artifact="${escapeHtml(s.artifactFile || thumb)}" data-tl-caption="${escapeHtml(s.title)}" aria-label="Inspect archival document: ${escapeHtml(s.title)}">
+                  <button type="button" class="tl-thumb-btn" data-tl-artifact="${escapeHtml(s.artifactFile || thumb)}" data-tl-caption="${escapeHtml(s.title)}" aria-label="Se kilden til ${escapeHtml(s.title)}">
                     <img src="${escapeHtml(thumb)}" alt="${escapeHtml(s.title)}" loading="lazy" />
                   </button>
                 ` : '<div class="tl-thumb-spacer" aria-hidden="true"></div>'}
@@ -161,7 +161,7 @@ window.TIMELINE_VIEW = (() => {
       return true;
     });
     if (!allMatching.length) {
-      return '<div class="archive-empty">No events match the current filter.</div>';
+      return '<div class="archive-empty">Ingen begivenheder passer til de valgte filtre.</div>';
     }
 
     const INITIAL_CAP = 80;
@@ -207,7 +207,7 @@ window.TIMELINE_VIEW = (() => {
                         ${ev.detail ? `<p class="tl-event-detail">${escapeHtml(ev.detail)}</p>` : ''}
                       </div>
                       ${ev.artifactFile ? `
-                        <button type="button" class="tl-mini-thumb" data-tl-artifact="${escapeHtml(ev.artifactFile)}" data-tl-caption="${escapeHtml(ev.title)}" aria-label="View scan for ${escapeHtml(ev.title)}">
+                        <button type="button" class="tl-mini-thumb" data-tl-artifact="${escapeHtml(ev.artifactFile)}" data-tl-caption="${escapeHtml(ev.title)}" aria-label="Se skanningen for ${escapeHtml(ev.title)}">
                           <img src="${escapeHtml(ev.artifactFile)}" alt="" loading="lazy" />
                         </button>
                       ` : ''}
@@ -221,7 +221,7 @@ window.TIMELINE_VIEW = (() => {
       </div>
       ${remaining > 0 ? `
         <div class="tl-show-more-wrap">
-          <button type="button" class="tl-show-more-btn" id="tlShowMoreBtn">Show all ${allMatching.length} events</button>
+          <button type="button" class="tl-show-more-btn" id="tlShowMoreBtn">Vis alle ${allMatching.length} begivenheder</button>
         </div>
       ` : ''}
     `;
@@ -274,8 +274,8 @@ window.TIMELINE_VIEW = (() => {
     root.innerHTML = `
       <div class="tl-shell">
         <div class="tl-toolbar">
-          <div class="archive-branch-row" role="group" aria-label="Filter timeline by grandparent line">
-            <button type="button" class="archive-chip${!branchFilter ? ' is-active' : ''}" data-tl-branch="" aria-pressed="${!branchFilter}">All</button>
+          <div class="archive-branch-row" role="group" aria-label="Filtrér tidslinjen efter slægtsgren">
+            <button type="button" class="archive-chip${!branchFilter ? ' is-active' : ''}" data-tl-branch="" aria-pressed="${!branchFilter}">Alle</button>
             ${branches.map(b => {
               const info = app.data.branches[b];
               const active = branchFilter === b;
@@ -290,12 +290,12 @@ window.TIMELINE_VIEW = (() => {
 
           ${mode === 'all' ? `
             <div class="tl-toolbar-right">
-              <div class="archive-filter-row" role="group" aria-label="Filter by event type">
+              <div class="archive-filter-row" role="group" aria-label="Filtrér efter begivenhed">
                 ${[
-                  { id: 'all', label: 'All' },
-                  { id: 'birth', label: 'Births' },
-                  { id: 'deed', label: 'Notes' },
-                  { id: 'death', label: 'Deaths' }
+                  { id: 'all', label: 'Alle' },
+                  { id: 'birth', label: 'Fødsler' },
+                  { id: 'deed', label: 'Noter' },
+                  { id: 'death', label: 'Dødsfald' }
                 ].map(t => `
                   <button type="button" class="archive-chip${eventTypeFilter === t.id ? ' is-active' : ''}" data-tl-type="${t.id}" aria-pressed="${eventTypeFilter === t.id}">${t.label}</button>
                 `).join('')}
@@ -308,7 +308,7 @@ window.TIMELINE_VIEW = (() => {
           ${mode === 'stories' ? renderStories() : renderAllEvents()}
         </div>
 
-        <nav class="tl-era-rail" aria-label="Jump to century">
+        <nav class="tl-era-rail" aria-label="Gå til århundrede">
           ${ERA_TICKS.map(yr => `
             <button type="button" class="tl-era-btn" data-era-tick="${yr}">${yr}</button>
           `).join('')}

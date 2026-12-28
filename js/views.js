@@ -450,7 +450,7 @@ window.VIZ_ENGINES = (() => {
         class: `viz-wedge${isDimmed ? ' is-dimmed' : ''}`,
         tabindex: 0,
         role: 'button',
-        'aria-label': `${p.name}, generation ${p.gen}${p.birthDisplay ? `, ${p.birthDisplay}` : ''}${canFocus ? '. Double-click or press Shift+Enter to center fan here' : ''}`
+        'aria-label': `${p.name}, ${p.gen}. generation${p.birthDisplay ? `, ${p.birthDisplay}` : ''}${canFocus ? '. Dobbeltklik eller tryk Skift+Enter for at vise denne persons aner' : ''}`
       });
 
       // Invisible non-overlapping expanded hit target for narrow Strict-mode needles
@@ -552,8 +552,8 @@ window.VIZ_ENGINES = (() => {
       tabindex: 0,
       role: 'button',
       'aria-label': isDrilledDown
-        ? `${rootPerson.name} (Fan center — double-click to reset to Jytte and Lis)`
-        : `${rootPerson.name} (Root)`
+        ? `${rootPerson.name} (Aneviftens midte – dobbeltklik for at vende tilbage til Jytte og Lis)`
+        : `${rootPerson.name} (udgangspunkt)`
     });
     gHub.appendChild(el('circle', {
       cx: cx.toFixed(1),
@@ -957,7 +957,7 @@ window.VIZ_ENGINES = (() => {
         class: `viz-node viz-node-group${dimmedByBranch || dimmedByHover ? ' is-dimmed' : ''}`,
         tabindex: 0,
         role: 'button',
-        'aria-label': `${p.name} (${p.birthDisplay || 'Unknown'})`
+        'aria-label': `${p.name} (${p.birthDisplay || 'ukendt'})`
       });
 
       renderNodeSymbol(gNode, pt.x, pt.y, p, r, color, isSelected);
@@ -1204,7 +1204,7 @@ window.VIZ_ENGINES = (() => {
         class: `viz-node viz-node-group${dimmedByBranch || dimmedByHover ? ' is-dimmed' : ''}`,
         tabindex: 0,
         role: 'button',
-        'aria-label': `${p.name}, generation ${p.gen}`
+        'aria-label': `${p.name}, ${p.gen}. generation`
       });
 
       renderNodeSymbol(gNode, pt.x, pt.y, p, r, color, isSelected);
@@ -1402,7 +1402,7 @@ window.VIZ_ENGINES = (() => {
         class: 'viz-cluster',
         tabindex: 0,
         role: 'button',
-        'aria-label': `${c.primaryName}: ${count} recorded ${count === 1 ? 'person' : 'people'}`
+        'aria-label': `${c.primaryName}: ${count} ${count === 1 ? 'person' : 'personer'}`
       });
 
       // Crisp white circle interior

@@ -143,13 +143,13 @@
     const isFull = Math.round(state.year) >= data.yearMax;
     yearRangeLabel.textContent = isFull
       ? `${data.yearMin} – ${data.yearMax}`
-      : `Until ${Math.round(state.year)}`;
+      : `Til og med ${Math.round(state.year)}`;
     resetYearBtn.hidden = isFull;
 
     playBtn.classList.toggle('is-playing', state.playing);
     playBtn.setAttribute('aria-pressed', String(state.playing));
-    playBtn.setAttribute('aria-label', state.playing ? 'Pause timeline playback' : 'Play timeline from 1400 to 2026');
-    playLabel.textContent = state.playing ? 'Pause' : 'Play';
+    playBtn.setAttribute('aria-label', state.playing ? 'Sæt tidslinjen på pause' : 'Afspil tidslinjen fra 1400 til 2026');
+    playLabel.textContent = state.playing ? 'Pause' : 'Afspil';
 
     for (const item of histRects) {
       const passed = item.endYear - BIN_SPAN * 0.5 <= state.year;
@@ -167,24 +167,25 @@
   // RELATIONSHIP & GPS HELPERS
   // =========================================================================
   function relationToRoot(person) {
-    if (person.id === data.rootId) return 'The two sisters (Root)';
-    if (!person.ancestor) return person.role || 'Extended family';
+    if (person.id === data.rootId) return 'De to søstre';
+    if (!person.ancestor) return person.role || 'Øvrig familie';
     const g = person.gen;
-    if (g === 2) return person.sex === 'M' ? 'Father' : 'Mother';
+    if (g === 2) return person.sex === 'M' ? 'Far' : 'Mor';
     if (g === 3) {
-      const side = (person.branch === 'larsen' || person.branch === 'schjonnemann') ? 'Paternal' : 'Maternal';
-      return `${side} ${person.sex === 'M' ? 'Grandfather' : 'Grandmother'}`;
+      const paternal = person.branch === 'larsen' || person.branch === 'schjonnemann';
+      if (paternal) return person.sex === 'M' ? 'Farfar' : 'Farmor';
+      return person.sex === 'M' ? 'Morfar' : 'Mormor';
     }
-    if (g === 4) return person.sex === 'M' ? 'Great-Grandfather' : 'Great-Grandmother';
-    const greats = g - 3;
-    return `${greats}× Great-${person.sex === 'M' ? 'Grandfather' : 'Grandmother'}`;
+    if (g === 4) return person.sex === 'M' ? 'Oldefar' : 'Oldemor';
+    if (g === 5) return person.sex === 'M' ? 'Tipoldefar' : 'Tipoldemor';
+    return `${g - 4} × tip${person.sex === 'M' ? 'oldefar' : 'oldemor'}`;
   }
 
   function gradeLabel(g) {
-    if (g === 'A') return 'Direct primary source';
-    if (g === 'B') return 'Probable';
-    if (g === 'C') return 'Published monograph';
-    return 'Open archival gap';
+    if (g === 'A') return 'Dokumenteret i en primærkilde';
+    if (g === 'B') return 'Sandsynligt';
+    if (g === 'C') return 'Udgivet slægtsbog';
+    return 'Uafklaret';
   }
 
   function escapeHtml(str) {
@@ -264,12 +265,12 @@
     tooltip.innerHTML = `
       <div class="tooltip-title">${escapeHtml(p.name)}</div>
       <div class="tooltip-meta-row">
-        <span>${escapeHtml(dates || 'Dates unknown')}</span>
+        <span>${escapeHtml(dates || 'Ukendte datoer')}</span>
         ${pl ? `<span class="tooltip-place">${escapeHtml(pl.name)}</span>` : ''}
       </div>
       <div class="tooltip-badge-row">
         ${p.grade !== 'A' ? `<span class="gps-badge gps-${p.grade}">${escapeHtml(gradeLabel(p.grade))}</span>` : ''}
-        <span class="tooltip-place">Gen ${p.gen}</span>
+        <span class="tooltip-place">${p.gen}. generation</span>
         <span class="tooltip-place">${escapeHtml(relationToRoot(p))}</span>
       </div>
     `;
@@ -291,13 +292,13 @@
       return;
     }
     const placeNames = cluster.places.map(pl => pl.name).slice(0, 4).join(', ');
-    const more = cluster.places.length > 4 ? ` +${cluster.places.length - 4} more` : '';
+    const more = cluster.places.length > 4 ? ` +${cluster.places.length - 4} flere` : '';
     const years = cluster.people.filter(p => !p.birthYearEstimated).map(p => p.birthYear).filter(Boolean);
     const span = years.length ? `${Math.min(...years)} – ${Math.max(...years)}` : '';
     tooltip.innerHTML = `
       <div class="tooltip-title">${escapeHtml(cluster.primaryName)}</div>
       <div class="tooltip-meta-row">
-        <span>${cluster.people.length} ${cluster.people.length === 1 ? 'person' : 'people'}</span>
+        <span>${cluster.people.length} ${cluster.people.length === 1 ? 'person' : 'personer'}</span>
         ${span ? `<span class="tooltip-place">${span}</span>` : ''}
       </div>
       ${cluster.places.length > 1 ? `<div class="tooltip-sub" style="margin-top:4px;font-size:0.75rem">${escapeHtml(placeNames + more)}</div>` : ''}
@@ -321,8 +322,8 @@
     const branch = data.branches[p.branch] || data.branches.root;
     const place = p.placeId ? data.places[p.placeId] : null;
     const parents = [
-      p.fatherId ? { role: 'Father', p: byId.get(p.fatherId) } : null,
-      p.motherId ? { role: 'Mother', p: byId.get(p.motherId) } : null
+      p.fatherId ? { role: 'Far', p: byId.get(p.fatherId) } : null,
+      p.motherId ? { role: 'Mor', p: byId.get(p.motherId) } : null
     ].filter(x => x && x.p);
 
     const children = (childrenMap.get(p.id) || []).map(cid => byId.get(cid)).filter(Boolean);
@@ -331,7 +332,7 @@
     drawerEyebrow.innerHTML = `
       <span class="branch-dot" style="background:${branch.color}"></span>
       <span>${escapeHtml(relationToRoot(p))}</span>
-      ${p.gen > 0 ? `<span class="drawer-meta-muted">Gen ${p.gen}</span>` : ''}
+      ${p.gen > 0 ? `<span class="drawer-meta-muted">${p.gen}. generation</span>` : ''}
     `;
 
     const canCenterFan = Boolean(p.ancestor && (p.fatherId || p.motherId));
@@ -346,20 +347,20 @@
       ` : ''}
       ${canCenterFan && !isCurrentFanRoot ? `
         <div class="drawer-focus-bar">
-          <button type="button" class="action-btn action-btn-primary drawer-focus-btn" id="centerFanBtn">Center fan on ${escapeHtml(p.shortName)}</button>
+          <button type="button" class="action-btn action-btn-primary drawer-focus-btn" id="centerFanBtn">Vis anevifte for ${escapeHtml(p.shortName)}</button>
         </div>
       ` : isCurrentFanRoot && p.id !== data.rootId ? `
         <div class="drawer-focus-bar">
-          <button type="button" class="action-btn drawer-focus-btn" id="resetFanRootBtn">Reset fan to Jytte &amp; Lis</button>
+          <button type="button" class="action-btn drawer-focus-btn" id="resetFanRootBtn">Vis Jytte og Lis i midten igen</button>
         </div>
       ` : ''}
     `;
 
     const facts = [
-      p.birthDisplay ? { label: 'Born', value: p.birthDisplay } : null,
-      p.deathDisplay ? { label: 'Died', value: p.deathDisplay } : null,
-      place ? { label: 'Place', value: place.name } : null,
-      place ? { label: 'Region', value: `${place.region}, ${place.country}` } : null
+      p.birthDisplay ? { label: 'Født', value: p.birthDisplay } : null,
+      p.deathDisplay ? { label: 'Død', value: p.deathDisplay } : null,
+      place ? { label: 'Sted', value: place.name } : null,
+      place ? { label: 'Område', value: `${place.region}, ${place.country}` } : null
     ].filter(Boolean);
 
     if (facts.length) {
@@ -378,7 +379,7 @@
     if (p.sisters && p.sisters.length) {
       html += `
         <div class="deed-callout">
-          <div class="deed-callout-title">The Two Sisters</div>
+          <div class="deed-callout-title">De to søstre</div>
           ${p.sisters.map(s => `<div style="margin-top:6px"><strong>${escapeHtml(s.name)}</strong><div style="color:var(--ink-secondary);font-size:0.8125rem;margin-top:2px">${escapeHtml(s.detail)}</div></div>`).join('')}
         </div>
       `;
@@ -387,7 +388,7 @@
     if (p.deed) {
       html += `
         <div class="deed-callout">
-          <div class="deed-callout-title">Notable Historical Deed</div>
+          <div class="deed-callout-title">Historisk begivenhed</div>
           <div>${escapeHtml(p.deed)}</div>
         </div>
       `;
@@ -396,7 +397,7 @@
     if (p.notes) {
       html += `
         <div class="drawer-section">
-          <h3 class="drawer-section-title">Notes</h3>
+          <h3 class="drawer-section-title">Noter</h3>
           <p class="drawer-prose">${escapeHtml(p.notes)}</p>
         </div>
       `;
@@ -405,7 +406,7 @@
     if (p.source) {
       html += `
         <div class="drawer-section">
-          <h3 class="drawer-section-title">Source</h3>
+          <h3 class="drawer-section-title">Kilde</h3>
           <p class="drawer-prose">${escapeHtml(p.source)}</p>
         </div>
       `;
@@ -414,9 +415,9 @@
     if (p.findings && p.findings.length) {
       html += `
         <div class="drawer-section">
-          <h3 class="drawer-section-title">Research notes</h3>
+          <h3 class="drawer-section-title">Forskningsnoter</h3>
           <ul class="finding-list">
-            ${p.findings.map(f => `<li class="${f.differs ? 'is-differing' : ''}">${f.differs ? '<strong>Differs:</strong> ' : ''}${escapeHtml(f.text)}</li>`).join('')}
+            ${p.findings.map(f => `<li class="${f.differs ? 'is-differing' : ''}">${f.differs ? '<strong>Afvigelse.</strong> ' : ''}${escapeHtml(f.text)}</li>`).join('')}
           </ul>
         </div>
       `;
@@ -425,11 +426,11 @@
     if (p.links && p.links.length) {
       html += `
         <div class="drawer-section">
-          <h3 class="drawer-section-title">Records</h3>
+          <h3 class="drawer-section-title">Kildehenvisninger</h3>
           <ul class="record-list">
             ${p.links.map(l => `
               <li>
-                <a class="record-link" href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)}<span class="sr-only"> (opens in a new tab)</span></a>
+                <a class="record-link" href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)}<span class="sr-only"> (åbner i en ny fane)</span></a>
                 ${l.note ? `<span class="record-note">${escapeHtml(l.note)}</span>` : ''}
               </li>
             `).join('')}
@@ -441,7 +442,7 @@
     if (parents.length) {
       html += `
         <div class="drawer-section">
-          <h3 class="drawer-section-title">Parents</h3>
+          <h3 class="drawer-section-title">Forældre</h3>
           <div class="relation-list">
             ${parents.map(({ role, p: rel }) => relationRowHtml(rel, role)).join('')}
           </div>
@@ -452,9 +453,9 @@
     if (spouses.length) {
       html += `
         <div class="drawer-section">
-          <h3 class="drawer-section-title">Spouse</h3>
+          <h3 class="drawer-section-title">Ægtefælle</h3>
           <div class="relation-list">
-            ${spouses.map(rel => relationRowHtml(rel, 'Spouse')).join('')}
+            ${spouses.map(rel => relationRowHtml(rel, 'Ægtefælle')).join('')}
           </div>
         </div>
       `;
@@ -463,7 +464,7 @@
     if (children.length) {
       html += `
         <div class="drawer-section">
-          <h3 class="drawer-section-title">Children in Tree</h3>
+          <h3 class="drawer-section-title">Børn i slægtstræet</h3>
           <div class="relation-list">
             ${children.map(rel => relationRowHtml(rel, rel.birthDisplay || `Gen ${rel.gen}`)).join('')}
           </div>
@@ -474,7 +475,7 @@
     if (p.scans && p.scans.length) {
       html += `
         <div class="drawer-section">
-          <h3 class="drawer-section-title">Parish scans</h3>
+          <h3 class="drawer-section-title">Skannede kilder</h3>
           <div class="scan-grid">
             ${p.scans.map((s, idx) => `
               <button type="button" class="scan-card" data-scan-idx="${idx}">
@@ -491,12 +492,12 @@
     if (personPhotos.length) {
       html += `
         <div class="drawer-section">
-          <h3 class="drawer-section-title">Photos &amp; places</h3>
+          <h3 class="drawer-section-title">Billeder og steder</h3>
           <div class="scan-grid">
             ${personPhotos.map(a => `
               <button type="button" class="scan-card" data-photo-artifact-id="${escapeHtml(a.id)}">
                 <img class="scan-thumb" src="${escapeHtml(a.thumb)}" alt="${escapeHtml(a.title)}" loading="lazy" />
-                <span class="scan-label">${escapeHtml(a.title)}${a.dateDisplay ? ` (${escapeHtml(a.dateDisplay)})` : ''}</span>
+                <span class="scan-label">${a.identification === 'proposed' ? 'Muligvis på billedet · ' : ''}${escapeHtml(a.title)}${a.dateDisplay ? ` (${escapeHtml(a.dateDisplay)})` : ''}</span>
               </button>
             `).join('')}
           </div>
@@ -506,8 +507,8 @@
 
     html += `
       <div class="drawer-actions">
-        ${place ? `<button type="button" class="action-btn" id="jumpPlaceBtn">Show on Map</button>` : ''}
-        ${state.view !== 'tree' ? `<button type="button" class="action-btn" id="jumpTreeBtn">View in Tree</button>` : ''}
+        ${place ? `<button type="button" class="action-btn" id="jumpPlaceBtn">Vis på kort</button>` : ''}
+        ${state.view !== 'tree' ? `<button type="button" class="action-btn" id="jumpTreeBtn">Vis i træet</button>` : ''}
       </div>
     `;
 
@@ -551,7 +552,7 @@
       jumpTreeBtn.addEventListener('click', () => switchView('tree'));
     }
 
-    liveStatus.textContent = `Opened profile for ${p.name}`;
+    liveStatus.textContent = `Viser oplysninger om ${p.name}`;
     render();
   }
 
@@ -574,7 +575,7 @@
     state.selectedId = null;
     tooltip.hidden = true;
 
-    drawerEyebrow.innerHTML = `<span>${escapeHtml(cluster.primaryRegion)}</span><span class="drawer-meta-muted">${cluster.places.length} ${cluster.places.length === 1 ? 'parish' : 'parishes'}</span>`;
+    drawerEyebrow.innerHTML = `<span>${escapeHtml(cluster.primaryRegion)}</span><span class="drawer-meta-muted">${cluster.places.length} ${cluster.places.length === 1 ? 'sogn' : 'sogne'}</span>`;
 
     const sortedPeople = [...cluster.people].sort((a, b) => (a.birthYear || 9999) - (b.birthYear || 9999));
     const years = sortedPeople.filter(p => !p.birthYearEstimated).map(p => p.birthYear).filter(Boolean);
@@ -582,24 +583,24 @@
 
     let html = `
       <h2 class="drawer-title">${escapeHtml(cluster.primaryName)}</h2>
-      <p class="drawer-subtitle">${cluster.people.length} ${cluster.people.length === 1 ? 'person' : 'people'}${span ? `, ${span}` : ''}</p>
+      <p class="drawer-subtitle">${cluster.people.length} ${cluster.people.length === 1 ? 'person' : 'personer'}${span ? `, ${span}` : ''}</p>
     `;
 
     if (cluster.places.length > 1) {
       html += `
         <div class="drawer-actions" style="margin-top:0;margin-bottom:16px">
-          <button type="button" class="action-btn" id="zoomClusterBtn">Zoom in to separate ${cluster.places.length} parishes</button>
+          <button type="button" class="action-btn" id="zoomClusterBtn">Zoom ind for at se de ${cluster.places.length} sogne hver for sig</button>
         </div>
       `;
     }
 
     html += `
       <div class="drawer-section" style="margin-top:8px">
-        <h3 class="drawer-section-title">Recorded Ancestors &amp; Family</h3>
+        <h3 class="drawer-section-title">Aner og andre slægtninge</h3>
         <div class="relation-list">
           ${sortedPeople.map(p => {
             const pl = data.places[p.placeId];
-            const tag = [p.birthYearEstimated ? 'Year unknown' : p.birthYear || '?', cluster.places.length > 1 && pl ? pl.name.split(',')[0] : null].filter(Boolean).join(', ');
+            const tag = [p.birthYearEstimated ? 'Ukendt årstal' : p.birthYear || '?', cluster.places.length > 1 && pl ? pl.name.split(',')[0] : null].filter(Boolean).join(', ');
             return relationRowHtml(p, tag);
           }).join('')}
         </div>
@@ -694,7 +695,7 @@
       return `${sep}<button type="button" class="fan-crumb-btn" data-fan-crumb="${item.id}">${escapeHtml(label)}</button>`;
     }).join('');
 
-    html += `<button type="button" class="fan-crumb-reset" data-fan-crumb="${data.rootId}" aria-label="Reset fan to Jytte and Lis">Reset</button>`;
+    html += `<button type="button" class="fan-crumb-reset" data-fan-crumb="${data.rootId}" aria-label="Vis Jytte og Lis i midten af aneviften igen">Nulstil</button>`;
     fanBreadcrumb.innerHTML = html;
 
     fanBreadcrumb.querySelectorAll('[data-fan-crumb]').forEach(btn => {
@@ -706,7 +707,7 @@
     const p = byId.get(personId);
     if (!p) return;
     if (personId !== data.rootId && !p.fatherId && !p.motherId) {
-      liveStatus.textContent = `${p.name} has no earlier documented parents to expand.`;
+      liveStatus.textContent = `Vi kender ikke forældrene til ${p.name}.`;
       return;
     }
     state.fanRootId = personId;
@@ -720,8 +721,8 @@
       render();
     }
     liveStatus.textContent = personId === data.rootId
-      ? 'Reset fan chart to Jytte and Lis'
-      : `Fan chart centered on ${p.name}`;
+      ? 'Aneviften viser igen Jytte og Lis'
+      : `Aneviften viser aner til ${p.name}`;
   }
 
   // =========================================================================
@@ -757,7 +758,7 @@
 
     if (isFan) {
       rightHint.hidden = false;
-      rightHint.innerHTML = '<span class="hatch-chip" aria-hidden="true"></span><span>Published or open gap</span>';
+      rightHint.innerHTML = '<span class="hatch-chip" aria-hidden="true"></span><span>Fra en bog eller uafklaret</span>';
     } else {
       rightHint.hidden = true;
     }
@@ -908,7 +909,7 @@
             const pl = p.placeId ? data.places[p.placeId] : null;
             const placeL = pl ? `${pl.name} ${pl.region} ${pl.country}`.toLowerCase() : '';
             const roleL = (p.role || '').toLowerCase();
-            const hay = [nameL, roleL, p.birthDisplay, p.deathDisplay, p.notes, p.deed, ...(p.findings || []).map(f => f.text), `gen ${p.gen}`, `grade ${p.grade}`, placeL].join(' ').toLowerCase();
+            const hay = [nameL, roleL, p.birthDisplay, p.deathDisplay, p.notes, p.deed, ...(p.findings || []).map(f => f.text), `gen ${p.gen}`, `grad ${p.grade}`, `generation ${p.gen}`, gradeLabel(p.grade), relationToRoot(p), placeL].join(' ').toLowerCase();
             if (!hay.includes(q)) return null;
             const score = nameL.startsWith(q) ? 4 : nameL.includes(q) ? 3 : (placeL.includes(q) || roleL.includes(q)) ? 2 : 1;
             return { p, score };
@@ -921,7 +922,7 @@
     searchActiveIndex = 0;
 
     if (!matches.length) {
-      searchResults.innerHTML = `<div class="search-empty">No ancestors or parishes match “${escapeHtml(query)}”.</div>`;
+      searchResults.innerHTML = `<div class="search-empty">Ingen personer eller sogne matcher »${escapeHtml(query)}«.</div>`;
       return;
     }
 
@@ -940,7 +941,7 @@
           </span>
           <span style="display:inline-flex;align-items:center;gap:8px;flex-shrink:0">
             ${p.grade !== 'A' ? `<span class="gps-badge gps-${p.grade}">${p.grade}</span>` : ''}
-            <span class="relation-tag">Gen ${p.gen}</span>
+            <span class="relation-tag">${p.gen}. generation</span>
           </span>
         </button>
       `;
@@ -998,8 +999,8 @@
         b.setAttribute('aria-pressed', String(active));
       });
       liveStatus.textContent = mode === 'compact'
-        ? 'Fan layout set to Compact (leaf-weighted)'
-        : 'Fan layout set to Strict binary pedigree';
+        ? 'Aneviften vises med tilpassede felter'
+        : 'Aneviften vises med lige store felter i hvert led';
       render();
     });
   });
@@ -1013,7 +1014,7 @@
         b.setAttribute('aria-pressed', String(active));
       });
       window.ARTIFACTS_VIEW.setMode(mode);
-      liveStatus.textContent = mode === 'gallery' ? 'Artifacts view set to Gallery' : 'Artifacts view set to Index';
+      liveStatus.textContent = mode === 'gallery' ? 'Arkivet vises som galleri' : 'Arkivet vises som liste';
     });
   });
 
@@ -1026,7 +1027,7 @@
         b.setAttribute('aria-pressed', String(active));
       });
       window.TIMELINE_VIEW.setMode(mode);
-      liveStatus.textContent = mode === 'stories' ? 'Timeline set to curated Stories' : 'Timeline set to All events';
+      liveStatus.textContent = mode === 'stories' ? 'Tidslinjen viser udvalgte fortællinger' : 'Tidslinjen viser alle begivenheder';
     });
   });
 
