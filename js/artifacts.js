@@ -309,7 +309,6 @@ window.ARTIFACTS_VIEW = (() => {
 
     const baseWedgeParts = [];
     const hitWedgeParts = [];
-    const labelParts = [];
 
     for (const s of isolatedSlots) {
       const p = s.person;
@@ -355,21 +354,6 @@ window.ARTIFACTS_VIEW = (() => {
       const pathMarkup = `<path class="${cls}" d="${d}" fill="${fill}" fill-opacity="${fillOpacity}" stroke="${stroke}" stroke-width="${strokeW}" stroke-linejoin="round" vector-effect="non-scaling-stroke" data-insp-person="${escapeHtml(p.id)}" role="button" tabindex="0" aria-label="${escapeHtml(p.name)} (${p.gen}. generation)"><title>${escapeHtml(p.name)} (${p.gen}. generation)</title></path>`;
       if (isHit || isSoft) hitWedgeParts.push(pathMarkup);
       else baseWedgeParts.push(pathMarkup);
-
-      // Add a crisp short label on highlighted wedges when big enough to read cleanly
-      if (isHit || isSoft) {
-        const midA = (s.a0 + s.a1) / 2;
-        const midR = (r0 + r1) / 2;
-        const arcLen = midR * (s.a1 - s.a0);
-        const radThick = r1 - r0;
-        if (arcLen >= 26 && radThick >= 16) {
-          const [lx, ly] = polar(midR, midA);
-          const first = (p.shortName || p.name).split(' ')[0];
-          const label = first.length > 9 ? first.slice(0, 8) + '…' : first;
-          const deg = (midA * 180) / Math.PI + 90;
-          labelParts.push(`<text class="mini-fan-label" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" dominant-baseline="central" transform="rotate(${deg.toFixed(1)} ${lx.toFixed(1)} ${ly.toFixed(1)})">${escapeHtml(label)}</text>`);
-        }
-      }
     }
 
     const rootHit = directHits.has(rootPerson.id);
@@ -379,11 +363,11 @@ window.ARTIFACTS_VIEW = (() => {
     const hubStroke = rootHit ? '#ffffff' : '#1c1d20';
     const hubMarkup = `<path class="mini-fan-wedge${rootHit ? ' is-hit' : ''}" d="${hubD}" fill="${hubFill}" stroke="${hubStroke}" stroke-width="${rootHit ? '1.5' : '1'}" stroke-linejoin="round" vector-effect="non-scaling-stroke" data-insp-person="${escapeHtml(rootPerson.id)}" role="button" tabindex="0" aria-label="${escapeHtml(rootPerson.name)}"><title>${escapeHtml(rootPerson.name)}</title></path>`;
 
-    const pad = 12;
+    const pad = 3;
     const vbX = (minX - pad).toFixed(1);
     const vbY = (minY - pad).toFixed(1);
-    const vbW = Math.max(90, (maxX - minX) + pad * 2).toFixed(1);
-    const vbH = Math.max(60, (maxY - minY) + pad * 2).toFixed(1);
+    const vbW = Math.max(40, (maxX - minX) + pad * 2).toFixed(1);
+    const vbH = Math.max(30, (maxY - minY) + pad * 2).toFixed(1);
 
     // Friendly family label for the isolated slice
     const branchLabel = hitBranches.size === 1
@@ -402,7 +386,6 @@ window.ARTIFACTS_VIEW = (() => {
             ${rootHit ? '' : hubMarkup}
             ${hitWedgeParts.join('')}
             ${rootHit ? hubMarkup : ''}
-            ${labelParts.join('')}
           </svg>
         </div>
       </div>

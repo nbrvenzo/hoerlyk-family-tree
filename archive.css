@@ -1012,13 +1012,13 @@ body.is-archive-paper .topbar {
 .inspector-minifan-card {
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.045);
-  padding: 12px 10px 10px;
+  padding: 4px;
 }
 
 .inspector-minifan-svg {
   display: block;
   width: 100%;
-  max-height: 205px;
+  max-height: 185px;
   height: auto;
   margin: 0 auto;
   overflow: visible;
@@ -1027,17 +1027,6 @@ body.is-archive-paper .topbar {
 .mini-fan-wedge {
   cursor: pointer;
   transition: opacity 140ms var(--ease-out), filter 140ms var(--ease-out);
-}
-
-.mini-fan-label {
-  font-size: 9.5px;
-  font-weight: 600;
-  fill: #ffffff;
-  pointer-events: none;
-  paint-order: stroke;
-  stroke: rgba(17, 19, 21, 0.45);
-  stroke-width: 2.2px;
-  stroke-linejoin: round;
 }
 
 @media (hover: hover) {
