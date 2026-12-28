@@ -206,7 +206,10 @@ window.ARTIFACTS_VIEW = (() => {
       }
     }
 
-    // Build path from root down/up to highlighted people so lineage context glows softly
+    const allHits = new Set([...directHits, ...softHits]);
+    if (!allHits.size) return '';
+
+    // Build parent -> child map to trace lineage back to root
     const childrenOf = new Map();
     for (const s of slots) {
       const p = s.person;
@@ -223,7 +226,7 @@ window.ARTIFACTS_VIEW = (() => {
     }
 
     const pathNodes = new Set();
-    const queue = [...directHits, ...softHits];
+    const queue = [...allHits];
     while (queue.length) {
       const cur = queue.pop();
       for (const ch of (childrenOf.get(cur) || [])) {
@@ -234,13 +237,53 @@ window.ARTIFACTS_VIEW = (() => {
       }
     }
 
-    const W = 280;
-    const H = 152;
-    const cx = W / 2;
-    const cy = H - 10;
-    const innerR = 20;
-    const outerR = 132;
-    const rings = Math.max(6, maxRingSeen);
+    // Determine which branches and rings are relevant so we isolate only this family
+    const hitBranches = new Set();
+    let maxHitRing = 0;
+    for (const s of slots) {
+      if (allHits.has(s.person.id)) {
+        if (s.ring > maxHitRing) maxHitRing = s.ring;
+        if (s.person.branch && s.person.branch !== 'root') hitBranches.add(s.person.branch);
+        else if (s.branch && s.branch !== 'root') hitBranches.add(s.branch);
+      }
+    }
+    // If only root or gen-2 (Poul/Karen), keep a clean 3-ring family view; otherwise cap at maxHitRing + 1
+    const ringCap = Math.min(maxRingSeen, Math.max(3, maxHitRing + 1));
+
+    // Also include immediate parents of hit people (1 ring beyond hit) for context
+    const hitParents = new Set();
+    for (const pid of allHits) {
+      const p = byId.get(pid);
+      if (!p) continue;
+      if (p.fatherId) hitParents.add(p.fatherId);
+      if (p.motherId) hitParents.add(p.motherId);
+    }
+
+    // Filter slots to only the relevant family slice
+    const isolatedSlots = slots.filter(s => {
+      if (s.ring > ringCap) return false;
+      const id = s.person.id;
+      if (allHits.has(id) || pathNodes.has(id) || hitParents.has(id)) return true;
+      // Keep immediate family context in the same branch(es)
+      if (hitBranches.size > 0 && hitBranches.has(s.branch)) {
+        // For deeper ancestors, keep ring <= maxHitRing within that branch
+        return s.ring <= Math.max(2, maxHitRing);
+      }
+      // If root-only (e.g. Jytte & Lis), show the inner 2 rings (parents & grandparents)
+      if (hitBranches.size === 0) return s.ring <= 2;
+      return false;
+    });
+
+    // Build radii dynamically for just ringCap rings so wedges are generous and legible
+    const cx = 200;
+    const cy = 200;
+    const innerR = ringCap <= 4 ? 32 : 24;
+    const outerR = 176;
+    const ringBounds = [innerR];
+    for (let i = 1; i <= ringCap; i++) {
+      const t = Math.pow(i / ringCap, 0.9);
+      ringBounds.push(innerR + (outerR - innerR) * t);
+    }
 
     const polar = (r, a) => [cx + r * Math.cos(a), cy + r * Math.sin(a)];
     const sectorPath = (r0, r1, a0, a1) => {
@@ -252,61 +295,113 @@ window.ARTIFACTS_VIEW = (() => {
       return `M${x0.toFixed(1)},${y0.toFixed(1)} L${x1.toFixed(1)},${y1.toFixed(1)} A${r1.toFixed(1)},${r1.toFixed(1)} 0 ${large} 1 ${x2.toFixed(1)},${y2.toFixed(1)} L${x3.toFixed(1)},${y3.toFixed(1)} A${r0.toFixed(1)},${r0.toFixed(1)} 0 ${large} 0 ${x0.toFixed(1)},${y0.toFixed(1)} Z`;
     };
 
-    const ringBounds = [innerR];
-    for (let i = 1; i <= rings; i++) {
-      // Slightly thicker inner rings so close generations are easy to read
-      const t = Math.pow(i / rings, 0.88);
-      ringBounds.push(innerR + (outerR - innerR) * t);
-    }
+    // Track tight bounding box of the isolated family so the viewBox zooms directly in
+    let minX = cx - innerR;
+    let maxX = cx + innerR;
+    let minY = cy - innerR;
+    let maxY = cy;
+    const expandBox = (x, y) => {
+      if (x < minX) minX = x;
+      if (x > maxX) maxX = x;
+      if (y < minY) minY = y;
+      if (y > maxY) maxY = y;
+    };
 
-    const wedges = slots.map(s => {
+    const wedgeParts = [];
+    const labelParts = [];
+
+    for (const s of isolatedSlots) {
       const p = s.person;
       const r0 = ringBounds[s.ring - 1];
       const r1 = ringBounds[s.ring];
       const d = sectorPath(r0, r1, s.a0, s.a1);
+
+      // Sample arc endpoints + midpoint + top crest if crossed
+      for (const r of [r0, r1]) {
+        const samples = [s.a0, (s.a0 + s.a1) / 2, s.a1];
+        if (s.a0 < Math.PI * 1.5 && s.a1 > Math.PI * 1.5) samples.push(Math.PI * 1.5);
+        for (const a of samples) {
+          const [px, py] = polar(r, a);
+          expandBox(px, py);
+        }
+      }
+
       const isHit = directHits.has(p.id);
       const isSoft = !isHit && softHits.has(p.id);
       const isPath = !isHit && !isSoft && pathNodes.has(p.id);
       const col = branchColor(s.branch);
 
-      let fill = 'rgba(255,255,255,0.08)';
+      let fill = 'rgba(255,255,255,0.09)';
       let fillOpacity = '1';
       let stroke = '#1c1d20';
-      let strokeW = '0.8';
+      let strokeW = '1';
       let cls = 'mini-fan-wedge';
 
       if (isHit) {
         fill = col;
         stroke = '#ffffff';
-        strokeW = '1.25';
+        strokeW = '1.6';
         cls += ' is-hit';
       } else if (isSoft) {
         fill = col;
-        fillOpacity = '0.72';
-        stroke = 'rgba(255,255,255,0.75)';
-        strokeW = '1';
+        fillOpacity = '0.75';
+        stroke = 'rgba(255,255,255,0.8)';
+        strokeW = '1.2';
         cls += ' is-hit';
       } else if (isPath) {
         fill = col;
-        fillOpacity = '0.32';
+        fillOpacity = '0.38';
+      } else {
+        fill = col;
+        fillOpacity = '0.16';
       }
 
-      return `<path class="${cls}" d="${d}" fill="${fill}" fill-opacity="${fillOpacity}" stroke="${stroke}" stroke-width="${strokeW}" data-insp-person="${escapeHtml(p.id)}" role="button" tabindex="0" aria-label="${escapeHtml(p.name)} (${p.gen}. generation)"><title>${escapeHtml(p.name)} (${p.gen}. generation)</title></path>`;
-    }).join('');
+      wedgeParts.push(`<path class="${cls}" d="${d}" fill="${fill}" fill-opacity="${fillOpacity}" stroke="${stroke}" stroke-width="${strokeW}" data-insp-person="${escapeHtml(p.id)}" role="button" tabindex="0" aria-label="${escapeHtml(p.name)} (${p.gen}. generation)"><title>${escapeHtml(p.name)} (${p.gen}. generation)</title></path>`);
+
+      // Add a crisp short label on highlighted wedges when big enough to read cleanly
+      if (isHit || isSoft) {
+        const midA = (s.a0 + s.a1) / 2;
+        const midR = (r0 + r1) / 2;
+        const arcLen = midR * (s.a1 - s.a0);
+        const radThick = r1 - r0;
+        if (arcLen >= 26 && radThick >= 16) {
+          const [lx, ly] = polar(midR, midA);
+          const first = (p.shortName || p.name).split(' ')[0];
+          const label = first.length > 9 ? first.slice(0, 8) + '…' : first;
+          const deg = (midA * 180) / Math.PI + 90;
+          labelParts.push(`<text class="mini-fan-label" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" dominant-baseline="central" transform="rotate(${deg.toFixed(1)} ${lx.toFixed(1)} ${ly.toFixed(1)})">${escapeHtml(label)}</text>`);
+        }
+      }
+    }
 
     const rootHit = directHits.has(rootPerson.id);
     const rootPath = !rootHit && pathNodes.has(rootPerson.id);
     const hubD = `M${(cx - innerR).toFixed(1)},${cy.toFixed(1)} A${innerR},${innerR} 0 0 1 ${(cx + innerR).toFixed(1)},${cy.toFixed(1)} Z`;
-    const hubFill = rootHit ? '#f6f5f0' : rootPath ? 'rgba(246,245,240,0.28)' : 'rgba(255,255,255,0.12)';
+    const hubFill = rootHit ? '#f6f5f0' : rootPath ? 'rgba(246,245,240,0.34)' : 'rgba(255,255,255,0.14)';
     const hubStroke = rootHit ? '#ffffff' : '#1c1d20';
+
+    const pad = 12;
+    const vbX = (minX - pad).toFixed(1);
+    const vbY = (minY - pad).toFixed(1);
+    const vbW = Math.max(90, (maxX - minX) + pad * 2).toFixed(1);
+    const vbH = Math.max(60, (maxY - minY) + pad * 2).toFixed(1);
+
+    // Friendly family label for the isolated slice
+    const branchLabel = hitBranches.size === 1
+      ? (app.data.branches[[...hitBranches][0]]?.short || 'Viften')
+      : 'Nærmeste familie';
 
     return `
       <div class="inspector-section inspector-minifan-section">
-        <div class="inspector-section-label">Placering i viften</div>
+        <div class="inspector-minifan-head">
+          <span class="inspector-section-label">Placering i viften</span>
+          <span class="inspector-minifan-scope">${escapeHtml(branchLabel)}</span>
+        </div>
         <div class="inspector-minifan-card">
-          <svg class="inspector-minifan-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Lille vifte, der viser hvor personerne i kilden ligger i slægtstræet">
-            ${wedges}
-            <path class="mini-fan-wedge${rootHit ? ' is-hit' : ''}" d="${hubD}" fill="${hubFill}" stroke="${hubStroke}" stroke-width="${rootHit ? '1.3' : '0.8'}" data-insp-person="${escapeHtml(rootPerson.id)}" role="button" tabindex="0" aria-label="${escapeHtml(rootPerson.name)}"><title>${escapeHtml(rootPerson.name)}</title></path>
+          <svg class="inspector-minifan-svg" viewBox="${vbX} ${vbY} ${vbW} ${vbH}" role="img" aria-label="Udsnit af viften for ${escapeHtml(branchLabel)}">
+            ${wedgeParts.join('')}
+            <path class="mini-fan-wedge${rootHit ? ' is-hit' : ''}" d="${hubD}" fill="${hubFill}" stroke="${hubStroke}" stroke-width="${rootHit ? '1.6' : '1'}" data-insp-person="${escapeHtml(rootPerson.id)}" role="button" tabindex="0" aria-label="${escapeHtml(rootPerson.name)}"><title>${escapeHtml(rootPerson.name)}</title></path>
+            ${labelParts.join('')}
           </svg>
         </div>
       </div>
