@@ -44,6 +44,8 @@
   const BIRTH_JENS_1806 = scan('Fødsel for Jens, Engbjerg 1806', 509072, 27113511);
   const BIRTH_MARIANE_1819 = scan('Fødsel for Mariane, Ulfborg 1819, nr. 12', 387629, 74163484);
   const BIRTH_LORENTZ_1826 = scan('Dåb af Lorenz Peter, Burkal 1826, nr. 25', 450451, 80727967);
+  const WEDDING_ENGBJERG_1802 = scan('Peder og Annes vielse, Engbjerg 1802', 509072, 27113516);
+  const CENSUS_1787_MELLEMBYE = census('Folketællingen 1787, Mellembye, Vemb', 'C1689, linje 96');
   const CENSUS_1834_NEIRUP = census('Folketællingen 1834, Nørre Neirup, Engbjerg', 'B1020, linje 121');
   const CENSUS_1801_NEIRUP = census('Folketællingen 1801, Neyrup, Engbjerg', 'A0255, linje 78');
   const CENSUS_1834_MUUSHOLM = census('Folketællingen 1834, Muusholm, Vandborg', 'C2995, linje 297');
@@ -427,13 +429,32 @@
       links: [BIRTH_MARIANE_1819, CENSUS_1834_ULFKJAER, WEDDING_ULFBORG_1853]
     },
     peder_jensen_engbjerg: {
-      findings: [{ text: 'I 1801 var han 32 år, ugift, gårdmand og landrytter i Neyrup. Tjenestepigen Anne Jensdatter på 31 år var sandsynligvis hans senere hustru.' }],
-      links: [CENSUS_1801_NEIRUP, CENSUS_1834_NEIRUP, BIRTH_JENS_1806]
+      set: { edgeGrade: 'C' },
+      findings: [
+        { text: 'Peder Jensen Nejerup og tjenestepigen Anne fra Vemb blev viet i Engbjerg 7. oktober 1802. Præsten lod feltet med hendes fars navn stå tomt. Det er den eneste vielse af en Peder fra Nejrup i sognet fra 1799 til 1810.' },
+        { text: 'I 1801 var han 32 år, ugift, gårdmand og landrytter i Neyrup. Tjenestepigen Anne Jensdatter på 31 år var sandsynligvis hans senere hustru.' },
+        { text: 'Hans forældre er ikke fastslået. To drenge i folketællingen 1787 i Engbjerg kan være ham. Den ene er Peder på 18 år, søn af Jens Pedersen og Maren Christensdatter, som vises her i træet. Den anden er Peder på 20 år, søn af Kiersten Pedersdatter og stedsøn af Søren Gregersen. Han boede i Nejrup i 1801, ved siden af vores Peder.', differs: true }
+      ],
+      links: [
+        WEDDING_ENGBJERG_1802,
+        CENSUS_1801_NEIRUP,
+        CENSUS_1834_NEIRUP,
+        BIRTH_JENS_1806,
+        census('Folketællingen 1787, Engbjerg, Peder på 18 år', 'A0251, linje 99'),
+        census('Folketællingen 1787, Engbjerg, Peder på 20 år', 'A0251, linje 82')
+      ]
     },
     ane_jensdatter_vemb: {
-      findings: [{ text: 'I 1801 var en 31-årig Anne Jensdatter tjenestepige på Peder Jensens gård. Hun er sandsynligvis den kvinde, han senere giftede sig med.' }],
-      links: [CENSUS_1801_NEIRUP, CENSUS_1834_NEIRUP]
+      set: { edgeGrade: 'B' },
+      findings: [
+        { text: 'Ved vielsen i Engbjerg 7. oktober 1802 står der, at hun kom fra Vemb, men ikke hvad hendes far hed.' },
+        { text: 'Forældrene er sandsynlige, men ikke bevist. I 1787 boede der kun én ugift Anne Jensdatter i Vemb: 16 år gammel, datter af Jens Nielsen og Johanne Christensdatter i Mellembye. Vi har ikke fundet en senere kilde, der nævner hendes forældre.' },
+        { text: 'I 1801 var en 31-årig Anne Jensdatter tjenestepige på Peder Jensens gård. Hun er sandsynligvis den kvinde, han senere giftede sig med.' }
+      ],
+      links: [WEDDING_ENGBJERG_1802, CENSUS_1787_MELLEMBYE, CENSUS_1801_NEIRUP, CENSUS_1834_NEIRUP]
     },
+    jens_nielsen_vemb: { links: [CENSUS_1787_MELLEMBYE] },
+    johanne_christensdatter_vemb: { links: [CENSUS_1787_MELLEMBYE] },
     simon_pedersen_torring: {
       set: { edgeGrade: 'B' },
       findings: [{ text: 'Forældrene er ikke endeligt fastslået. Den eneste Simon Pedersen i den rette alder i afskriften af folketællingen 1787 i Tørring er to år og bor hos Peder Veye og Anne Marie Simonsdatter på Kallesøgaard. Vi har endnu ikke fundet en senere kilde, der nævner hans forældre.', differs: true }],

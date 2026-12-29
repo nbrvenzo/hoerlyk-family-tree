@@ -1,6 +1,6 @@
 # Lena Hørlyk Petersen's family: what we know so far
 
-_As of 26 December 2026_
+_As of 29 December 2026_
 
 ## Tree
 
@@ -35,11 +35,12 @@ _As of 26 December 2026_
       - Mother: **Marie Jensine**, baptised Jensine Marie Jensen (born 1889)
         - Parents: **Christen Jensen Guldberg** and **Marie Kirstine Pedersen** (born 1856)
           - Christen's parents: **Jens Pedersen Nerup** (born 1806) and **Ane Marie Simonsen** (born about 1818) of Guldberg farm, Vandborg
-            - Jens's parents: **Peder Jensen** (born about 1769) and **Ane Jensdatter** of Nørre Neirup farm, Engbjerg
+            - Jens's parents: **Peder Jensen** (born about 1769) and **Ane Jensdatter** of Nørre Neirup farm, Engbjerg, married 7 October 1802
+              - Ane's parents, probably: **Jens Nielsen** (born about 1727) and **Johanne Christensdatter** (born about 1747), Mellembye, Vemb
             - Ane Marie's parents: **Simon Pedersen** (born about 1785) and **Ane Kirstine Hansdatter** of Muusholm farm, Vandborg
               - Simon's parents, probably: **Peder Veye** and **Anne Marie Simonsdatter** of Kallesøgaard, Tørring
           - Marie's parents: **Lorens Peder Pedersen** (born 1826) and **Marianne Christensen** (born 1819), later of Fjaltring
-            - Lorens's parents, very likely: **Andreas Christian Petersen** and **Anna Cathrina Klingenberg** of Jyndevad, Burkal parish
+            - Lorens's parents: **Andreas Christian Petersen** and **Anna Cathrina Klingenberg** of Jyndevad, Burkal parish
             - Marianne's parents: **Christen Larsen Ulfkjær** (born about 1784) and **Kirstine Laursdatter** of Ulfkjær farm, Ulfborg
 
 ## How sure each step back is
@@ -59,10 +60,11 @@ Grades follow the [genealogy skill](https://github.com/ItIsCuthNotCup/genealogy-
 | Christen Jensen Guldberg | Jens Pedersen and Ane Marie Simonsen | A | The 1901 census gives the mason's birth as 15 December 1856 in Vandborg, the same date and parish as the boy at Guldberg farm |
 | Marie Kirstine Pedersen | Lorens Peder Pedersen and Marianne Christensen | A | Wedding entry names her father, and her birth entry both parents, at the right age |
 | Jens Pedersen Nerup | Peder Jensen and Ane Jensdatter | A | Birth and confirmation name his father, the 1834 census lists him as the couple's son, and his brother Mads stood surety at his wedding |
+| Ane Jensdatter | Jens Nielsen and Johanne Christensdatter | B | The wedding entry says she came from Vemb, and only one unmarried Anne Jensdatter lived there in 1787, at the right age; no record after that names her parents |
 | Ane Marie Simonsen | Simon Pedersen and Ane Kirstine Hansdatter | A | Three censuses list her as their daughter, and Simon Muusholm stood surety at her wedding |
 | Simon Pedersen of Muusholm | Peder Veye and Anne Marie Simonsdatter | B | The only Simon Pedersen of the right age in Tørring in the transcribed 1787 census; he named children Peder and Ane Marie; no later record names his parents |
 | Marianne Christensen | Christen Larsen Ulfkjær and Kirstine Laursdatter | A | Birth entry and 1834 census; her wedding entry uses the farm name Ulfkjær and the right age |
-| Lorens Peder Pedersen | Andreas Christian Petersen and Anna Cathrina Klingenberg | B | Birth entry with the same rare name, and the parish and age fit his wedding and two censuses; no later record names his parents |
+| Lorens Peder Pedersen | Andreas Christian Petersen and Anna Cathrina Klingenberg | A | Birth entry, and his mother's death entry of 1868 names her son "Lorenz Peter i Ulborg", the parish where he married |
 | Poul Andreas Larsen | Carl Gustav Larsen and Anna Johanne Schjønnemann | A | Baptism and 1940 census |
 | Carl Gustav Larsen | Poul Larsen and Mathilde Gustavson | A | Baptism and both weddings |
 | Poul Larsen (1866) | Mette Cathrine Larsen | A | Baptism and wedding |
@@ -141,9 +143,11 @@ Grades follow the [genealogy skill](https://github.com/ItIsCuthNotCup/genealogy-
 
 - **Jens Pedersen Nerup**, carpenter of Engbjerg, 40, and **Ane Marie Simonsdatter Muusholm** of Vandborg, 28, married in Vandborg church on 13 April 1846. The sureties were **Simon Muusholm** and **Mads Pedersen Nerup** of Engbjerg. [Vandborg 1846, no. 2](https://arkivalieronline.rigsarkivet.dk/da/billedviser?bsid=386104#386104,74130697)
 - **Jens Pedersen Nerup** was born in late 1806, son of **Peder Nerup** and **Anne**; the priest left her surname blank. The day is the 28th, but the month is smudged. [Engbjerg births 1806](https://arkivalieronline.rigsarkivet.dk/da/billedviser?bsid=509072#509072,27113511) He was confirmed in 1821, aged 14, next to his brother Mads, 16. [Engbjerg confirmations 1821, no. 3](https://arkivalieronline.rigsarkivet.dk/da/billedviser?bsid=386030#386030,74129302)
+- **Peder Jensen Nejerup** and the maid **Anne** from Vemb were married in Engbjerg on 7 October 1802; the priest left her father's name blank. It is the only wedding of a Peder of Nejrup there from 1799 to 1810, and it fits the couple in the 1834 census. [Engbjerg weddings 1802](https://arkivalieronline.rigsarkivet.dk/da/billedviser?bsid=509072#509072,27113516)
 - **Lorentz Peter Pedersen** of Burkal parish, 27, and **Mariane Christensdatter Ulfkjær** of Sønderkjær, 34, married in Ulfborg on 25 October 1853. [Ulfborg 1853, no. 7](https://arkivalieronline.rigsarkivet.dk/da/billedviser?bsid=387648#387648,74163780)
 - **Mariane**: born 14 October 1819 and baptised 5 December, daughter of farmer **Christen Ulfkjær** and **Kirstine Laursdatter**. [Ulfborg 1819, no. 12](https://arkivalieronline.rigsarkivet.dk/da/billedviser?bsid=387629#387629,74163484)
 - **Lorenz Peter Petersen**: baptised 7 May 1826, son of **Andreas Christian Petersen** of Jyndevad and **Anna Cathrina Klingenberg**. The register is in German. [Burkal 1826, no. 25](https://arkivalieronline.rigsarkivet.dk/da/billedviser?bsid=450451#450451,80727967)
+- Both parents' death entries in Burkal name Lorentz as their son (read during the comparison with the Gemini tree). **Andreas Christian Petersen** of Jyndevad died on 14 April 1852 (no. 7), leaving among others Lorents Peter, 26. **Anna Cathrina**, born Klingenberg, died on 3 May 1868, aged 76 (no. 13), and her third child is "Lorenz Peter i Ulborg". The 1852 entry gives the wife's birth name as Christensen, which is unexplained.
 
 ### Larsen
 - Carl Gustav's parents, **Poul Larsen** and **Mathilde Gustavson**, married in Åstrup church on 24 October 1891, the day he was baptised. [Baptism](https://arkivalieronline.rigsarkivet.dk/da/billedviser?bsid=203021#203021,38502436), [wedding](https://arkivalieronline.rigsarkivet.dk/da/billedviser?bsid=203021#203021,38502538)
@@ -175,6 +179,8 @@ These come from volunteers' transcriptions in the [Danish Demographic Database](
 ### Guldberg
 - **1834, Nørre Neirup, Engbjerg** (B1020, line 121): farmer **Peder Jensen**, 65, and **Ane Jensdatter**, 65, with their sons Mads, 30, and **Jens**, 28. In 1840 (B6474, line 93) Mads owned the farm and Jens was a master carpenter there.
 - **1801, Neyrup, Engbjerg** (A0255, line 78): Peder Jensen, 32, unmarried farmer and mounted soldier (landrytter). His maid was Anne Jensdatter, 31, probably his later wife.
+- **1787, Mellembye, Vemb** (C1689, line 96): Anne Jensdatter, 16, daughter of farmer **Jens Nielsen**, 60, and **Johanne Christensdatter**, 40, with Christen, 10, Jens, 5, and Anne Cathrine, 3. The other two called Anne Jensdatter in Vemb were a widow of 35 and a wife of 29.
+- **1787, Engbjerg, two boys who could be Peder Jensen** (grade C, not settled): Peder, 18, son of farmer Jens Pedersen, 65, and Maren Christensdatter, 36 (A0251, line 99; at Lund in 1801), whose age fits exactly; or Peder, 20, stepson of Søren Gregersen and son of Kiersten Pedersdatter, 61 (A0251, line 82), who lived at Nejrup in 1801, next door to our Peder.
 - **1834, 1840 and 1845, Muusholm, Vandborg** (C2995 line 297, C2515 line 226, B1003 line 155): farmer **Simon Pedersen**, born in Tørring about 1785, and **Ane Kirstine Hansdatter**, born in Tørring about 1789, with seven children, among them **Ane Marie**, 16 in 1834.
 - **1787, Kallesøgaard, Tørring** (B5642, line 16): farmer **Peder Veye**, 36, and **Anne Marie Simonsdatter**, 29, with four children, the youngest **Simon**, 2. Probably Simon of Muusholm.
 - **1834, Ulfkjær, Ulfborg** (C5753, line 441): farmer **Christen Larsen Ulfkjær**, 50, and **Kirstine Laursdatter**, 49, with **Mariane**, 15, and Kirsten, 12. In 1840 (C8264, line 665) a Christen Larsen, 56, very likely the same man, was a widower and watchmaker in Lystlund with his daughter Kirsten.
@@ -252,7 +258,8 @@ Sources: [Gamle slægter i Hammelev](https://slaegtsbibliotek.dk/2025/944254.pdf
 - Lauritz and Marie Jensine's wedding on 8 May 1914: Kolding St Nicholas. It was then found in Øse, a lead from the Gemini tree.
 - A burial of Lars, son of Povel Hansen, as a child: Kølstrup, late 1808 to November 1822.
 - Christen Jensen Guldberg and Marie Pedersen's wedding: Dybe, late 1880 to February 1889. It was then found in Fjaltring.
-- Christen Jensen Guldberg's death: Øse, July 1914 to May 1925.
+- Christen Jensen Guldberg's death: Øse, July 1914 to May 1925, and Sønder Bjert (Agtrup's parish), July 1918 to 18 May 1923.
+- Christen Jensen Guldberg at Agtrup in the 1921 census: all the Agtrup pages read (forms 29 to 38), not there.
 - Andreas Peter Schjønnemann and Maren Jensen's wedding: Egtved, August 1887 to 1891.
 - Confirmation of the Lars baptised in 1808: Kølstrup, 1822 to 1824.
 - Lars Poulsen's death as a smallholder in Ladby: Kølstrup, 30 December 1883 to April 1886. The Lars Poulsen who died on 23 April 1885 was a retired farmer in Kertinge, aged 75, so he looks like someone else.
@@ -264,7 +271,8 @@ Sources: [Gamle slægter i Hammelev](https://slaegtsbibliotek.dk/2025/944254.pdf
 
 ## Still missing
 - Not being researched, at Nicolai's request (26 December 2026): anything further back on Erik's side
-- When Christen Jensen Guldberg and Marie Kirstine Pedersen died. A mason Kristian Jensen of Agtrup, probably Christen, was a godfather at Karen's baptism in 1919, so the registers around Agtrup, near Kolding, are the next place to look
+- Who the parents of Peder Jensen of Nejrup (born about 1769) were; his death entry, after the 1834 census, may help
+- When Christen Jensen Guldberg and Marie Kirstine Pedersen died. A mason Kristian Jensen of Agtrup, probably Christen, was a godfather at Karen's baptism in 1919, but he is not at Agtrup in the 1921 census, so he had probably moved or died by then
 - The baptisms of Andreas Peter and Niels Christian Schjønnemann (no wedding found in Egtved from August 1887 to 1891)
 - When Anna Johanne died
 - Parents of Jens Nielsen, and the weddings of Hans Hansen and Karen Hindsdatter and of Povel Hansen and Maria Larsdatter, on Funen
